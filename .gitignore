@@ -1,0 +1,13 @@
+# ZAxes / GE Workspace
+GE_COMMANDS.md
+GE_COMMANDS_LOG.md
+GE_WORKFLOW.md
+ZAXES_WORKFLOW.md
+*.conflict*
+
+# Local secrets & OS artifacts
+.env
+.env.*
+.secrets/
+.DS_Store
+Thumbs.db
