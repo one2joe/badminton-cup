@@ -21,8 +21,9 @@
 - [`poster/poster-v2.html`](./poster/poster-v2.html) — ต้นฉบับโปสเตอร์ประชาสัมพันธ์ V2 (โทนสนามสว่าง ครบ 4 จังหวัดและมติไฟนอลล่าสุด)
 - [`poster/bni-badminton-cup-2027-poster.png`](./poster/bni-badminton-cup-2027-poster.png) — ภาพโปสเตอร์ประชาสัมพันธ์ V1 (ขนาด 2160 × 2880 px เรนเดอร์จาก [`poster/poster.html`](./poster/poster.html))
 
-## เอกสารบริหารจัดการแข่งขัน
+## เอกสารบริหารจัดการแข่งขันและคู่มือระบบดีไซน์
 
+- [`UI_UX_DESIGN_PLAYBOOK.md`](./UI_UX_DESIGN_PLAYBOOK.md) — **คู่มือเปรียบเทียบทั้ง 7 สกิลออกแบบ UI/UX** (สรุปจุดเด่น จุดด้อย ความแตกต่าง วิธีเลือกใช้งาน ข้อควรรู้ และสูตรผสมสกิล พร้อมอ้างอิงไฟล์ตัวอย่างจริงทั้ง 8 หน้าจอในโปรเจกต์นี้)
 - [`ANNOUNCEMENT.md`](./ANNOUNCEMENT.md) — ข้อความประชาสัมพันธ์ฉบับไฟนอลสำหรับส่งในกลุ่ม LINE
 - [`ONLINE_AND_LINE_KIT.md`](./ONLINE_AND_LINE_KIT.md) — คู่มือเปิดลิงก์เว็บออนไลน์ (GitHub Pages / Cloudflare Pages) และชุดข้อความติดตามการสมัครในกลุ่ม LINE ครบ 3 จังหวะ
 - [`ANNOUNCEMENT_REVIEW.md`](./ANNOUNCEMENT_REVIEW.md) — บันทึกรีวิวข้อกังวล ช่องโหว่เชิงปฏิบัติ และเหตุผลการปรับแก้ประกาศ
