@@ -4,20 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0b0f17" id="metaThemeColor" />
-  <title>Friendship Badminton Cup 2027 — Arena Monitor (Dashboard Craft V1)</title>
+  <title>กระดานมอนิเตอร์สนาม — Friendship Badminton Cup 2027 (Dashboard Craft V1)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     /* ==========================================================================
-       DESIGN #3: TV-CRAFT.HTML — DASHBOARD UI CRAFT V1 (UPGRADED)
+       DESIGN #3: TV-CRAFT.HTML — DASHBOARD UI CRAFT V1 (POLISHED ZERO-OVERLAP)
        - Preserves 4-KPI Hero Zone (3-3-3-3) + 12-Col (7:5) Operational Monitor
-       - Zero "BNI" logo/text & zero "T1/T2" prefixes anywhere
-       - Authentic 2x5 Venue Floor Map (OnCourt Badminton ดอยสะเก็ด เชียงใหม่)
-       - 3 Semantic 60-30-10 Themes: Dark Monitor / Court Spruce / Daylight Monitor
-       - Step-by-Step Progressive Simulator (+1 Match -> Playoffs -> Champion)
-       - Auto-Rotate Open/Close Toggle + Prominent QR (64px + 280px Zoom Modal)
-       - F11-Aware Fullscreen + Strict Zero-Scroll 100vw x 100vh
+       - Zero "BNI", Zero "T1/T2", Zero "65-inch" assumptions anywhere
+       - Collision-Proof Flex Context Bar & Proportional Court Row Cards
+       - Visible [1] [2] [3] [4] Badges + Keyboard Switching in EN/TH & Numpad
+       - Authentic 2x5 Floor Map + 3 Themes + Step Simulator + F11 Fullscreen
        ========================================================================== */
 
     /* THEME 1: Slate Dark Monitor (Default) */
@@ -88,11 +86,11 @@
     }
 
     :root {
-      --fs-micro: clamp(0.70rem, 0.76vw, 0.96rem);
-      --fs-body: clamp(0.80rem, 0.90vw, 1.14rem);
-      --fs-subhead: clamp(0.94rem, 1.08vw, 1.38rem);
-      --fs-heading: clamp(1.08rem, 1.32vw, 1.72rem);
-      --fs-hero-kpi: clamp(1.65rem, 2.25vw, 2.95rem);
+      --fs-micro: clamp(0.68rem, 0.74vw, 0.94rem);
+      --fs-body: clamp(0.78rem, 0.88vw, 1.12rem);
+      --fs-subhead: clamp(0.92rem, 1.05vw, 1.35rem);
+      --fs-heading: clamp(1.04rem, 1.26vw, 1.66rem);
+      --fs-hero-kpi: clamp(1.55rem, 2.15vw, 2.80rem);
       --radius-unified: 12px;
       --space-gap: 10px;
     }
@@ -114,6 +112,7 @@
 
     .tabular { font-variant-numeric: tabular-nums; }
     .truncate { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    :focus-visible { outline: 2.5px solid var(--accent-primary); outline-offset: 2px; }
 
     .dashboard-shell {
       width: 100vw;
@@ -129,27 +128,33 @@
       background: var(--bg-surface);
       border: 1px solid var(--border-hairline);
       border-radius: var(--radius-unified);
-      padding: 11px 16px;
+      padding: 11px 15px;
     }
 
-    /* ZONE 1: TOP CONTEXT BAR */
+    /* ==========================================================================
+       ZONE 1: COLLISION-PROOF FLEX CONTEXT BAR + KEYS 1-4 TABS
+       ========================================================================== */
     .context-bar {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.2fr);
+      display: flex;
       align-items: center;
-      gap: 12px;
-      padding: 8px 16px;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 13px;
+      min-width: 0;
+      overflow: hidden;
     }
 
     .brand-cluster {
       display: flex;
       align-items: center;
-      gap: 11px;
-      min-width: 0;
+      gap: 10px;
+      flex: 1 1 0;
+      min-width: 120px;
+      overflow: hidden;
     }
     .brand-mark {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       background: var(--accent-soft);
       border: 1px solid var(--accent-primary);
       color: var(--accent-primary);
@@ -158,7 +163,7 @@
       place-items: center;
       flex-shrink: 0;
     }
-    .brand-titles { min-width: 0; }
+    .brand-titles { min-width: 0; overflow: hidden; }
     .brand-titles h1 {
       font-size: var(--fs-subhead);
       font-weight: 800;
@@ -170,46 +175,69 @@
       color: var(--text-muted);
     }
 
+    @media (max-width: 1240px) {
+      .brand-titles p { display: none; }
+    }
+
     .segmented-nav {
       display: inline-flex;
+      align-items: center;
       background: var(--bg-surface-elevated);
       border: 1px solid var(--border-hairline);
-      border-radius: 8px;
+      border-radius: 9px;
       padding: 3px;
-      gap: 2px;
+      gap: 3px;
+      flex: 0 0 auto;
     }
     .seg-item {
       border: none;
       background: transparent;
       color: var(--text-muted);
       font: 600 var(--fs-micro)/1 inherit;
-      height: 32px;
-      padding: 0 11px;
+      height: 33px;
+      padding: 0 10px;
       border-radius: 6px;
       cursor: pointer;
       white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background-color 140ms ease, color 140ms ease, transform 110ms ease;
     }
+    .seg-item:hover { color: var(--text-primary); }
+    .seg-item:active { transform: scale(0.97); }
     .seg-item.active {
       background: var(--accent-primary);
       color: #ffffff;
     }
-    html[data-theme="spruce"] .seg-item.active { color: #071f18; }
+    html[data-theme="spruce"] .seg-item.active { color: #071f18; font-weight: 700; }
+
+    .kbd-chip {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.70rem;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(128, 128, 128, 0.22);
+    }
+    .seg-item.active .kbd-chip {
+      background: rgba(0, 0, 0, 0.20);
+    }
 
     .context-controls {
       display: flex;
       align-items: center;
-      justify-content: flex-end;
-      gap: 6px;
-      min-width: 0;
+      gap: 5px;
+      flex: 0 0 auto;
     }
 
     .icon-btn {
-      height: 34px;
+      height: 33px;
       border: 1px solid var(--border-hairline);
       background: var(--bg-surface-elevated);
       color: var(--text-primary);
       font: 600 var(--fs-micro)/1 inherit;
-      padding: 0 10px;
+      padding: 0 9px;
       border-radius: 8px;
       cursor: pointer;
       white-space: nowrap;
@@ -233,8 +261,8 @@
     .status-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 3px 9px;
+      gap: 5px;
+      padding: 2px 8px;
       border-radius: 999px;
       font-size: var(--fs-micro);
       font-weight: 600;
@@ -242,6 +270,7 @@
       color: var(--text-muted);
       border: 1px solid var(--border-hairline);
       white-space: nowrap;
+      flex-shrink: 0;
     }
     .status-pill.live {
       background: var(--status-positive-soft);
@@ -255,13 +284,17 @@
     }
 
     .live-clock {
+      font-family: 'JetBrains Mono', monospace;
       font-size: var(--fs-subhead);
-      font-weight: 800;
+      font-weight: 700;
       padding-left: 8px;
       border-left: 1px solid var(--border-hairline);
+      white-space: nowrap;
     }
 
-    /* ZONE 2: PRIMARY KPI HERO ZONE (4 Equal-Height Cards: 3-3-3-3) */
+    /* ==========================================================================
+       ZONE 2: PRIMARY KPI HERO ZONE (4 Equal-Height Cards: 3-3-3-3)
+       ========================================================================== */
     .kpi-hero-grid {
       display: grid;
       grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -276,12 +309,14 @@
       justify-content: space-between;
       gap: 4px;
       min-width: 0;
+      overflow: hidden;
     }
     .kpi-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 6px;
+      min-width: 0;
     }
     .kpi-label { font-size: var(--fs-micro); font-weight: 600; color: var(--text-muted); }
     .kpi-focal {
@@ -297,22 +332,21 @@
       gap: 6px;
       font-size: var(--fs-micro);
       color: var(--text-muted);
+      min-width: 0;
     }
     .progress-track {
-      width: 100%;
-      height: 5px;
+      width: 100%; height: 5px;
       background: var(--state-inactive-soft);
-      border-radius: 999px;
-      overflow: hidden;
+      border-radius: 999px; overflow: hidden;
     }
     .progress-fill {
-      height: 100%;
-      background: var(--status-positive);
-      border-radius: 999px;
-      transition: width 0.25s ease;
+      height: 100%; background: var(--status-positive);
+      border-radius: 999px; transition: width 0.25s ease;
     }
 
-    /* ZONE 3: 12-COLUMN OPERATIONAL GRID */
+    /* ==========================================================================
+       ZONE 3: 12-COLUMN OPERATIONAL GRID
+       ========================================================================== */
     .operational-grid {
       display: grid;
       grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -355,11 +389,12 @@
       margin-bottom: 8px;
       border-bottom: 1px solid var(--border-hairline);
       flex-shrink: 0;
+      min-width: 0;
     }
     .section-title { font-size: var(--fs-subhead); font-weight: 700; }
-    .section-caption { font-size: var(--fs-micro); color: var(--text-muted); }
+    .section-caption { font-size: var(--fs-micro); color: var(--text-muted); white-space: nowrap; flex-shrink: 0; }
 
-    /* LEFT 7-COL: COURT MONITOR CARDS */
+    /* LEFT 7-COL: PROPORTIONAL COURT MONITOR CARDS (ZERO OVERLAP!) */
     .court-zones-list {
       flex: 1;
       min-height: 0;
@@ -371,12 +406,13 @@
       background: var(--bg-surface-elevated);
       border: 1px solid var(--border-hairline);
       border-radius: 10px;
-      padding: 8px 14px;
+      padding: 8px 13px;
       display: grid;
-      grid-template-columns: 112px minmax(0, 1fr) 224px;
+      grid-template-columns: minmax(84px, 0.22fr) minmax(0, 1fr) minmax(176px, 0.44fr);
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       min-height: 0;
+      min-width: 0;
     }
     .court-row-card.active-tie { border-color: var(--accent-primary); }
     .court-row-card.completed-tie { border-color: var(--status-positive); }
@@ -386,7 +422,8 @@
       flex-direction: column;
       gap: 2px;
       border-right: 1px solid var(--border-hairline);
-      padding-right: 10px;
+      padding-right: 8px;
+      min-width: 0;
     }
     .zone-name { font-size: var(--fs-body); font-weight: 800; }
     .zone-courts-sub { font-size: var(--fs-micro); color: var(--text-muted); }
@@ -395,7 +432,7 @@
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       min-width: 0;
     }
     .team-name { font-size: var(--fs-heading); font-weight: 700; }
@@ -406,37 +443,40 @@
       background: var(--bg-surface);
       border: 1px solid var(--border-strong);
       border-radius: 8px;
-      padding: 2px 12px;
+      padding: 2px 11px;
       font-size: var(--fs-subhead);
       font-weight: 800;
+      white-space: nowrap;
     }
 
     .subcat-stack {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 5px;
+      min-width: 0;
     }
     .subcat-chip {
       background: var(--bg-surface);
       border: 1px solid var(--border-hairline);
       border-radius: 7px;
-      padding: 4px 5px;
+      padding: 4px 4px;
       text-align: center;
       display: flex;
       flex-direction: column;
       gap: 1px;
+      min-width: 0;
     }
     .subcat-chip.done {
       border-color: rgba(16, 185, 129, 0.4);
       background: var(--status-positive-soft);
     }
-    .subcat-label { font-size: 0.68rem; color: var(--text-muted); font-weight: 600; }
-    .subcat-val { font-size: var(--fs-micro); font-weight: 800; }
+    .subcat-label { font-size: 0.66rem; color: var(--text-muted); font-weight: 600; white-space: nowrap; }
+    .subcat-val { font-size: var(--fs-micro); font-weight: 800; white-space: nowrap; }
     .subcat-val.idle { color: var(--state-inactive); font-weight: 600; }
 
     .queue-strip {
       margin-top: 8px;
-      padding: 7px 12px;
+      padding: 6px 12px;
       background: var(--bg-surface-elevated);
       border: 1px solid var(--border-hairline);
       border-radius: 9px;
@@ -448,170 +488,94 @@
     }
     .queue-item { display: flex; align-items: center; gap: 6px; min-width: 0; }
     .queue-tag {
-      padding: 2px 7px;
-      border-radius: 5px;
-      font-weight: 700;
-      background: var(--state-inactive-soft);
-      color: var(--text-muted);
-      flex-shrink: 0;
+      padding: 2px 7px; border-radius: 5px; font-weight: 700;
+      background: var(--state-inactive-soft); color: var(--text-muted); flex-shrink: 0;
     }
-    .queue-tag.next {
-      background: var(--status-warning-soft);
-      color: var(--status-warning);
-    }
+    .queue-tag.next { background: var(--status-warning-soft); color: var(--status-warning); }
 
     /* RIGHT 5-COL: DATA TABLE */
     .table-container { flex: 1; min-height: 0; display: flex; flex-direction: column; }
-    .craft-table {
-      width: 100%;
-      height: 100%;
-      border-collapse: collapse;
-      table-layout: fixed;
-    }
+    .craft-table { width: 100%; height: 100%; border-collapse: collapse; table-layout: fixed; }
     .craft-table thead th {
-      font-size: var(--fs-micro);
-      font-weight: 600;
-      color: var(--text-muted);
-      text-align: left;
-      padding: 3px 6px 7px;
-      border-bottom: 1px solid var(--border-hairline);
+      font-size: var(--fs-micro); font-weight: 600; color: var(--text-muted);
+      text-align: left; padding: 3px 6px 7px; border-bottom: 1px solid var(--border-hairline);
+      white-space: nowrap;
     }
     .craft-table tbody tr { border-bottom: 1px solid var(--border-hairline); }
     .craft-table tbody tr:last-child { border-bottom: none; }
     .craft-table tbody tr.cutline-row { border-bottom: 2px dashed var(--status-positive); }
-    .craft-table td {
-      padding: 3px 6px;
-      font-size: var(--fs-body);
-      vertical-align: middle;
-    }
+    .craft-table td { padding: 3px 6px; font-size: var(--fs-body); vertical-align: middle; }
     .rank-num {
-      display: inline-flex;
-      width: 24px;
-      height: 24px;
-      align-items: center;
-      justify-content: center;
-      border-radius: 6px;
-      font-size: var(--fs-micro);
-      font-weight: 800;
-      background: var(--state-inactive-soft);
-      color: var(--text-muted);
+      display: inline-flex; width: 24px; height: 24px;
+      align-items: center; justify-content: center; border-radius: 6px;
+      font-size: var(--fs-micro); font-weight: 800;
+      background: var(--state-inactive-soft); color: var(--text-muted);
     }
-    tr.qualified-row .rank-num {
-      background: var(--status-positive-soft);
-      color: var(--status-positive);
-    }
+    tr.qualified-row .rank-num { background: var(--status-positive-soft); color: var(--status-positive); }
     .win-metric-cell { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
     .mini-bar {
-      width: 42px;
-      height: 5px;
-      border-radius: 999px;
-      background: var(--state-inactive-soft);
-      overflow: hidden;
-      flex-shrink: 0;
+      width: 38px; height: 5px; border-radius: 999px;
+      background: var(--state-inactive-soft); overflow: hidden; flex-shrink: 0;
     }
     .mini-bar-fill { height: 100%; background: var(--state-inactive); border-radius: 999px; }
     tr.qualified-row .mini-bar-fill { background: var(--status-positive); }
     .win-count { font-size: var(--fs-body); font-weight: 800; min-width: 22px; text-align: right; }
 
-    .delta-pill {
-      display: inline-block;
-      padding: 1px 7px;
-      border-radius: 5px;
-      font-size: var(--fs-micro);
-      font-weight: 700;
-    }
+    .delta-pill { display: inline-block; padding: 1px 7px; border-radius: 5px; font-size: var(--fs-micro); font-weight: 700; }
     .delta-pos { color: var(--status-positive); background: var(--status-positive-soft); }
     .delta-neg { color: var(--status-critical); background: var(--status-critical-soft); }
     .delta-zero { color: var(--text-muted); background: var(--state-inactive-soft); }
 
     .tiebreak-badge {
-      display: inline-block;
-      margin-left: 5px;
-      padding: 1px 5px;
-      border-radius: 4px;
-      font-size: 0.68rem;
-      font-weight: 600;
-      background: var(--status-warning-soft);
-      color: var(--status-warning);
+      display: inline-block; margin-left: 5px; padding: 1px 5px; border-radius: 4px;
+      font-size: 0.66rem; font-weight: 600;
+      background: var(--status-warning-soft); color: var(--status-warning);
     }
 
     /* VIEW 2: AUTHENTIC 2x5 COURT MAP */
     .craft-2x5 {
-      flex: 1;
-      min-height: 0;
-      display: grid;
-      grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr);
-      gap: 8px;
+      flex: 1; min-height: 0;
+      display: grid; grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px;
     }
     .craft-row-5 {
-      min-height: 0;
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 10px;
+      min-height: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px;
     }
     .craft-walkway {
-      padding: 3px 14px;
-      border-radius: 999px;
-      background: var(--bg-surface-elevated);
-      border: 1px dashed var(--border-strong);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: var(--fs-micro);
-      color: var(--text-muted);
-      font-weight: 600;
+      padding: 3px 14px; border-radius: 999px;
+      background: var(--bg-surface-elevated); border: 1px dashed var(--border-strong);
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: var(--fs-micro); color: var(--text-muted); font-weight: 600;
     }
     .craft-court-box {
-      background: var(--bg-surface-elevated);
-      border: 1px solid var(--border-strong);
-      border-radius: 10px;
-      padding: 8px 11px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 0;
+      background: var(--bg-surface-elevated); border: 1px solid var(--border-strong);
+      border-radius: 10px; padding: 8px 11px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      min-height: 0; min-width: 0;
     }
-    .craft-court-box.done {
-      border-color: var(--status-positive);
-      background: var(--status-positive-soft);
-    }
+    .craft-court-box.done { border-color: var(--status-positive); background: var(--status-positive-soft); }
     .craft-court-box.warmup { border-style: dashed; }
 
     /* PLAYOFFS VIEW (4-4-4) */
     .playoffs-craft-grid {
-      flex: 1;
-      min-height: 0;
-      display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      gap: var(--space-gap);
-      align-items: stretch;
+      flex: 1; min-height: 0;
+      display: grid; grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: var(--space-gap); align-items: stretch;
     }
     .po-column {
       grid-column: span 4;
-      display: grid;
-      grid-template-rows: repeat(2, minmax(0, 1fr));
-      gap: var(--space-gap);
-      min-height: 0;
+      display: grid; grid-template-rows: repeat(2, minmax(0, 1fr));
+      gap: var(--space-gap); min-height: 0; min-width: 0;
     }
     .po-podium-col {
-      grid-column: span 4;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      background: var(--bg-surface-elevated);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-unified);
-      padding: 18px;
+      grid-column: span 4; display: flex; flex-direction: column; justify-content: space-between;
+      background: var(--bg-surface-elevated); border: 1px solid var(--border-strong);
+      border-radius: var(--radius-unified); padding: 18px; min-width: 0;
     }
     .po-match-card {
-      background: var(--bg-surface-elevated);
-      border: 1px solid var(--border-hairline);
-      border-radius: var(--radius-unified);
-      padding: 11px 14px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 0;
+      background: var(--bg-surface-elevated); border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-unified); padding: 11px 14px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      min-height: 0; min-width: 0;
     }
     .po-match-card.final-card { border-color: var(--accent-primary); }
 
@@ -621,72 +585,44 @@
       grid-template-columns: minmax(0, 1fr) auto;
       align-items: center;
       gap: 16px;
-      padding: 6px 16px;
+      padding: 5px 15px;
     }
     .rail-feed { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .rail-label {
-      background: var(--accent-soft);
-      color: var(--accent-primary);
-      font-size: var(--fs-micro);
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 6px;
-      flex-shrink: 0;
+      background: var(--accent-soft); color: var(--accent-primary);
+      font-size: var(--fs-micro); font-weight: 700;
+      padding: 4px 10px; border-radius: 6px; flex-shrink: 0;
     }
     .rail-message { font-size: var(--fs-body); font-weight: 500; }
 
     .qr-prominent {
-      background: var(--bg-surface-elevated);
-      border: 1px solid var(--border-strong);
-      border-radius: 10px;
-      padding: 4px 10px 4px 12px;
-      color: var(--text-primary);
-      font-family: inherit;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-align: right;
+      background: var(--bg-surface-elevated); border: 1px solid var(--border-strong);
+      border-radius: 10px; padding: 4px 9px 4px 12px;
+      color: var(--text-primary); font-family: inherit; cursor: pointer;
+      display: flex; align-items: center; gap: 10px; text-align: right; flex-shrink: 0;
     }
     .qr-prominent:hover { border-color: var(--accent-primary); }
     .qr-prominent img {
-      display: block;
-      width: 62px;
-      height: 62px;
-      border-radius: 6px;
-      background: #ffffff;
-      padding: 3px;
-      flex-shrink: 0;
+      display: block; width: 60px; height: 60px; border-radius: 6px;
+      background: #ffffff; padding: 3px; flex-shrink: 0;
     }
 
     dialog.craft-modal {
-      margin: auto;
-      width: min(420px, calc(100vw - 32px));
-      background: var(--bg-surface);
-      color: var(--text-primary);
-      border: 1px solid var(--border-strong);
-      border-radius: 14px;
-      padding: 20px;
-      text-align: center;
+      margin: auto; width: min(420px, calc(100vw - 32px));
+      background: var(--bg-surface); color: var(--text-primary);
+      border: 1px solid var(--border-strong); border-radius: 14px;
+      padding: 20px; text-align: center;
       box-shadow: 0 24px 56px rgba(0, 0, 0, 0.65);
     }
     dialog.craft-modal::backdrop { background: rgba(0, 0, 0, 0.68); }
 
     .craft-toast {
-      position: fixed;
-      right: 20px;
-      bottom: 92px;
-      z-index: 250;
-      background: var(--bg-surface);
-      color: var(--text-primary);
-      border: 1px solid var(--border-strong);
-      border-left: 4px solid var(--status-positive);
-      border-radius: 10px;
-      padding: 10px 14px;
+      position: fixed; right: 20px; bottom: 90px; z-index: 250;
+      background: var(--bg-surface); color: var(--text-primary);
+      border: 1px solid var(--border-strong); border-left: 4px solid var(--status-positive);
+      border-radius: 10px; padding: 10px 14px;
       box-shadow: 0 16px 36px rgba(0, 0, 0, 0.50);
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(10px);
+      opacity: 0; pointer-events: none; transform: translateY(10px);
       transition: opacity 180ms ease, transform 180ms ease;
     }
     .craft-toast.show { opacity: 1; transform: translateY(0); }
@@ -695,34 +631,44 @@
 <body>
 
   <div class="dashboard-shell">
-    <!-- ZONE 1: TOP CONTEXT BAR -->
+    <!-- ZONE 1: COLLISION-PROOF TOP CONTEXT BAR -->
     <header class="surface-card context-bar">
       <div class="brand-cluster">
         <div class="brand-mark" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 19a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" />
             <path d="M9.5 14.5 5 4l5.5 3L12 3l1.5 4L19 4l-4.5 10.5" />
           </svg>
         </div>
-        <div class="brand-titles truncate">
+        <div class="brand-titles">
           <h1 class="truncate">FRIENDSHIP BADMINTON CUP 2027</h1>
-          <p class="truncate">เชียงใหม่ • ลำพูน • ลำปาง • เชียงราย — OnCourt Badminton ดอยสะเก็ด (10 สนาม)</p>
+          <p class="truncate">เชียงใหม่ • ลำพูน • ลำปาง • เชียงราย — OnCourt ดอยสะเก็ด (10 สนาม)</p>
         </div>
       </div>
 
-      <nav class="segmented-nav" aria-label="มุมมองแดชบอร์ด">
-        <button type="button" class="seg-item active" data-mode="overview">ภาพรวมสนาม</button>
-        <button type="button" class="seg-item" data-mode="courts2x5">ผังสนาม 2×5</button>
-        <button type="button" class="seg-item" data-mode="standings">ตารางอันดับ</button>
-        <button type="button" class="seg-item" data-mode="playoffs">สายชิงแชมป์</button>
+      <!-- Segmented View Tabs (Keys 1-4) -->
+      <nav class="segmented-nav" role="tablist" aria-label="มุมมองแดชบอร์ด (กดเลข 1-4)">
+        <button type="button" class="seg-item active" role="tab" aria-selected="true" tabindex="0" data-mode="overview">
+          <span class="kbd-chip">1</span><span>ภาพรวมสนาม</span>
+        </button>
+        <button type="button" class="seg-item" role="tab" aria-selected="false" tabindex="-1" data-mode="courts2x5">
+          <span class="kbd-chip">2</span><span>ผังสนาม 2×5</span>
+        </button>
+        <button type="button" class="seg-item" role="tab" aria-selected="false" tabindex="-1" data-mode="standings">
+          <span class="kbd-chip">3</span><span>ตารางอันดับ</span>
+        </button>
+        <button type="button" class="seg-item" role="tab" aria-selected="false" tabindex="-1" data-mode="playoffs">
+          <span class="kbd-chip">4</span><span>สายชิงแชมป์</span>
+        </button>
       </nav>
 
+      <!-- Non-Overlapping Controls -->
       <div class="context-controls">
-        <button type="button" class="icon-btn sim" id="btnStepSim" title="จำลองผลการแข่งขันคืบหน้าไปทีละคู่">▶ จำลองแข่ง +1 คู่</button>
+        <button type="button" class="icon-btn sim" id="btnStepSim" title="จำลองผลการแข่งขันคืบหน้าไปทีละคู่">▶ +1 คู่</button>
         <button type="button" class="icon-btn" id="btnResetSim" title="รีเซ็ตผลการแข่งขัน">↺</button>
-        <button type="button" class="icon-btn" id="btnCycleAuto" aria-pressed="false">⟳ สลับจอ: ปิด</button>
-        <button type="button" class="icon-btn" id="btnThemeToggle">🎨 โทน: มืด</button>
-        <button type="button" class="icon-btn" id="btnFullscreen">⛶ เต็มจอ</button>
+        <button type="button" class="icon-btn" id="btnCycleAuto" aria-pressed="false" title="เปิดหรือปิดสลับหน้าจออัตโนมัติทุก 12 วินาที">⟳ ปิด</button>
+        <button type="button" class="icon-btn" id="btnThemeToggle" title="สลับโทนสี 3 สไตล์">🎨 มืด</button>
+        <button type="button" class="icon-btn" id="btnFullscreen" title="สลับโหมดเต็มหน้าจอ (รองรับ F11)">⛶ เต็มจอ</button>
         <div class="live-clock tabular" id="craftClock">09:00:00</div>
       </div>
     </header>
@@ -731,20 +677,20 @@
     <section class="kpi-hero-grid" aria-label="ตัวชี้วัดหลักของการแข่งขัน">
       <article class="surface-card kpi-card">
         <div class="kpi-head">
-          <span class="kpi-label">รอบเวลาปัจจุบัน</span>
+          <span class="kpi-label truncate">รอบเวลาปัจจุบัน</span>
           <span class="status-pill live" id="kpiSlotPill">สนาม 1–9</span>
         </div>
         <div class="kpi-focal tabular" id="kpiActiveSlot">รอบ 1 / 10</div>
         <div class="kpi-meta-row">
           <span id="kpiSlotWindow" class="tabular">09.00–09.30 น.</span>
-          <span>สนาม 10 ซ้อมมือ</span>
+          <span class="truncate">สนาม 10 ซ้อมมือ</span>
         </div>
       </article>
 
       <article class="surface-card kpi-card">
         <div class="kpi-head">
-          <span class="kpi-label">ความคืบหน้ารอบเก็บคะแนน</span>
-          <span class="tabular" style="font-size:var(--fs-micro);font-weight:700;" id="kpiDoneRatio">0 / 84 คู่</span>
+          <span class="kpi-label truncate">ความคืบหน้ารอบเก็บคะแนน</span>
+          <span class="tabular" style="font-size:var(--fs-micro);font-weight:700;flex-shrink:0;" id="kpiDoneRatio">0 / 84 คู่</span>
         </div>
         <div class="kpi-focal tabular" id="kpiCompletionPct">0%</div>
         <div class="progress-track" aria-hidden="true">
@@ -754,25 +700,25 @@
 
       <article class="surface-card kpi-card">
         <div class="kpi-head">
-          <span class="kpi-label">ผู้นำตารางคะแนนสะสม</span>
+          <span class="kpi-label truncate">ผู้นำตารางคะแนนสะสม</span>
           <span class="status-pill live">อันดับ 1</span>
         </div>
         <div class="kpi-focal tabular" id="kpiLeaderPts">0 คะแนน</div>
         <div class="kpi-meta-row">
           <strong class="truncate" style="color:var(--text-primary);" id="kpiLeaderName">—</strong>
-          <span class="tabular" id="kpiLeaderDiff">ลูกได้เสีย 0</span>
+          <span class="tabular" style="flex-shrink:0;" id="kpiLeaderDiff">ลูกได้เสีย 0</span>
         </div>
       </article>
 
       <article class="surface-card kpi-card">
         <div class="kpi-head">
-          <span class="kpi-label">เกณฑ์เส้นตัดเข้ารอบรองฯ (#4)</span>
+          <span class="kpi-label truncate">เกณฑ์เส้นตัดเข้ารอบรองฯ (#4)</span>
           <span class="status-pill" id="kpiCutlinePill">คัด 4 ทีม</span>
         </div>
         <div class="kpi-focal tabular" id="kpiCutlinePts">0 คะแนน</div>
         <div class="kpi-meta-row">
           <span class="truncate" id="kpiCutlineTeam">ถือครองโดย —</span>
-          <span class="tabular" id="kpiCutlineGap">ห่าง #5: 0</span>
+          <span class="tabular" style="flex-shrink:0;" id="kpiCutlineGap">ห่าง #5: 0</span>
         </div>
       </article>
     </section>
@@ -782,7 +728,7 @@
       <!-- LEFT 7 COLUMNS: ACTIVE COURTS -->
       <section class="surface-card col-courts" id="sectionCourts">
         <div class="section-header">
-          <h2 class="section-title" id="courtsSectionTitle">สถานะสนามแข่งขันสด (โซน A, B, C)</h2>
+          <h2 class="section-title truncate" id="courtsSectionTitle">สถานะสนามแข่งขันสด (โซน A, B, C)</h2>
           <span class="section-caption" id="courtsEmptyHint">ซิงก์ข้อมูลสดอัตโนมัติ</span>
         </div>
 
@@ -803,7 +749,7 @@
       <!-- RIGHT 5 COLUMNS: LIVE STANDINGS -->
       <section class="surface-card col-standings" id="sectionStandings">
         <div class="section-header">
-          <h2 class="section-title">ตารางคะแนนสะสมและเส้นตัด 4 ทีมนำ</h2>
+          <h2 class="section-title truncate">ตารางคะแนนสะสมและเส้นตัด 4 ทีมนำ</h2>
           <span class="section-caption">ชนะ 1 ประเภท = 1 คะแนน</span>
         </div>
 
@@ -826,8 +772,8 @@
       <!-- VIEW 2: AUTHENTIC 2x5 COURT MAP -->
       <section class="surface-card col-full" id="sectionCourts2x5" style="display:none;">
         <div class="section-header">
-          <h2 class="section-title" id="courts2x5Title">ผังสนามจริง 2×5 (OnCourt Badminton 10 สนาม)</h2>
-          <div style="display:flex;gap:8px;align-items:center;">
+          <h2 class="section-title truncate" id="courts2x5Title">ผังสนามจริง 2×5 (OnCourt ดอยสะเก็ด 10 สนาม)</h2>
+          <div style="display:flex;gap:8px;align-items:center;flex-shrink:0;">
             <button type="button" class="icon-btn" id="btnFlipRow2" style="height:28px;">สลับเลขแถวล่าง: เรียง 6 → 10</button>
             <span class="section-caption">สนาม 10 เปิดสำหรับซ้อมมือ</span>
           </div>
@@ -836,7 +782,7 @@
           <div class="craft-row-5" id="craftRowTop"></div>
           <div class="craft-walkway">
             <span>◀ ทางเข้าหน้าสนาม / โต๊ะกรรมการกลาง</span>
-            <span>ทางเดินกลางระหว่างแถวคอร์ต (2 แถว × 5 สนาม)</span>
+            <span>ทางเดินกลางระหว่างแถวสนาม (2 แถว × 5 สนาม)</span>
             <span>โซนพักนักกีฬา ▶</span>
           </div>
           <div class="craft-row-5" id="craftRowBottom"></div>
@@ -846,7 +792,7 @@
       <!-- VIEW 4: PLAYOFFS -->
       <section class="surface-card col-full" id="sectionPlayoffs" style="display:none;">
         <div class="section-header">
-          <h2 class="section-title">สายการแข่งขันรอบตัดเชือก 4 ทีมสุดท้าย</h2>
+          <h2 class="section-title truncate">สายการแข่งขันรอบตัดเชือก 4 ทีมสุดท้าย</h2>
           <span class="section-caption">คู่ชิงชนะเลิศแข่งขันเรียงทีละประเภทบนคอร์ตกลาง</span>
         </div>
         <div class="playoffs-craft-grid" id="craftPlayoffsGrid"></div>
@@ -857,14 +803,14 @@
     <footer class="surface-card status-rail">
       <div class="rail-feed">
         <span class="rail-label">ประกาศสนาม</span>
-        <p class="rail-message truncate" id="craftRailMessage">พร้อมต้อนรับนักกีฬาทุกทีม — ลงทะเบียน 08.30 น. เริ่มแข่งขันคู่แรก 09.00 น.</p>
+        <p class="rail-message truncate" id="craftRailMessage">พร้อมต้อนรับนักกีฬาทุกทีม — กดปุ่มเลข 1–4 บนคีย์บอร์ดเพื่อสลับมุมมองแดชบอร์ดได้ทันทีค่ะ</p>
       </div>
       <button type="button" class="qr-prominent" id="btnZoomQr" title="คลิกเพื่อขยายคิวอาร์โค้ดขนาดใหญ่กลางจอ">
         <div>
           <div style="font-size:var(--fs-micro);font-weight:700;">📱 สแกนดูผลบนมือถือ</div>
           <div style="font-size:0.68rem;color:var(--text-muted);">คลิกเพื่อขยาย QR ใหญ่</div>
         </div>
-        <img id="craftQrImg" width="62" height="62" alt="QR Code สำหรับสแกนดูตารางแข่งขันบนมือถือ" />
+        <img id="craftQrImg" width="60" height="60" alt="คิวอาร์โค้ดสำหรับสแกนดูตารางแข่งขันบนมือถือ" />
       </button>
     </footer>
   </div>
@@ -876,7 +822,7 @@
       <button type="button" class="icon-btn" id="btnCloseQrModal">✕ ปิด</button>
     </div>
     <div style="background:#ffffff;padding:16px;border-radius:12px;display:inline-block;margin:14px auto;">
-      <img id="craftQrLargeImg" width="280" height="280" alt="QR Code ขนาดใหญ่" style="display:block;" />
+      <img id="craftQrLargeImg" width="280" height="280" alt="คิวอาร์โค้ดขนาดใหญ่" style="display:block;" />
     </div>
     <div id="qrUrlText" style="font-size:0.78rem;color:var(--text-muted);word-break:break-all;"></div>
   </dialog>
@@ -884,8 +830,8 @@
   <!-- TOAST -->
   <div class="craft-toast" id="craftToast" role="status" aria-live="polite">
     <div style="font-size:0.72rem;font-weight:700;color:var(--status-positive);">⚡ อัปเดตผลการแข่งขัน</div>
-    <div style="font-size:0.9rem;font-weight:700;margin-top:2px;" id="craftToastTitle">-</div>
-    <div style="font-size:0.76rem;color:var(--text-muted);" id="craftToastSub">-</div>
+    <div style="font-size:0.9rem;font-weight:700;margin-top:2px;" id="craftToastTitle">—</div>
+    <div style="font-size:0.76rem;color:var(--text-muted);" id="craftToastSub">—</div>
   </div>
 
   <script>
@@ -963,11 +909,10 @@
     }
 
     function cleanTeamName(raw, idx) {
-      const s = String(raw || `ทีม ${idx || ''}`)
+      return String(raw || `ทีม ${idx || ''}`)
         .replace(/\bBNI\b\s*/gi, '')
         .replace(/^T\d+\s*[:\-]?\s*/i, '')
-        .trim();
-      return s || `ทีม ${idx || ''}`;
+        .trim() || `ทีม ${idx || ''}`;
     }
 
     function shortTeam(id) {
@@ -991,6 +936,7 @@
         if (merged.teams) {
           Object.keys(merged.teams).forEach(k => { merged.teams[k] = cleanTeamName(merged.teams[k], k); });
         }
+        merged.tvAnnouncement = cleanText(merged.tvAnnouncement);
         return merged;
       } catch (e) {
         return defaultState();
@@ -1162,7 +1108,6 @@
       document.getElementById('courtsEmptyHint').textContent =
         enteredMatches === 0 ? 'เตรียมเปิดสนาม — คู่เปิดรอบที่ 1' : (enteredMatches >= totalMatches ? 'จบรอบเก็บคะแนนครบ 100%' : 'ซิงก์ข้อมูลล่าสุดอัตโนมัติ');
 
-      // KPI 1..4 (Zero T-codes!)
       document.getElementById('kpiActiveSlot').textContent = `รอบ ${slotObj.slot} / ${schedule.length}`;
       document.getElementById('kpiSlotWindow').textContent = slotObj.time;
       document.getElementById('kpiSlotPill').textContent = `ใช้งาน ${slotObj.ties.length * 3} สนาม`;
@@ -1190,7 +1135,6 @@
         cutPill.textContent = 'คัด 4 ทีม';
       }
 
-      // Zone 3 Left: 3 Court Zone Cards
       document.getElementById('courtsSectionTitle').textContent = `สนามแข่งขันรอบเวลาที่ ${slotObj.slot} (${slotObj.time})`;
       const courtRows = document.getElementById('craftCourtRows');
       courtRows.innerHTML = '';
@@ -1226,7 +1170,7 @@
         const stateCls = doneCats === 3 ? 'completed-tie' : (doneCats > 0 ? 'active-tie' : '');
         card.className = `court-row-card ${stateCls}`;
         card.innerHTML = `
-          <div class="zone-id-block"><div class="zone-name">${zMeta.name}</div><div class="zone-courts-sub">${zMeta.courts}</div></div>
+          <div class="zone-id-block"><div class="zone-name truncate">${zMeta.name}</div><div class="zone-courts-sub truncate">${zMeta.courts}</div></div>
           <div class="matchup-center">
             <div class="team-name truncate ${doneCats === 3 && wA > wB ? 'winner' : ''}">${escapeHtml(shortTeam(a))}</div>
             <div class="tie-pill-score tabular">${wA} : ${wB}</div>
@@ -1247,7 +1191,6 @@
       document.getElementById('craftByeList').textContent = byeStr;
       document.getElementById('craftNextList').textContent = nextStr;
 
-      // Zone 3 Right: Standings Data Table (Zero T-codes!)
       const tbody = document.getElementById('craftStandingsBody');
       tbody.innerHTML = '';
       standings.forEach(r => {
@@ -1277,9 +1220,8 @@
         tbody.appendChild(tr);
       });
 
-      // View 2: Authentic 2x5 Court Map
       document.getElementById('courts2x5Title').textContent =
-        `ผังสนามจริง 2×5 (OnCourt Badminton 10 สนาม) • รอบที่ ${slotObj.slot} (${slotObj.time})`;
+        `ผังสนามจริง 2×5 (OnCourt ดอยสะเก็ด 10 สนาม) • รอบที่ ${slotObj.slot} (${slotObj.time})`;
       document.getElementById('btnFlipRow2').textContent =
         state.row2Snake ? 'สลับเลขแถวล่าง: วนตัวยู 10 ← 6' : 'สลับเลขแถวล่าง: เรียง 6 → 10';
 
@@ -1321,14 +1263,12 @@
       [1, 2, 3, 4, 5].forEach(n => rTop.appendChild(buildBox(n)));
       (state.row2Snake ? [10, 9, 8, 7, 6] : [6, 7, 8, 9, 10]).forEach(n => rBot.appendChild(buildBox(n)));
 
-      // Playoffs
       renderPlayoffsCraft(standings);
 
-      // Footer + QR
       const customMsg = cleanText(state.tvAnnouncement);
       document.getElementById('craftRailMessage').textContent = customMsg
         || (enteredMatches === 0
-            ? 'เปิดลงทะเบียน 08.30 น. — กัปตันทีมส่งใบรายชื่อคู่เปิดสนามล่วงหน้า 10 นาทีที่โต๊ะกลางค่ะ'
+            ? 'เปิดลงทะเบียน 08.30 น. — กดปุ่มเลข 1–4 บนคีย์บอร์ดเพื่อสลับมุมมองแดชบอร์ดได้ทันทีค่ะ'
             : 'กัปตันทีมรอบถัดไปกรุณาส่งใบรายชื่อล่วงหน้า 10 นาทีที่โต๊ะกลาง และซ้อมมือได้ที่สนาม 10');
 
       const qrUrl = (state.publicUrl || 'https://one2joe.github.io/badminton-cup/').trim();
@@ -1375,7 +1315,7 @@
         </div>
         <div class="po-column">
           ${cardMarkup('รอบชิงชนะเลิศ', 'คอร์ตกลาง • เรียงทีละประเภท', fA.name, fB.name, fin, 'final-card')}
-          ${cardMarkup('คู่ชิงอันดับ 3', 'คอร์ตข้างเคียง', tA.name, tB.name, trd)}
+          ${cardMarkup('คู่ชิงอันดับ 3', 'สนามข้างเคียง', tA.name, tB.name, trd)}
         </div>
         <div class="po-podium-col">
           <div>
@@ -1405,12 +1345,26 @@
       sPlay.style.display = mode === 'playoffs' ? 'flex' : 'none';
 
       document.querySelectorAll('[data-mode]').forEach(b => {
-        b.classList.toggle('active', b.dataset.mode === mode);
+        const on = b.dataset.mode === mode;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', String(on));
+        b.setAttribute('tabindex', on ? '0' : '-1');
       });
     }
 
-    document.querySelectorAll('[data-mode]').forEach(btn => {
+    const modeBtns = Array.from(document.querySelectorAll('[data-mode]'));
+    modeBtns.forEach((btn, idx) => {
       btn.addEventListener('click', () => setMode(btn.dataset.mode));
+      btn.addEventListener('keydown', (ev) => {
+        let ni = null;
+        if (ev.key === 'ArrowRight') ni = (idx + 1) % modeBtns.length;
+        else if (ev.key === 'ArrowLeft') ni = (idx - 1 + modeBtns.length) % modeBtns.length;
+        if (ni !== null) {
+          ev.preventDefault();
+          modeBtns[ni].focus();
+          setMode(modeBtns[ni].dataset.mode);
+        }
+      });
     });
 
     document.getElementById('btnFlipRow2').addEventListener('click', () => {
@@ -1419,7 +1373,6 @@
       renderDashboard();
     });
 
-    /* Step-by-Step Progressive Simulator */
     document.getElementById('btnStepSim').addEventListener('click', () => {
       const schedule = FIXTURE_SCHEDULES[state.teamCount] || FIXTURE_SCHEDULES[8];
       for (const sl of schedule) {
@@ -1491,12 +1444,11 @@
       showToast('รีเซ็ตผลคะแนนทั้งหมดเป็น 0–0 แล้ว');
     });
 
-    /* Auto-Cycle Toggle */
     document.getElementById('btnCycleAuto').addEventListener('click', (ev) => {
       autoCycle = !autoCycle;
       ev.currentTarget.setAttribute('aria-pressed', String(autoCycle));
       ev.currentTarget.classList.toggle('active-on', autoCycle);
-      ev.currentTarget.textContent = autoCycle ? '⟳ สลับจอ: เปิด (12 วิ)' : '⟳ สลับจอ: ปิด';
+      ev.currentTarget.textContent = autoCycle ? '⟳ 12 วิ' : '⟳ ปิด';
       clearInterval(cycleTimer);
       if (autoCycle) {
         const modes = ['overview', 'courts2x5', 'standings', 'playoffs'];
@@ -1507,9 +1459,8 @@
       }
     });
 
-    /* 3 Semantic Themes */
     const THEMES = ['dark', 'spruce', 'light'];
-    const THEME_LABELS = { dark: '🎨 โทน: มืด', spruce: '🎨 โทน: คอร์ตเขียว', light: '🎨 โทน: สว่าง' };
+    const THEME_LABELS = { dark: '🎨 มืด', spruce: '🎨 เขียว', light: '🎨 สว่าง' };
     const THEME_HEX = { dark: '#0b0f17', spruce: '#071f18', light: '#eef2f7' };
 
     function applyTheme(t) {
@@ -1526,7 +1477,6 @@
       applyTheme(THEMES[(THEMES.indexOf(cur) + 1) % THEMES.length]);
     });
 
-    /* F11-Aware Fullscreen */
     const btnFull = document.getElementById('btnFullscreen');
     function isApiFs() { return Boolean(document.fullscreenElement || document.webkitFullscreenElement); }
     function isF11Fs() {
@@ -1536,7 +1486,7 @@
     }
     function syncFsBtn() {
       if (isApiFs()) { btnFull.textContent = '✕ ย่อจอ'; btnFull.classList.add('active-on'); }
-      else if (isF11Fs()) { btnFull.textContent = '⛶ เต็มจอ (F11)'; btnFull.classList.add('active-on'); }
+      else if (isF11Fs()) { btnFull.textContent = '⛶ F11'; btnFull.classList.add('active-on'); }
       else { btnFull.textContent = '⛶ เต็มจอ'; btnFull.classList.remove('active-on'); }
     }
     btnFull.addEventListener('click', async () => {
@@ -1560,7 +1510,6 @@
     document.addEventListener('webkitfullscreenchange', syncFsBtn);
     window.addEventListener('resize', syncFsBtn);
 
-    /* QR Modal */
     const qrModal = document.getElementById('qrModal');
     document.getElementById('btnZoomQr').addEventListener('click', () => qrModal.showModal());
     document.getElementById('btnCloseQrModal').addEventListener('click', () => qrModal.close());
@@ -1573,12 +1522,15 @@
     setInterval(tickClock, 1000);
     tickClock();
 
+    /* KEYBOARD 1-4 VIEW SWITCHING (SUPPORTS BOTH ENGLISH & THAI LAYOUTS + NUMPAD!) */
     window.addEventListener('keydown', (ev) => {
       if (qrModal.open) return;
-      if (ev.key === '1') setMode('overview');
-      if (ev.key === '2') setMode('courts2x5');
-      if (ev.key === '3') setMode('standings');
-      if (ev.key === '4') setMode('playoffs');
+      if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
+      if (['INPUT', 'SELECT', 'TEXTAREA'].includes(ev.target.tagName)) return;
+      if (ev.key === '1' || ev.code === 'Digit1' || ev.code === 'Numpad1') setMode('overview');
+      else if (ev.key === '2' || ev.code === 'Digit2' || ev.code === 'Numpad2') setMode('courts2x5');
+      else if (ev.key === '3' || ev.code === 'Digit3' || ev.code === 'Numpad3') setMode('standings');
+      else if (ev.key === '4' || ev.code === 'Digit4' || ev.code === 'Numpad4') setMode('playoffs');
     });
 
     window.addEventListener('storage', (ev) => { if (ev.key === STORAGE_KEY) { state = readState(); renderDashboard(); } });
