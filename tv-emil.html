@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BNI Badminton Cup 2027 — Arena Display (Emil Design Engineering)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Anuphan:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       EMIL KOWALSKI DESIGN ENGINEERING TOKENS & CUSTOM CURVES
+       - Never `transition: all` — specify exact GPU properties (`transform`, `opacity`, `clip-path`, `filter`)
+       - Never `ease-in` — strong custom `ease-out` & `ease-in-out`
+       - Never `scale(0)` — enter from `scale(0.95)` + `opacity: 0`
+       - Keyboard-initiated switches skip animation (`0ms`)
+       ========================================================================= */
+    :root {
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+      --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+    }
+
+    :root,
+    [data-theme="dark"] {
+      --bg-base: #09090B;
+      --bg-surface: #111114;
+      --bg-elevated: #18181C;
+      --bg-pill: #202026;
+      --text-primary: #FAFAFA;
+      --text-secondary: #A1A1AA;
+      --text-muted: #71717A;
+      --border-subtle: rgba(255, 255, 255, 0.07);
+      --border-active: rgba(255, 255, 255, 0.15);
+      --specular-top: rgba(255, 255, 255, 0.05);
+      --bni-crimson: #E11D2E;
+      --bni-soft: rgba(225, 29, 46, 0.14);
+      --emerald: #10B981;
+      --emerald-soft: rgba(16, 185, 129, 0.13);
+      --amber: #F59E0B;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --tab-active-bg: #FAFAFA;
+      --tab-active-ink: #09090B;
+      --shadow-popover: 0 20px 44px -12px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.1);
+    }
+
+    [data-theme="light"] {
+      --bg-base: #F6F6F7;
+      --bg-surface: #FFFFFF;
+      --bg-elevated: #F1F1F4;
+      --bg-pill: #E6E6EB;
+      --text-primary: #09090B;
+      --text-secondary: #52525B;
+      --text-muted: #71717A;
+      --border-subtle: rgba(9, 9, 11, 0.07);
+      --border-active: rgba(9, 9, 11, 0.15);
+      --specular-top: rgba(255, 255, 255, 0.8);
+      --bni-crimson: #CF2030;
+      --bni-soft: rgba(207, 32, 48, 0.10);
+      --emerald: #059669;
+      --emerald-soft: rgba(5, 150, 105, 0.11);
+      --amber: #D97706;
+      --amber-soft: rgba(217, 119, 6, 0.12);
+      --tab-active-bg: #09090B;
+      --tab-active-ink: #FAFAFA;
+      --shadow-popover: 0 18px 40px -12px rgba(9, 9, 11, 0.16), 0 0 0 1px rgba(9, 9, 11, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: var(--bg-base);
+      color: var(--text-primary);
+      font-family: 'Inter', 'Anuphan', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    .mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+    .truncate { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* =========================================================================
+       SHELL LAYOUT (16:9 65" TV Viewport — Zero Scroll)
+       ========================================================================= */
+    .arena-shell {
+      width: 100vw;
+      height: 100vh;
+      padding: 16px 22px;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      gap: 14px;
+    }
+
+    .card-surface {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: inset 0 1px 0 var(--specular-top);
+      border-radius: 14px;
+    }
+
+    /* Staggered Non-Uniform Entrance (0ms, 45ms, 85ms) — Never blocks interaction */
+    .stagger-in {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      transition: opacity 280ms var(--ease-out), transform 280ms var(--ease-out);
+      @starting-style {
+        opacity: 0;
+        transform: translateY(8px) scale(0.985);
+      }
+    }
+    .stagger-1 { transition-delay: 0ms; }
+    .stagger-2 { transition-delay: 45ms; }
+    .stagger-3 { transition-delay: 85ms; }
+
+    /* =========================================================================
+       TOP BAR + DYNAMIC ISLAND PILL + DUPLICATED CLIP-PATH TABS
+       ========================================================================= */
+    .top-bar {
+      padding: 10px 18px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 16px;
+      position: relative;
+      z-index: 40;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .bni-emblem {
+      background: var(--bni-crimson);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: clamp(0.9rem, 1.05vw, 1.35rem);
+      padding: 5px 11px;
+      border-radius: 8px;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+
+    .brand-copy h1 {
+      font-size: clamp(1.02rem, 1.3vw, 1.7rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+    .brand-copy p {
+      font-size: clamp(0.74rem, 0.82vw, 1.05rem);
+      color: var(--text-muted);
+    }
+
+    /* Emil's Signature: Duplicated Tab List with `clip-path: inset(...)` */
+    .clip-tabs-wrap {
+      position: relative;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 4px;
+      display: inline-flex;
+    }
+    .clip-tabs-list {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+    .clip-tab-btn {
+      height: 38px;
+      padding: 0 15px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: clamp(0.78rem, 0.88vw, 1.12rem);
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: transform 140ms var(--ease-out), color 150ms ease;
+    }
+    .clip-tab-btn:active {
+      transform: scale(0.97);
+    }
+    .kbd-hint {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72em;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(128, 128, 128, 0.16);
+      opacity: 0.75;
+    }
+
+    /* Overlay duplicated active list clipped cleanly */
+    .clip-tabs-overlay {
+      position: absolute;
+      inset: 4px;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      background: var(--tab-active-bg);
+      border-radius: 7px;
+      clip-path: inset(0 66% 0 0 round 7px);
+      transition: clip-path 220ms var(--ease-out);
+    }
+    /* Keyboard shortcut triggers instant 0ms switch (Raycast rule!) */
+    .clip-tabs-overlay[data-instant="true"] {
+      transition-duration: 0ms;
+    }
+    .clip-tabs-overlay .clip-tab-clone {
+      height: 38px;
+      padding: 0 15px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--tab-active-ink);
+      font-size: clamp(0.78rem, 0.88vw, 1.12rem);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Right Controls + Responsive Press Buttons (`scale(0.97)`) */
+    .right-controls {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      position: relative;
+    }
+
+    .emil-btn {
+      position: relative;
+      height: 40px;
+      padding: 0 13px;
+      border-radius: 9px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: clamp(0.76rem, 0.85vw, 1.08rem);
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      overflow: hidden;
+      transition: transform 150ms var(--ease-out), background-color 150ms ease, border-color 150ms ease;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .emil-btn:hover {
+        border-color: var(--border-active);
+        background: var(--bg-pill);
+      }
+    }
+    .emil-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Emil's Hold-to-Trigger Pattern (`clip-path: inset(0 100% 0 0)`) */
+    .hold-btn .hold-fill {
+      position: absolute;
+      inset: 0;
+      background: var(--bni-soft);
+      border-right: 2px solid var(--bni-crimson);
+      clip-path: inset(0 100% 0 0);
+      transition: clip-path 180ms var(--ease-out);
+      pointer-events: none;
+    }
+    .hold-btn.is-holding .hold-fill {
+      clip-path: inset(0 0% 0 0);
+      transition: clip-path 1100ms linear;
+    }
+
+    /* Dynamic Island Live Indicator + Clock */
+    .island-clock {
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: clamp(0.88rem, 1.08vw, 1.4rem);
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 160ms var(--ease-out), border-color 150ms ease;
+    }
+    .island-clock:active { transform: scale(0.97); }
+    .live-beacon {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 0 3px var(--emerald-soft);
+    }
+
+    /* Instant-Subsequent Tooltip System */
+    .emil-tooltip {
+      position: fixed;
+      z-index: 90;
+      padding: 6px 10px;
+      border-radius: 7px;
+      background: var(--text-primary);
+      color: var(--bg-base);
+      font-size: 0.78rem;
+      font-weight: 600;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(-50%, 4px) scale(0.96);
+      transform-origin: top center;
+      transition: opacity 125ms var(--ease-out), transform 125ms var(--ease-out);
+    }
+    .emil-tooltip[data-open="true"] {
+      opacity: 1;
+      transform: translate(-50%, 8px) scale(1);
+    }
+    .emil-tooltip[data-instant="true"] {
+      transition-duration: 0ms;
+    }
+
+    /* Origin-Aware Popover (`transform-origin: top right`, asymmetric enter/exit) */
+    .origin-popover {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      width: 310px;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--bg-surface);
+      box-shadow: var(--shadow-popover);
+      transform-origin: top right;
+      opacity: 0;
+      transform: scale(0.95) translateY(-4px);
+      pointer-events: none;
+      transition: opacity 150ms var(--ease-out), transform 150ms var(--ease-out);
+      z-index: 80;
+    }
+    .origin-popover[data-open="true"] {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+      pointer-events: auto;
+      transition: opacity 210ms var(--ease-out), transform 210ms var(--ease-out);
+    }
+    .slot-grid-btns {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .slot-pick-btn {
+      height: 36px;
+      border-radius: 7px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 140ms var(--ease-out), background-color 140ms ease;
+    }
+    .slot-pick-btn:active { transform: scale(0.96); }
+    .slot-pick-btn.active {
+      background: var(--bni-crimson);
+      border-color: var(--bni-crimson);
+      color: #fff;
+    }
+
+    /* =========================================================================
+       VIEWPORT STAGE + BLUR-MASKED TRANSITION (`filter: blur(2px)`)
+       ========================================================================= */
+    .stage-container {
+      min-height: 0;
+      display: grid;
+      transition: opacity 190ms var(--ease-out), filter 190ms var(--ease-out), transform 190ms var(--ease-out);
+    }
+    .stage-container.is-morphing {
+      opacity: 0.68;
+      filter: blur(2.5px);
+      transform: scale(0.994);
+    }
+
+    .view-grid-overview {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 14px;
+      min-height: 0;
+    }
+
+    .pane {
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      min-width: 0;
+    }
+
+    .pane-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      flex-shrink: 0;
+    }
+    .pane-title {
+      font-size: clamp(0.95rem, 1.18vw, 1.52rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .pill-tag {
+      font-size: clamp(0.72rem, 0.82vw, 1.04rem);
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+    }
+    .pill-tag.emerald {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border-color: rgba(16, 185, 129, 0.25);
+    }
+    .pill-tag.crimson {
+      background: var(--bni-soft);
+      color: var(--bni-crimson);
+      border-color: rgba(225, 29, 46, 0.25);
+    }
+
+    /* LEFT: 3 COURT ZONES + BLUR-MORPHING DIGITS */
+    .zones-list {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-rows: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .zone-tile {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 11px;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 0;
+      transition: transform 180ms var(--ease-out), border-color 180ms ease;
+    }
+    .zone-tile.just-updated {
+      border-color: var(--emerald);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .zone-tile:hover {
+        transform: translateY(-2px);
+        border-color: var(--border-active);
+      }
+    }
+
+    .zt-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: clamp(0.74rem, 0.86vw, 1.1rem);
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .zt-match {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      align-items: center;
+      gap: 14px;
+    }
+    .zt-team {
+      font-size: clamp(1.04rem, 1.38vw, 1.85rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .zt-team.end { text-align: right; }
+    .zt-team.lead { color: var(--emerald); }
+
+    .zt-score-pill {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-active);
+      padding: 3px 15px;
+      border-radius: 999px;
+      font-size: clamp(1.1rem, 1.5vw, 2.0rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Blur-masked digit morph */
+    .morph-num {
+      display: inline-block;
+      transition: transform 200ms var(--ease-out), filter 200ms ease, opacity 200ms ease;
+    }
+    .morph-num.changing {
+      transform: translateY(-16%) scale(0.94);
+      filter: blur(2px);
+      opacity: 0.6;
+    }
+
+    .zt-cats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .zt-cat-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 6px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: clamp(0.76rem, 0.88vw, 1.15rem);
+      transition: border-color 180ms ease, background-color 180ms ease;
+    }
+    .zt-cat-box.done {
+      border-color: rgba(16, 185, 129, 0.32);
+      background: var(--emerald-soft);
+    }
+
+    .ondeck-bar {
+      margin-top: 12px;
+      padding: 9px 14px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      font-size: clamp(0.74rem, 0.86vw, 1.1rem);
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    /* RIGHT: FLIP-ANIMATED GPU LEADERBOARD (`transform: translateY(...)`) */
+    .flip-board {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      position: relative;
+    }
+
+    .flip-row {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 32px minmax(0, 1fr) auto auto;
+      align-items: center;
+      gap: 10px;
+      padding: 0 12px;
+      border-radius: 9px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      min-height: 0;
+      will-change: transform;
+    }
+    .flip-row.top-four {
+      border-color: rgba(16, 185, 129, 0.28);
+      background: linear-gradient(90deg, var(--emerald-soft) 0%, var(--bg-elevated) 55%);
+    }
+    .flip-row.cutline-divider {
+      margin-bottom: 6px;
+      position: relative;
+    }
+    .flip-row.cutline-divider::after {
+      content: "TOP 4 PLAYOFF CUTLINE";
+      position: absolute;
+      right: 6px;
+      bottom: -9px;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--emerald);
+    }
+
+    .rk-pill {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      display: inline-grid;
+      place-items: center;
+      font-size: clamp(0.75rem, 0.85vw, 1.08rem);
+      font-weight: 700;
+      background: var(--bg-surface);
+      color: var(--text-muted);
+    }
+    .flip-row.top-four .rk-pill {
+      background: var(--emerald);
+      color: #022C22;
+    }
+
+    .rk-name {
+      font-size: clamp(0.86rem, 1.02vw, 1.32rem);
+      font-weight: 600;
+    }
+    .rk-tie {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+    .rk-diff {
+      font-size: clamp(0.75rem, 0.86vw, 1.1rem);
+      color: var(--text-muted);
+    }
+    .rk-pts {
+      font-size: clamp(1.02rem, 1.28vw, 1.65rem);
+      font-weight: 700;
+      min-width: 2.2ch;
+      text-align: right;
+    }
+
+    /* VIEW 2: 9+1 SPATIAL COURT GRID */
+    .nine-courts-grid {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    /* VIEW 3: PLAYOFFS BRACKET */
+    .playoffs-grid {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr 0.95fr;
+      gap: 14px;
+    }
+
+    /* BOTTOM STATUS BAR */
+    .bottom-bar {
+      padding: 9px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .bottom-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+    .bottom-qr {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-left: 14px;
+      border-left: 1px solid var(--border-subtle);
+      flex-shrink: 0;
+    }
+    .bottom-qr img {
+      width: 38px;
+      height: 38px;
+      border-radius: 6px;
+      background: #fff;
+      padding: 2px;
+    }
+
+    /* =========================================================================
+       EMIL'S SONNER STACKED LIVE TOASTS (`translateY(100%)`, Hover Expand,
+       Invisible Gap Pseudo-Elements, Auto-Pause When Document Hidden)
+       ========================================================================= */
+    .sonner-toaster {
+      position: fixed;
+      right: 26px;
+      bottom: 78px;
+      width: 356px;
+      z-index: 95;
+      pointer-events: none;
+    }
+    .sonner-toast {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      background: var(--bg-surface);
+      box-shadow: var(--shadow-popover);
+      border-left: 4px solid var(--emerald);
+      pointer-events: auto;
+      opacity: 1;
+      transform: translateY(var(--y, 0px)) scale(var(--s, 1));
+      transform-origin: bottom center;
+      transition: transform 400ms ease, opacity 400ms ease;
+
+      @starting-style {
+        opacity: 0;
+        transform: translateY(100%) scale(0.96);
+      }
+    }
+    /* Invisible pseudo-element gap filler so hover never drops between stacked toasts */
+    .sonner-toast::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 100%;
+      height: 14px;
+    }
+    .sonner-toast.exiting {
+      opacity: 0;
+      transform: translateY(40%) scale(0.95);
+      transition-duration: 220ms;
+    }
+
+    /* Reduced Motion Accessibility (Keep comprehension opacity/color; remove movement) */
+    @media (prefers-reduced-motion: reduce) {
+      .stagger-in,
+      .zone-tile,
+      .emil-btn,
+      .clip-tabs-overlay,
+      .morph-num,
+      .origin-popover,
+      .sonner-toast,
+      .stage-container {
+        transition-property: opacity, background-color, border-color !important;
+        transform: none !important;
+        filter: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="arena-shell">
+    <!-- TOP BAR -->
+    <header class="card-surface top-bar stagger-in stagger-1">
+      <div class="brand-group">
+        <div class="bni-emblem">BNI</div>
+        <div class="brand-copy truncate">
+          <h1 class="truncate">FRIENDSHIP BADMINTON CUP 2027</h1>
+          <p class="truncate">เชียงใหม่ • ลำพูน • ลำปาง • เชียงราย — On Court Badminton (10 คอร์ต)</p>
+        </div>
+      </div>
+
+      <!-- DUPLICATED CLIP-PATH TABS (Seamless Color Wipe) -->
+      <div class="clip-tabs-wrap" id="clipTabsWrap" role="tablist" aria-label="สลับหน้าจอแสดงผล">
+        <div class="clip-tabs-list" id="baseTabList">
+          <button class="clip-tab-btn" role="tab" aria-selected="true" data-tab="overview">สนามสด &amp; อันดับ <span class="kbd-hint">1</span></button>
+          <button class="clip-tab-btn" role="tab" aria-selected="false" data-tab="courts">ผัง 10 คอร์ต <span class="kbd-hint">2</span></button>
+          <button class="clip-tab-btn" role="tab" aria-selected="false" data-tab="playoffs">สายชิงแชมป์ <span class="kbd-hint">3</span></button>
+        </div>
+        <!-- Clipped Active Clone Layer -->
+        <div class="clip-tabs-overlay" id="clipTabsOverlay" aria-hidden="true">
+          <div class="clip-tab-clone">สนามสด &amp; อันดับ <span class="kbd-hint">1</span></div>
+          <div class="clip-tab-clone">ผัง 10 คอร์ต <span class="kbd-hint">2</span></div>
+          <div class="clip-tab-clone">สายชิงแชมป์ <span class="kbd-hint">3</span></div>
+        </div>
+      </div>
+
+      <!-- RIGHT CONTROLS + ORIGIN-AWARE POPOVER -->
+      <div class="right-controls">
+        <!-- Hold-to-Simulate Live Toast & FLIP Rank Test -->
+        <button type="button" class="emil-btn hold-btn" id="btnHoldSim" data-tip="กดค้าง 1 วินาทีเพื่อจำลองผลคะแนนสดและดูแอนิเมชันสลับอันดับ">
+          <span class="hold-fill" aria-hidden="true"></span>
+          <span style="position:relative;z-index:1;">⚡ กดค้างจำลองสกอร์สด</span>
+        </button>
+
+        <button type="button" class="emil-btn" id="btnAutoCycle" data-tip="สลับหน้าจออัตโนมัติทุก 15 วินาที">วนจอ: ปิด</button>
+        <button type="button" class="emil-btn" id="btnTheme" data-tip="สลับโทนมืดและโทนสว่าง">โทนสว่าง</button>
+        <button type="button" class="emil-btn" id="btnFullscreen" data-tip="ขยายเต็มจอทีวี 65 นิ้ว">เต็มจอ</button>
+
+        <button type="button" class="island-clock tabular" id="btnSlotPopover" aria-expanded="false" data-tip="คลิกเพื่อเลือกล็อกรอบแข่งขันบนจอทีวี">
+          <span class="live-beacon" aria-hidden="true"></span>
+          <span id="emilClock">09:00:00</span>
+        </button>
+
+        <!-- Origin-Aware Popover (scales from top-right trigger!) -->
+        <div class="origin-popover" id="slotPopover" role="dialog" aria-label="เลือกรอบการแข่งขัน">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:0.86rem;">ล็อกรอบเวลาแสดงผล</strong>
+            <span style="font-size:0.75rem;color:var(--text-muted);">Origin-Aware</span>
+          </div>
+          <div class="slot-grid-btns" id="slotPickerGrid"></div>
+          <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border-subtle);display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;">
+            <a href="./index.html" target="_blank" rel="noopener" style="color:var(--bni-crimson);font-weight:600;text-decoration:none;">เปิดโต๊ะกรอกคะแนน ↗</a>
+            <span style="color:var(--text-muted);">คีย์ลัด 1 / 2 / 3</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN STAGE -->
+    <main class="stage-container stagger-in stagger-2" id="stageContainer">
+      <!-- VIEW 1: OVERVIEW (LIVE ZONES + GPU FLIP LEADERBOARD) -->
+      <div class="view-grid-overview" id="viewOverview">
+        <section class="card-surface pane">
+          <div class="pane-head">
+            <div class="pane-title">
+              <span id="emilRoundHeading">กำลังแข่งขัน รอบเวลาที่ 1</span>
+              <span class="pill-tag crimson tabular" id="emilRoundTime">09.00–09.30 น.</span>
+            </div>
+            <span class="pill-tag tabular" id="emilMatchRatio">บันทึกแล้ว 0 / 84 ประเภท</span>
+          </div>
+
+          <div class="zones-list" id="emilZonesList"></div>
+
+          <div class="ondeck-bar">
+            <div class="truncate"><strong>พักรอบนี้:</strong> <span id="emilByeNames">-</span></div>
+            <div class="truncate" style="text-align:right;"><strong>คิวถัดไป:</strong> <span id="emilNextNames">-</span></div>
+          </div>
+        </section>
+
+        <section class="card-surface pane">
+          <div class="pane-head">
+            <div class="pane-title">อันดับคะแนนสะสมสด</div>
+            <span class="pill-tag emerald" id="emilCutlineBadge">เส้นตัด #4: 0 คะแนน</span>
+          </div>
+          <div class="flip-board" id="emilFlipBoard"></div>
+        </section>
+      </div>
+
+      <!-- VIEW 2: 9+1 SPATIAL COURT GRID -->
+      <section class="card-surface pane" id="viewCourts" style="display:none;">
+        <div class="pane-head">
+          <div class="pane-title">
+            <span id="emilFloorTitle">ผังสกอร์รายคอร์ต (คอร์ต 1 ถึง คอร์ต 9)</span>
+          </div>
+          <span class="pill-tag">คอร์ต 10 เปิดสำหรับวอร์มอัป</span>
+        </div>
+        <div class="nine-courts-grid" id="emilNineCourts"></div>
+      </section>
+
+      <!-- VIEW 3: PLAYOFFS BRACKET -->
+      <section class="card-surface pane" id="viewPlayoffs" style="display:none;">
+        <div class="pane-head">
+          <div class="pane-title">สายตัดเชือกชิงแชมป์ 4 แชพเตอร์นำ (Playoffs)</div>
+          <span class="pill-tag crimson">คู่ชิงชนะเลิศแข่งเรียงทีละประเภทบนคอร์ตกลาง</span>
+        </div>
+        <div class="playoffs-grid" id="emilPlayoffsGrid"></div>
+      </section>
+    </main>
+
+    <!-- BOTTOM STATUS BAR -->
+    <footer class="card-surface bottom-bar stagger-in stagger-3">
+      <div class="bottom-left">
+        <span class="pill-tag crimson">ประกาศโต๊ะกลาง</span>
+        <span class="truncate" style="font-size:clamp(0.84rem,0.96vw,1.24rem);font-weight:500;" id="emilAnnouncement">กัปตันทีมรอบถัดไปกรุณาส่งใบรายชื่อล่วงหน้าอย่างน้อย 10 นาทีที่โต๊ะกลาง และวอร์มอัปได้ที่คอร์ต 10 ค่ะ</span>
+      </div>
+      <div class="bottom-qr" id="emilQrWrap">
+        <div style="text-align:right;font-size:0.76rem;">
+          <strong>สแกนดูตารางบนมือถือ</strong>
+          <div style="color:var(--text-muted);">อัปเดตเรียลไทม์</div>
+        </div>
+        <img id="emilQrImg" alt="QR" onerror="document.getElementById('emilQrWrap').style.display='none';" />
+      </div>
+    </footer>
+  </div>
+
+  <!-- SONNER-STYLE STACKED LIVE SCORE TOASTER -->
+  <div class="sonner-toaster" id="sonnerToaster" aria-live="polite"></div>
+
+  <!-- SHARED TOOLTIP (Skips delay & animation on adjacent hovers!) -->
+  <div class="emil-tooltip" id="sharedTooltip" role="tooltip"></div>
+
+  <script>
+    const FIXTURE_SCHEDULES = {
+      8: [
+        { slot: 1, time: '09.00–09.30 น.', ties: [[1,8],[2,7],[3,6]], byes: [4,5] },
+        { slot: 2, time: '09.30–10.00 น.', ties: [[8,6],[2,5],[3,4]], byes: [1,7] },
+        { slot: 3, time: '10.00–10.30 น.', ties: [[1,6],[7,5],[8,4]], byes: [2,3] },
+        { slot: 4, time: '10.30–11.00 น.', ties: [[4,5],[1,7],[2,3]], byes: [6,8] },
+        { slot: 5, time: '11.00–11.30 น.', ties: [[6,4],[7,3],[8,2]], byes: [1,5] },
+        { slot: 6, time: '11.30–12.00 น.', ties: [[1,4],[5,3],[6,2]], byes: [7,8] },
+        { slot: 7, time: '13.00–13.30 น.', ties: [[1,3],[5,8],[6,7]], byes: [2,4] },
+        { slot: 8, time: '13.30–14.00 น.', ties: [[1,5],[7,8],[4,2]], byes: [3,6] },
+        { slot: 9, time: '14.00–14.30 น.', ties: [[1,2],[3,8],[4,7]], byes: [5,6] },
+        { slot: 10, time: '14.30–14.55 น.', ties: [[5,6]], byes: [1,2,3,4,7,8] }
+      ],
+      7: [
+        { slot: 1, time: '09.00–09.35 น.', ties: [[2,7],[3,6],[4,5]], byes: [1] },
+        { slot: 2, time: '09.35–10.10 น.', ties: [[1,7],[2,5],[3,4]], byes: [6] },
+        { slot: 3, time: '10.10–10.45 น.', ties: [[1,6],[7,5],[2,3]], byes: [4] },
+        { slot: 4, time: '10.45–11.20 น.', ties: [[1,5],[6,4],[7,3]], byes: [2] },
+        { slot: 5, time: '12.45–13.20 น.', ties: [[1,4],[5,3],[6,2]], byes: [7] },
+        { slot: 6, time: '13.20–13.55 น.', ties: [[1,3],[4,2],[6,7]], byes: [5] },
+        { slot: 7, time: '13.55–14.30 น.', ties: [[1,2],[4,7],[5,6]], byes: [3] }
+      ],
+      6: [
+        { slot: 1, time: '09.00–09.40 น.', ties: [[1,6],[2,5],[3,4]], byes: [] },
+        { slot: 2, time: '09.50–10.30 น.', ties: [[1,5],[6,4],[2,3]], byes: [] },
+        { slot: 3, time: '10.40–11.20 น.', ties: [[1,4],[5,3],[6,2]], byes: [] },
+        { slot: 4, time: '13.00–13.40 น.', ties: [[1,3],[4,2],[5,6]], byes: [] },
+        { slot: 5, time: '13.50–14.30 น.', ties: [[1,2],[3,6],[4,5]], byes: [] }
+      ]
+    };
+
+    const CATEGORIES = [
+      { key: 'wd', label: 'หญิงคู่' },
+      { key: 'xd', label: 'คู่ผสม' },
+      { key: 'md', label: 'ชายคู่' }
+    ];
+
+    const ZONE_INFO = [
+      { name: 'โซน A', courts: 'คอร์ต 1–3' },
+      { name: 'โซน B', courts: 'คอร์ต 4–6' },
+      { name: 'โซน C', courts: 'คอร์ต 7–9' }
+    ];
+
+    const STORAGE_KEY = 'bni_badminton_cup_2027_v1';
+    const liveChannel = typeof BroadcastChannel !== 'undefined'
+      ? new BroadcastChannel('bni_badminton_cup_2027_live')
+      : null;
+
+    function defaultState() {
+      return {
+        teamCount: 8,
+        publicUrl: 'https://one2joe.github.io/badminton-cup/',
+        tvPinSlot: 'auto',
+        tvAnnouncement: '',
+        teams: {
+          1: 'BNI Winner (เชียงใหม่)',
+          2: 'BNI Honor (เชียงใหม่)',
+          3: 'BNI Ingenious (เชียงใหม่)',
+          4: 'BNI Challenger (เชียงใหม่)',
+          5: 'BNI Pinnacle (เชียงใหม่)',
+          6: 'BNI Possible (ลำพูน)',
+          7: 'BNI Family (ลำปาง)',
+          8: 'BNI Harmony (เชียงราย)'
+        },
+        scores: {},
+        playoffs: { sf1: {}, sf2: {}, final: {}, third: {} }
+      };
+    }
+
+    let state = readState();
+    let prevScoreSnapshot = snapshotScores(state);
+    let currentTab = 'overview';
+    let autoCycle = false;
+    let cycleInterval = null;
+
+    function readState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? Object.assign(defaultState(), JSON.parse(raw)) : defaultState();
+      } catch (e) {
+        return defaultState();
+      }
+    }
+
+    function writeState() {
+      state.updatedAt = Date.now();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      if (liveChannel) liveChannel.postMessage({ type: 'STATE_UPDATED', ts: state.updatedAt });
+    }
+
+    function shortTeam(id) {
+      return String(state.teams[id] || `ทีม T${id}`).replace(/\s*\(.*\)/, '');
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    function tieKey(a, b) {
+      return a < b ? `${state.teamCount}_${a}_${b}` : `${state.teamCount}_${b}_${a}`;
+    }
+
+    function getCatScore(a, b, catKey) {
+      const rec = (state.scores[tieKey(a, b)] && state.scores[tieKey(a, b)][catKey]) || { p1: '', p2: '' };
+      return a < b ? { sA: rec.p1, sB: rec.p2 } : { sA: rec.p2, sB: rec.p1 };
+    }
+
+    function parseScore(sA, sB) {
+      if (sA === '' || sB === '' || sA == null || sB == null) return null;
+      const nA = parseInt(sA, 10), nB = parseInt(sB, 10);
+      if (Number.isNaN(nA) || Number.isNaN(nB) || nA === nB) return null;
+      return { nA, nB };
+    }
+
+    function snapshotScores(st) {
+      const snap = {};
+      const n = st.teamCount || 8;
+      for (let i = 1; i <= n; i++) {
+        for (let j = i + 1; j <= n; j++) {
+          const k = `${n}_${i}_${j}`;
+          CATEGORIES.forEach(c => {
+            const rec = (st.scores[k] && st.scores[k][c.key]) || { p1: '', p2: '' };
+            const p = parseScore(rec.p1, rec.p2);
+            if (p) snap[`${i}_${j}_${c.key}`] = `${p.nA}-${p.nB}`;
+          });
+        }
+      }
+      return snap;
+    }
+
+    /* =========================================================================
+       1. DUPLICATED CLIP-PATH TABS (Mouse = 220ms ease-out | Keyboard = 0ms instant!)
+       ========================================================================= */
+    function updateTabClip(tabName, isKeyboard = false) {
+      const btns = Array.from(document.querySelectorAll('#baseTabList .clip-tab-btn'));
+      const targetBtn = btns.find(b => b.dataset.tab === tabName) || btns[0];
+      const listEl = document.getElementById('baseTabList');
+      const overlay = document.getElementById('clipTabsOverlay');
+
+      btns.forEach(b => b.setAttribute('aria-selected', String(b === targetBtn)));
+
+      const listRect = listEl.getBoundingClientRect();
+      const btnRect = targetBtn.getBoundingClientRect();
+      if (listRect.width > 0) {
+        const leftPct = ((btnRect.left - listRect.left) / listRect.width) * 100;
+        const rightPct = 100 - (((btnRect.right - listRect.left) / listRect.width) * 100);
+        overlay.dataset.instant = isKeyboard ? 'true' : 'false';
+        overlay.style.clipPath = `inset(0 ${rightPct.toFixed(2)}% 0 ${leftPct.toFixed(2)}% round 7px)`;
+      }
+
+      if (currentTab !== tabName) {
+        currentTab = tabName;
+        const stage = document.getElementById('stageContainer');
+        const swapDom = () => {
+          document.getElementById('viewOverview').style.display = tabName === 'overview' ? 'grid' : 'none';
+          document.getElementById('viewCourts').style.display = tabName === 'courts' ? 'flex' : 'none';
+          document.getElementById('viewPlayoffs').style.display = tabName === 'playoffs' ? 'flex' : 'none';
+        };
+
+        // Never animate keyboard-initiated actions!
+        if (isKeyboard) {
+          swapDom();
+        } else {
+          stage.classList.add('is-morphing');
+          setTimeout(() => {
+            swapDom();
+            requestAnimationFrame(() => stage.classList.remove('is-morphing'));
+          }, 110);
+        }
+      }
+    }
+
+    document.querySelectorAll('#baseTabList .clip-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => updateTabClip(btn.dataset.tab, false));
+    });
+    window.addEventListener('resize', () => updateTabClip(currentTab, true));
+
+    // Keyboard shortcuts 1, 2, 3 -> 0ms instant (Raycast Principle)
+    window.addEventListener('keydown', (ev) => {
+      if (ev.key === '1') updateTabClip('overview', true);
+      if (ev.key === '2') updateTabClip('courts', true);
+      if (ev.key === '3') updateTabClip('playoffs', true);
+      if (ev.key === 'Escape') closePopover();
+    });
+
+    /* =========================================================================
+       2. SONNER STACKED TOAST ENGINE (Hover-Expand + Hidden-Tab Timer Pause)
+       ========================================================================= */
+    const activeToasts = [];
+    let toasterHovered = false;
+    const toasterEl = document.getElementById('sonnerToaster');
+
+    toasterEl.addEventListener('mouseenter', () => {
+      toasterHovered = true;
+      layoutToasts();
+    });
+    toasterEl.addEventListener('mouseleave', () => {
+      toasterHovered = false;
+      layoutToasts();
+    });
+
+    function pushScoreToast(title, detail) {
+      const el = document.createElement('div');
+      el.className = 'sonner-toast';
+      el.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.76rem;color:var(--emerald);font-weight:700;">
+          <span>⚡ อัปเดตผลคะแนนสด</span>
+          <span class="mono" style="color:var(--text-muted);">${new Date().toTimeString().slice(0,5)}</span>
+        </div>
+        <div style="font-size:0.94rem;font-weight:700;margin-top:3px;" class="truncate">${escapeHtml(title)}</div>
+        <div style="font-size:0.82rem;color:var(--text-secondary);margin-top:1px;" class="truncate">${escapeHtml(detail)}</div>
+      `;
+      toasterEl.appendChild(el);
+
+      const item = { el, remaining: 4200, lastTick: Date.now() };
+      activeToasts.unshift(item);
+      if (activeToasts.length > 3) {
+        const old = activeToasts.pop();
+        dismissToast(old);
+      }
+      layoutToasts();
+    }
+
+    function layoutToasts() {
+      activeToasts.forEach((t, idx) => {
+        if (toasterHovered) {
+          t.el.style.setProperty('--y', `${-idx * 78}px`);
+          t.el.style.setProperty('--s', '1');
+        } else {
+          t.el.style.setProperty('--y', `${-idx * 12}px`);
+          t.el.style.setProperty('--s', String(1 - idx * 0.05));
+        }
+        t.el.style.zIndex = String(90 - idx);
+      });
+    }
+
+    function dismissToast(item) {
+      const idx = activeToasts.indexOf(item);
+      if (idx >= 0) activeToasts.splice(idx, 1);
+      item.el.classList.add('exiting');
+      setTimeout(() => item.el.remove(), 230);
+      layoutToasts();
+    }
+
+    // Pause toast timers invisibly when tab hidden or hovered (Sonner Principle #4)
+    setInterval(() => {
+      const now = Date.now();
+      activeToasts.slice().forEach(t => {
+        if (document.hidden || toasterHovered) {
+          t.lastTick = now;
+          return;
+        }
+        t.remaining -= (now - t.lastTick);
+        t.lastTick = now;
+        if (t.remaining <= 0) dismissToast(t);
+      });
+    }, 200);
+
+    /* =========================================================================
+       3. INSTANT-SUBSEQUENT TOOLTIPS (Skip delay + 0ms on warm state)
+       ========================================================================= */
+    const tipEl = document.getElementById('sharedTooltip');
+    let tipWarm = false;
+    let tipDelayTimer = null;
+    let tipCoolTimer = null;
+
+    document.querySelectorAll('[data-tip]').forEach(target => {
+      target.addEventListener('mouseenter', () => {
+        clearTimeout(tipCoolTimer);
+        clearTimeout(tipDelayTimer);
+        const showNow = (instant) => {
+          const r = target.getBoundingClientRect();
+          tipEl.dataset.instant = instant ? 'true' : 'false';
+          tipEl.textContent = target.dataset.tip;
+          tipEl.style.left = `${Math.min(window.innerWidth - 150, Math.max(150, r.left + r.width / 2))}px`;
+          tipEl.style.top = `${r.bottom}px`;
+          tipEl.dataset.open = 'true';
+          tipWarm = true;
+        };
+        if (tipWarm) showNow(true);
+        else tipDelayTimer = setTimeout(() => showNow(false), 260);
+      });
+
+      target.addEventListener('mouseleave', () => {
+        clearTimeout(tipDelayTimer);
+        tipEl.dataset.open = 'false';
+        tipCoolTimer = setTimeout(() => { tipWarm = false; }, 350);
+      });
+    });
+
+    /* =========================================================================
+       4. ORIGIN-AWARE POPOVER (`transform-origin: top right`)
+       ========================================================================= */
+    const popBtn = document.getElementById('btnSlotPopover');
+    const popEl = document.getElementById('slotPopover');
+
+    function closePopover() {
+      popEl.dataset.open = 'false';
+      popBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    popBtn.addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      const open = popEl.dataset.open === 'true';
+      if (open) closePopover();
+      else {
+        popEl.dataset.open = 'true';
+        popBtn.setAttribute('aria-expanded', 'true');
+      }
+    });
+    document.addEventListener('click', (ev) => {
+      if (!popEl.contains(ev.target) && ev.target !== popBtn) closePopover();
+    });
+
+    /* =========================================================================
+       5. HOLD-TO-SIMULATE LIVE RALLY SCORE (`clip-path` 1.1s hold + 200ms snap)
+       ========================================================================= */
+    const holdBtn = document.getElementById('btnHoldSim');
+    let holdTimer = null;
+
+    function startHold(ev) {
+      if (ev.button && ev.button !== 0) return;
+      holdBtn.classList.add('is-holding');
+      clearTimeout(holdTimer);
+      holdTimer = setTimeout(() => {
+        holdBtn.classList.remove('is-holding');
+        simulateNextMatchScore();
+      }, 1050);
+    }
+
+    function cancelHold() {
+      holdBtn.classList.remove('is-holding');
+      clearTimeout(holdTimer);
+    }
+
+    holdBtn.addEventListener('pointerdown', startHold);
+    holdBtn.addEventListener('pointerup', cancelHold);
+    holdBtn.addEventListener('pointerleave', cancelHold);
+    holdBtn.addEventListener('pointercancel', cancelHold);
+
+    function simulateNextMatchScore() {
+      const schedule = FIXTURE_SCHEDULES[state.teamCount] || FIXTURE_SCHEDULES[8];
+      for (const sl of schedule) {
+        for (const [a, b] of sl.ties) {
+          for (const c of CATEGORIES) {
+            const cur = getCatScore(a, b, c.key);
+            if (!parseScore(cur.sA, cur.sB)) {
+              const key = tieKey(a, b);
+              if (!state.scores[key]) state.scores[key] = {};
+              const aWins = Math.random() >= 0.46;
+              const losePts = 11 + Math.floor(Math.random() * 9);
+              const p1 = (a < b ? aWins : !aWins) ? '21' : String(losePts);
+              const p2 = (a < b ? aWins : !aWins) ? String(losePts) : '21';
+              state.scores[key][c.key] = { p1, p2 };
+              writeState();
+              handleIncomingStateUpdate();
+              return;
+            }
+          }
+        }
+      }
+      pushScoreToast('บันทึกครบทุกแมตช์แล้ว', 'สามารถจัดการรอบตัดเชือกต่อได้ที่โต๊ะควบคุม');
+    }
+
+    /* =========================================================================
+       6. STANDINGS + 4-STEP TIE-BREAK + GPU FLIP REORDERING (`translateY`)
+       ========================================================================= */
+    function computeTournament() {
+      const n = state.teamCount;
+      const stats = {};
+      for (let i = 1; i <= n; i++) {
+        stats[i] = { id: i, name: shortTeam(i), tiesDone: 0, wins: 0, losses: 0, pf: 0, pa: 0, tieReason: '' };
+      }
+      const pairResults = {};
+      for (let i = 1; i <= n; i++) {
+        for (let j = i + 1; j <= n; j++) {
+          let wI = 0, wJ = 0, pfI = 0, pfJ = 0, valid = 0;
+          CATEGORIES.forEach(c => {
+            const { sA, sB } = getCatScore(i, j, c.key);
+            const p = parseScore(sA, sB);
+            if (p) {
+              valid++;
+              pfI += p.nA; pfJ += p.nB;
+              if (p.nA > p.nB) wI++; else wJ++;
+            }
+          });
+          if (valid > 0) {
+            stats[i].wins += wI; stats[i].losses += wJ; stats[i].pf += pfI; stats[i].pa += pfJ;
+            stats[j].wins += wJ; stats[j].losses += wI; stats[j].pf += pfJ; stats[j].pa += pfI;
+            if (valid === 3) { stats[i].tiesDone++; stats[j].tiesDone++; }
+            pairResults[`${i}_${j}`] = { wA: wI, wB: wJ, pfA: pfI, pfB: pfJ };
+          }
+        }
+      }
+
+      function getDirect(a, b) {
+        if (a < b) return pairResults[`${a}_${b}`] || null;
+        const r = pairResults[`${b}_${a}`];
+        return r ? { wA: r.wB, wB: r.wA, pfA: r.pfB, pfB: r.pfA } : null;
+      }
+
+      function groupByValue(ids, fn) {
+        const m = new Map();
+        ids.forEach(id => {
+          const v = fn(id);
+          if (!m.has(v)) m.set(v, []);
+          m.get(v).push(id);
+        });
+        return Array.from(m.entries()).sort((a, b) => b[0] - a[0]).map(([val, items]) => ({ val, items }));
+      }
+
+      function resolveGroup(ids) {
+        if (ids.length <= 1) return ids;
+        if (ids.length === 2) {
+          const [a, b] = ids;
+          const d = getDirect(a, b);
+          if (d && d.wA !== d.wB && (stats[a].wins > 0 || stats[b].wins > 0)) {
+            if (d.wA > d.wB) { stats[a].tieReason = 'H2H'; return [a, b]; }
+            stats[b].tieReason = 'H2H'; return [b, a];
+          }
+        }
+        if (ids.length >= 3) {
+          const mlW = {}; ids.forEach(id => { mlW[id] = 0; });
+          for (let x = 0; x < ids.length; x++) {
+            for (let y = x + 1; y < ids.length; y++) {
+              const d = getDirect(ids[x], ids[y]);
+              if (d) { mlW[ids[x]] += d.wA; mlW[ids[y]] += d.wB; }
+            }
+          }
+          const b = groupByValue(ids, id => mlW[id]);
+          if (b.length > 1) {
+            b[0].items.forEach(id => { if (stats[id].wins > 0) stats[id].tieReason = 'มินิลีก'; });
+            return b.flatMap(g => resolveGroup(g.items));
+          }
+        }
+        const mlD = {}; ids.forEach(id => { mlD[id] = 0; });
+        for (let x = 0; x < ids.length; x++) {
+          for (let y = x + 1; y < ids.length; y++) {
+            const d = getDirect(ids[x], ids[y]);
+            if (d) { mlD[ids[x]] += (d.pfA - d.pfB); mlD[ids[y]] += (d.pfB - d.pfA); }
+          }
+        }
+        const db = groupByValue(ids, id => mlD[id]);
+        if (db.length > 1) {
+          db[0].items.forEach(id => { if (stats[id].wins > 0) stats[id].tieReason = 'ลูกได้เสียกลุ่มเท่า'; });
+          return db.flatMap(g => resolveGroup(g.items));
+        }
+        return [...ids].sort((a, b) => {
+          const da = stats[a].pf - stats[a].pa, db2 = stats[b].pf - stats[b].pa;
+          if (db2 !== da) return db2 - da;
+          if (stats[b].pf !== stats[a].pf) return stats[b].pf - stats[a].pf;
+          return a - b;
+        });
+      }
+
+      const allIds = Object.keys(stats).map(Number);
+      const ordered = groupByValue(allIds, id => stats[id].wins).flatMap(b => resolveGroup(b.items));
+      return ordered.map((id, i) => ({ rank: i + 1, ...stats[id], diff: stats[id].pf - stats[id].pa }));
+    }
+
+    function isSlotComplete(slotObj) {
+      return slotObj.ties.every(([a, b]) =>
+        CATEGORIES.every(c => parseScore(getCatScore(a, b, c.key).sA, getCatScore(a, b, c.key).sB) !== null)
+      );
+    }
+
+    function renderFlipLeaderboard(standings) {
+      const board = document.getElementById('emilFlipBoard');
+      // 1. FIRST: measure old positions by team ID
+      const oldTops = {};
+      const oldPts = {};
+      board.querySelectorAll('.flip-row').forEach(el => {
+        const tid = el.dataset.teamId;
+        oldTops[tid] = el.getBoundingClientRect().top;
+        oldPts[tid] = el.dataset.wins;
+      });
+
+      // Rebuild in new rank order
+      board.innerHTML = '';
+      standings.forEach(r => {
+        const row = document.createElement('div');
+        row.dataset.teamId = String(r.id);
+        row.dataset.wins = String(r.wins);
+        const cls = ['flip-row'];
+        if (r.rank <= 4) cls.push('top-four');
+        if (r.rank === 4 && standings.length > 4) cls.push('cutline-divider');
+        row.className = cls.join(' ');
+
+        const diffStr = r.diff > 0 ? `+${r.diff}` : `${r.diff}`;
+        const tieChip = r.tieReason ? `<span class="rk-tie">${escapeHtml(r.tieReason)}</span>` : '';
+        const ptsChanged = oldPts[String(r.id)] !== undefined && oldPts[String(r.id)] !== String(r.wins);
+
+        row.innerHTML = `
+          <span class="rk-pill tabular">${r.rank}</span>
+          <span class="rk-name truncate">${escapeHtml(r.name)} <span style="color:var(--text-muted);font-weight:500;">T${r.id}</span>${tieChip}</span>
+          <span class="rk-diff mono">${diffStr}</span>
+          <span class="rk-pts tabular morph-num ${ptsChanged ? 'changing' : ''}">${r.wins}</span>
+        `;
+        board.appendChild(row);
+
+        if (ptsChanged) {
+          const numEl = row.querySelector('.morph-num');
+          requestAnimationFrame(() => requestAnimationFrame(() => numEl.classList.remove('changing')));
+        }
+      });
+
+      // 2. LAST & INVERT & PLAY on GPU (`transform: translateY` only!)
+      if (Object.keys(oldTops).length > 0 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        board.querySelectorAll('.flip-row').forEach(el => {
+          const tid = el.dataset.teamId;
+          if (oldTops[tid] === undefined) return;
+          const newTop = el.getBoundingClientRect().top;
+          const deltaY = oldTops[tid] - newTop;
+          if (Math.abs(deltaY) > 1) {
+            el.style.transition = 'none';
+            el.style.transform = `translateY(${deltaY}px)`;
+            requestAnimationFrame(() => {
+              el.style.transition = 'transform 380ms cubic-bezier(0.77, 0, 0.175, 1)';
+              el.style.transform = 'translateY(0)';
+            });
+          }
+        });
+      }
+    }
+
+    function renderAll() {
+      const schedule = FIXTURE_SCHEDULES[state.teamCount] || FIXTURE_SCHEDULES[8];
+      const standings = computeTournament();
+      const entered = standings.reduce((s, r) => s + r.wins, 0);
+      const total = (state.teamCount * (state.teamCount - 1) / 2) * 3;
+
+      // Slot Picker Popover buttons
+      const picker = document.getElementById('slotPickerGrid');
+      const curPin = state.tvPinSlot || 'auto';
+      let pickerHtml = `<button class="slot-pick-btn ${curPin === 'auto' ? 'active' : ''}" data-pin="auto" style="grid-column:span 3;">อัตโนมัติตามรอบสด</button>`;
+      schedule.forEach(s => {
+        pickerHtml += `<button class="slot-pick-btn ${String(curPin) === String(s.slot) ? 'active' : ''}" data-pin="${s.slot}">รอบ ${s.slot}</button>`;
+      });
+      picker.innerHTML = pickerHtml;
+      picker.querySelectorAll('[data-pin]').forEach(b => {
+        b.addEventListener('click', () => {
+          state.tvPinSlot = b.dataset.pin;
+          writeState();
+          renderAll();
+          closePopover();
+        });
+      });
+
+      let activeIdx = 0;
+      if (curPin !== 'auto') {
+        const idx = schedule.findIndex(s => s.slot === parseInt(curPin, 10));
+        if (idx >= 0) activeIdx = idx;
+      } else {
+        const firstInc = schedule.findIndex(s => !isSlotComplete(s));
+        activeIdx = firstInc >= 0 ? firstInc : schedule.length - 1;
+      }
+      const slotObj = schedule[activeIdx];
+      const nextSlot = schedule[activeIdx + 1] || null;
+
+      document.getElementById('emilRoundHeading').textContent =
+        entered === 0 ? `พร้อมเปิดสนาม รอบเวลาที่ 1` : `สนามสด รอบเวลาที่ ${slotObj.slot} / ${schedule.length}`;
+      document.getElementById('emilRoundTime').textContent = slotObj.time;
+      document.getElementById('emilMatchRatio').textContent = `บันทึกแล้ว ${entered} / ${total} ประเภท`;
+
+      const r4 = standings[3];
+      document.getElementById('emilCutlineBadge').textContent = `เส้นตัด #4: ${r4 ? r4.wins : 0} คะแนน`;
+
+      // Render 3 Court Zones
+      const zonesEl = document.getElementById('emilZonesList');
+      zonesEl.innerHTML = '';
+      for (let z = 0; z < 3; z++) {
+        const pair = slotObj.ties[z];
+        const zm = ZONE_INFO[z];
+        const tile = document.createElement('div');
+        tile.className = 'zone-tile';
+
+        if (!pair) {
+          tile.innerHTML = `
+            <div class="zt-meta"><span>${zm.name}</span><span>${zm.courts}</span></div>
+            <div style="color:var(--text-muted);font-weight:500;">ว่างในรอบนี้ — เปิดให้วอร์มอัปอิสระ</div>
+            <div></div>
+          `;
+          zonesEl.appendChild(tile);
+          continue;
+        }
+
+        const [a, b] = pair;
+        let wA = 0, wB = 0, done = 0;
+        const catsHtml = CATEGORIES.map(c => {
+          const { sA, sB } = getCatScore(a, b, c.key);
+          const p = parseScore(sA, sB);
+          if (p) {
+            done++;
+            if (p.nA > p.nB) wA++; else wB++;
+            return `<div class="zt-cat-box done"><span style="color:var(--text-secondary);">${c.label}</span><strong class="mono">${p.nA}–${p.nB}</strong></div>`;
+          }
+          return `<div class="zt-cat-box"><span style="color:var(--text-muted);">${c.label}</span><span style="color:var(--text-muted);">รอผล</span></div>`;
+        }).join('');
+
+        tile.innerHTML = `
+          <div class="zt-meta">
+            <span>${zm.name} • ${zm.courts}</span>
+            <span style="color:${done === 3 ? 'var(--emerald)' : 'var(--text-muted)'};">${done === 3 ? 'จบครบ 3 ประเภท' : `กำลังแข่ง (${done}/3)`}</span>
+          </div>
+          <div class="zt-match">
+            <div class="zt-team truncate ${done === 3 && wA > wB ? 'lead' : ''}">T${a} ${escapeHtml(shortTeam(a))}</div>
+            <div class="zt-score-pill tabular"><span>${wA}</span><span style="color:var(--text-muted);">:</span><span>${wB}</span></div>
+            <div class="zt-team end truncate ${done === 3 && wB > wA ? 'lead' : ''}">${escapeHtml(shortTeam(b))} T${b}</div>
+          </div>
+          <div class="zt-cats">${catsHtml}</div>
+        `;
+        zonesEl.appendChild(tile);
+      }
+
+      document.getElementById('emilByeNames').textContent = slotObj.byes.length
+        ? slotObj.byes.map(id => `T${id} ${shortTeam(id)}`).join(', ')
+        : 'ลงสนามครบทุกทีม';
+      document.getElementById('emilNextNames').textContent = nextSlot
+        ? `รอบ ${nextSlot.slot} (${nextSlot.time}): ` + nextSlot.ties.map(([x, y]) => `${shortTeam(x)} พบ ${shortTeam(y)}`).join(' • ')
+        : 'เข้าสู่รอบรองชนะเลิศ (TOP 4)';
+
+      // Render FLIP Leaderboard
+      renderFlipLeaderboard(standings);
+
+      // Render View 2: 9 Courts
+      document.getElementById('emilFloorTitle').textContent = `ผังสกอร์รายคอร์ต C1–C9 • รอบเวลาที่ ${slotObj.slot} (${slotObj.time})`;
+      const nineEl = document.getElementById('emilNineCourts');
+      nineEl.innerHTML = '';
+      for (let z = 0; z < 3; z++) {
+        const pair = slotObj.ties[z];
+        CATEGORIES.forEach((c, cIdx) => {
+          const cNo = z * 3 + cIdx + 1;
+          const card = document.createElement('div');
+          card.className = 'zone-tile';
+          if (!pair) {
+            card.innerHTML = `<div class="zt-meta"><span>คอร์ต ${cNo}</span><span>${c.label}</span></div><div style="color:var(--text-muted);">เปิดวอร์มอัป</div><div class="zt-meta"><span>${ZONE_INFO[z].name}</span></div>`;
+            nineEl.appendChild(card);
+            return;
+          }
+          const [a, b] = pair;
+          const p = parseScore(getCatScore(a, b, c.key).sA, getCatScore(a, b, c.key).sB);
+          card.innerHTML = `
+            <div class="zt-meta"><span style="color:var(--bni-crimson);font-weight:700;">คอร์ต ${cNo}</span><span>${c.label}</span></div>
+            <div style="display:grid;gap:6px;">
+              <div style="display:flex;justify-content:space-between;font-weight:600;color:${p && p.nA > p.nB ? 'var(--emerald)' : 'var(--text-primary)'};">
+                <span class="truncate">T${a} ${escapeHtml(shortTeam(a))}</span><span class="mono">${p ? p.nA : '—'}</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-weight:600;color:${p && p.nB > p.nA ? 'var(--emerald)' : 'var(--text-primary)'};">
+                <span class="truncate">T${b} ${escapeHtml(shortTeam(b))}</span><span class="mono">${p ? p.nB : '—'}</span>
+              </div>
+            </div>
+            <div class="zt-meta"><span>${ZONE_INFO[z].name}</span><span>${p ? 'จบแมตช์' : 'กำลังแข่ง'}</span></div>
+          `;
+          nineEl.appendChild(card);
+        });
+      }
+
+      // Render View 3: Playoffs
+      renderPlayoffs(standings);
+
+      // Announcement & QR
+      const msg = (state.tvAnnouncement || '').trim();
+      document.getElementById('emilAnnouncement').textContent = msg
+        || 'กัปตันทีมรอบถัดไปกรุณาส่งใบรายชื่อล่วงหน้าอย่างน้อย 10 นาทีที่โต๊ะกลาง และวอร์มอัปได้ที่คอร์ต 10 ค่ะ';
+
+      const qrUrl = (state.publicUrl || 'https://one2joe.github.io/badminton-cup/').trim();
+      const qrImg = document.getElementById('emilQrImg');
+      const src = 'https://api.qrserver.com/v1/create-qr-code/?size=120x120&margin=4&data=' + encodeURIComponent(qrUrl);
+      if (qrImg.dataset.lastSrc !== src) {
+        qrImg.dataset.lastSrc = src;
+        qrImg.src = src;
+      }
+    }
+
+    function evalPo(stageKey, tA, tB) {
+      const rec = (state.playoffs && state.playoffs[stageKey]) || {};
+      let wA = 0, wB = 0;
+      const cats = CATEGORIES.map(c => {
+        const sc = rec[c.key] || { p1: '', p2: '' };
+        const p = parseScore(sc.p1, sc.p2);
+        if (p) { if (p.nA > p.nB) wA++; else wB++; }
+        return `<div class="zt-cat-box ${p ? 'done' : ''}"><span>${c.label}</span><strong class="mono">${p ? `${p.nA}–${p.nB}` : '—'}</strong></div>`;
+      }).join('');
+      let winner = null, loser = null;
+      if (wA >= 2 && wA > wB) { winner = tA; loser = tB; }
+      else if (wB >= 2 && wB > wA) { winner = tB; loser = tA; }
+      return { wA, wB, winner, loser, cats };
+    }
+
+    function renderPlayoffs(standings) {
+      const [s1, s2, s3, s4] = standings;
+      const sf1 = evalPo('sf1', s1, s4);
+      const sf2 = evalPo('sf2', s2, s3);
+      const fA = sf1.winner || { name: 'ผู้ชนะรองฯ คู่ 1' };
+      const fB = sf2.winner || { name: 'ผู้ชนะรองฯ คู่ 2' };
+      const tA = sf1.loser || { name: 'ผู้แพ้รองฯ คู่ 1' };
+      const tB = sf2.loser || { name: 'ผู้แพ้รองฯ คู่ 2' };
+      const fin = evalPo('final', fA, fB);
+      const trd = evalPo('third', tA, tB);
+
+      const box = (title, court, a, b, res) => `
+        <div class="zone-tile">
+          <div class="zt-meta"><span>${title}</span><span>${court}</span></div>
+          <div class="zt-match">
+            <div class="zt-team truncate">${escapeHtml(a)}</div>
+            <div class="zt-score-pill tabular">${res.wA} : ${res.wB}</div>
+            <div class="zt-team end truncate">${escapeHtml(b)}</div>
+          </div>
+          <div class="zt-cats">${res.cats}</div>
+        </div>
+      `;
+
+      document.getElementById('emilPlayoffsGrid').innerHTML = `
+        <div style="display:grid;grid-template-rows:1fr 1fr;gap:12px;">
+          ${box('รอบรองชนะเลิศ คู่ 1 (#1 พบ #4)', 'คอร์ต 1–3', s1.name, s4.name, sf1)}
+          ${box('รอบรองชนะเลิศ คู่ 2 (#2 พบ #3)', 'คอร์ต 4–6', s2.name, s3.name, sf2)}
+        </div>
+        <div style="display:grid;grid-template-rows:1fr 1fr;gap:12px;">
+          ${box('รอบชิงชนะเลิศ (Grand Final)', 'คอร์ตกลาง • เรียงทีละประเภท', fA.name, fB.name, fin)}
+          ${box('รอบชิงอันดับ 3', 'คอร์ตข้างเคียง', tA.name, tB.name, trd)}
+        </div>
+        <div class="zone-tile" style="border-color:var(--border-active);">
+          <div class="zt-meta"><span>สรุปรางวัลเกียรติยศ</span><span>20 ก.พ. 2570</span></div>
+          <div>
+            <div style="font-size:0.82rem;color:var(--emerald);font-weight:700;">🏆 แชมป์ BNI Badminton Cup 2027</div>
+            <div style="font-size:clamp(1.4rem,2.1vw,2.6rem);font-weight:700;margin-top:6px;" class="truncate">${escapeHtml(fin.winner ? fin.winner.name : 'รอผลคู่ชิงชนะเลิศ')}</div>
+          </div>
+          <div style="border-top:1px solid var(--border-subtle);padding-top:12px;display:grid;gap:8px;font-size:0.9rem;">
+            <div style="display:flex;justify-content:space-between;"><span style="color:var(--text-muted);">รองชนะเลิศอันดับ 1</span><strong>${escapeHtml(fin.loser ? fin.loser.name : '—')}</strong></div>
+            <div style="display:flex;justify-content:space-between;"><span style="color:var(--text-muted);">รองชนะเลิศอันดับ 2</span><strong>${escapeHtml(trd.winner ? trd.winner.name : '—')}</strong></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function handleIncomingStateUpdate() {
+      state = readState();
+      const newSnap = snapshotScores(state);
+
+      // Detect newly entered or changed match score -> fire Sonner Toast!
+      for (const k of Object.keys(newSnap)) {
+        if (prevScoreSnapshot[k] !== newSnap[k]) {
+          const [iStr, jStr, catKey] = k.split('_');
+          const catObj = CATEGORIES.find(c => c.key === catKey);
+          const [s1, s2] = newSnap[k].split('-');
+          pushScoreToast(
+            `${shortTeam(Number(iStr))} ${s1} – ${s2} ${shortTeam(Number(jStr))}`,
+            `ประเภท${catObj ? catObj.label : ''} • อัปเดตตารางอันดับอัตโนมัติแล้ว`
+          );
+          break;
+        }
+      }
+      prevScoreSnapshot = newSnap;
+      renderAll();
+    }
+
+    document.getElementById('btnAutoCycle').addEventListener('click', (ev) => {
+      autoCycle = !autoCycle;
+      ev.currentTarget.textContent = autoCycle ? 'วนจอ: เปิด (15 วิ)' : 'วนจอ: ปิด';
+      clearInterval(cycleInterval);
+      if (autoCycle) {
+        const tabs = ['overview', 'courts', 'playoffs'];
+        cycleInterval = setInterval(() => {
+          const next = tabs[(tabs.indexOf(currentTab) + 1) % tabs.length];
+          updateTabClip(next, false);
+        }, 15000);
+      }
+    });
+
+    document.getElementById('btnTheme').addEventListener('click', (ev) => {
+      const root = document.documentElement;
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      ev.currentTarget.textContent = next === 'dark' ? 'โทนสว่าง' : 'โทนมืด';
+    });
+
+    document.getElementById('btnFullscreen').addEventListener('click', () => {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+      else document.exitFullscreen().catch(() => {});
+    });
+
+    function tickClock() {
+      const d = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      document.getElementById('emilClock').textContent = `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+    }
+    setInterval(tickClock, 1000);
+    tickClock();
+
+    window.addEventListener('storage', (ev) => {
+      if (ev.key === STORAGE_KEY) handleIncomingStateUpdate();
+    });
+    if (liveChannel) {
+      liveChannel.addEventListener('message', () => handleIncomingStateUpdate());
+    }
+
+    renderAll();
+    requestAnimationFrame(() => updateTabClip('overview', true));
+  </script>
+</body>
+</html>

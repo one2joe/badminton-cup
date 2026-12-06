@@ -8,6 +8,7 @@
 
 ## เว็บแอป แดชบอร์ดทีวี 65" และสื่อประชาสัมพันธ์
 
+- [`tv-emil.html`](./tv-emil.html) — หน้าแดชบอร์ดจอทีวี 65" รุ่น **Emil Design Engineering** (ทาบสลับสีด้วย `clip-path` สองชั้น, แจ้งเตือนสกอร์สดแบบ Sonner Stacked Toasts, เลื่อนสลับอันดับด้วย GPU FLIP `translateY`, ตัวเลขเปลี่ยนด้วย Blur Bridge, Origin-Aware Popover และคีย์ลัด `1–3` แบบไร้ดีเลย์)
 - [`tv-taste.html`](./tv-taste.html) — หน้าแดชบอร์ดจอทีวี 65" รุ่น **Design Taste Frontend 2.5 (Editorial Minimal — x.ai / Figma Bar)** พื้นผิว Neutral 95% ฟอนต์ Host Grotesk + Anuphan น้ำหนัก 400/500 กฎ 1 Section ต่อจอ (`100svh`) ขอบซ้าย-ขวาเท่ากันเป๊ะ สลับโทน Evening Ink / Warm Paper ได้
 - [`tv-craft-v2.html`](./tv-craft-v2.html) — หน้าแดชบอร์ดจอทีวี 65" รุ่น **Dashboard UI Craft — Option 2 (Spatial 10-Court Grid & Cross-Table Matrix)** แยกผังรายคอร์ต C1–C10 ตรงสนามจริง + กราฟแท่งอันดับ + ตารางเมทริกซ์พบกันหมด N×N (โทนเริ่มต้น Swiss Daylight สลับ OLED Dark ได้)
 - [`tv-craft.html`](./tv-craft.html) — หน้าแดชบอร์ดจอทีวี 65" รุ่น **Dashboard UI Craft — Option 1 (Zone Monitor)** โครงสร้าง 4 KPI Hero + การ์ดโซน A/B/C (โทนเริ่มต้น Dark Monitor สลับโทนสว่างได้)
