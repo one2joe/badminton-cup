@@ -10,6 +10,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
+    /* =========================================================================
+       DESIGN #9: TV-VERCEL.HTML — VERCEL GEIST V1 (POLISHED ZERO-OVERLAP)
+       - Zero "BNI", Zero "T1/T2", Zero "65-inch" assumptions anywhere
+       - Eliminated 8-Button Header Collision:
+         * Row 1: Collision-Proof Flex Header + [1-4] Tabs + Core Actions
+         * Row 2: Team Spotlight Chips (left) + Slot Picker, Ctrl+K & Share Link (right)
+       - Added Missing 1-4 Keyboard Switching (Works in BOTH EN & TH Layouts + Numpad!)
+       ========================================================================= */
     :root,
     html[data-theme="dark"] {
       color-scheme: dark;
@@ -89,6 +97,7 @@
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
+    /* STRICT ZERO SCROLL */
     html, body {
       width: 100vw; height: 100vh; overflow: hidden !important;
       background-color: var(--bg-page); color: var(--fg-primary);
@@ -101,40 +110,87 @@
     .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
     .truncate { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     :focus-visible { outline: 2px solid var(--ring-focus); outline-offset: 2px; }
+    [hidden] { display: none !important; }
 
     .wig-shell {
       width: 100vw; height: 100vh; padding: 10px 16px;
-      display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; gap: 9px; overflow: hidden;
+      display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; gap: 8px; overflow: hidden;
     }
     .geist-card { background-color: var(--bg-card); border: 1px solid var(--border-hairline); border-radius: var(--r-outer); box-shadow: var(--shadow-card); }
 
-    .wig-header { padding: 7px 14px; display: grid; grid-template-columns: minmax(0, 0.92fr) auto minmax(0, 1.38fr); align-items: center; gap: 10px; }
-    .brand-lockup { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .geist-mark { width: 36px; height: 36px; border-radius: 8px; background-color: var(--status-spot-tint); border: 1px solid var(--status-spot); color: var(--status-spot); display: inline-grid; place-items: center; flex-shrink: 0; }
-    .brand-text { min-width: 0; }
-    .brand-text h1 { font-size: clamp(0.94rem, 1.14vw, 1.46rem); font-weight: 700; letter-spacing: -0.025em; line-height: 1.15; }
-    .brand-text p { font-size: clamp(0.68rem, 0.76vw, 0.96rem); color: var(--fg-secondary); }
+    /* =========================================================================
+       ROW 1: COLLISION-PROOF FLEX HEADER + KEYS 1-4 TABS
+       ========================================================================= */
+    .wig-header {
+      padding: 6px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
+      overflow: hidden;
+    }
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1 1 0;
+      min-width: 110px;
+      overflow: hidden;
+    }
+    .geist-mark {
+      width: 34px; height: 34px; border-radius: 8px;
+      background-color: var(--status-spot-tint); border: 1px solid var(--status-spot);
+      color: var(--status-spot); display: inline-grid; place-items: center; flex-shrink: 0;
+    }
+    .brand-text { min-width: 0; overflow: hidden; }
+    .brand-text h1 { font-size: clamp(0.92rem, 1.12vw, 1.44rem); font-weight: 700; letter-spacing: -0.025em; line-height: 1.15; }
+    .brand-text p { font-size: clamp(0.68rem, 0.74vw, 0.94rem); color: var(--fg-secondary); }
 
-    .roving-tablist { display: inline-flex; align-items: center; gap: 3px; padding: 3px; background-color: var(--bg-subtle); border: 1px solid var(--border-hairline); border-radius: var(--r-inner); }
+    @media (max-width: 1240px) {
+      .brand-text p { display: none; }
+    }
+
+    .roving-tablist {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--r-inner);
+      flex: 0 0 auto;
+    }
     .wig-tab {
-      height: 34px; padding: 0 11px; border: 1px solid transparent; border-radius: var(--r-leaf);
+      height: 33px; padding: 0 10px; border: 1px solid transparent; border-radius: var(--r-leaf);
       background: transparent; color: var(--fg-secondary);
-      font: 600 clamp(0.72rem, 0.80vw, 1.02rem)/1 var(--font-sans);
+      font: 600 clamp(0.68rem, 0.76vw, 0.96rem)/1 var(--font-sans);
       cursor: pointer; touch-action: manipulation; white-space: nowrap;
       display: inline-flex; align-items: center; gap: 5px;
       transition-property: transform, opacity, background-color, color; transition-duration: 140ms; transition-timing-function: var(--ease-out);
     }
     .wig-tab:hover { color: var(--fg-primary); }
-    .wig-tab[aria-selected="true"] { background-color: var(--bg-card); color: var(--fg-primary); border-color: var(--border-hairline); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18); }
+    .wig-tab[aria-selected="true"] {
+      background-color: var(--bg-card);
+      color: var(--fg-primary);
+      font-weight: 700;
+      border-color: var(--border-hairline);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+    }
     .wig-tab:active { transform: scale(0.97); }
 
-    .header-controls { display: flex; align-items: center; justify-content: flex-end; gap: 5px; min-width: 0; }
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex: 0 0 auto;
+    }
     .wig-btn, .wig-select {
-      height: 34px; padding: 0 9px; border-radius: 8px;
+      height: 33px; padding: 0 9px; border-radius: 8px;
       border: 1px solid var(--border-hairline); background-color: var(--bg-subtle);
-      color: var(--fg-primary); font: 600 clamp(0.70rem, 0.78vw, 0.98rem)/1 var(--font-sans);
+      color: var(--fg-primary); font: 600 clamp(0.68rem, 0.75vw, 0.95rem)/1 var(--font-sans);
       cursor: pointer; touch-action: manipulation; white-space: nowrap;
-      display: inline-flex; align-items: center; gap: 5px;
+      display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0;
       transition-property: transform, background-color, border-color; transition-duration: 140ms; transition-timing-function: var(--ease-out);
     }
     .wig-btn:hover, .wig-select:hover { background-color: var(--bg-hover); border-color: var(--border-strong); }
@@ -143,62 +199,107 @@
     .wig-btn.active-on { background-color: var(--status-live-tint); color: var(--status-live); border-color: rgba(245, 158, 11, 0.42); }
     .wig-select option { background-color: var(--bg-card); color: var(--fg-primary); }
 
-    .kbd-token { font-family: var(--font-mono); font-size: 0.74em; padding: 1px 5px; border-radius: 4px; background-color: var(--bg-card); border: 1px solid var(--border-hairline); color: var(--fg-secondary); }
-    .clock-readout { height: 34px; padding: 0 10px; border-radius: 8px; background-color: var(--bg-subtle); border: 1px solid var(--border-hairline); display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: clamp(0.84rem, 0.98vw, 1.24rem); font-weight: 600; }
+    .kbd-token {
+      font-family: var(--font-mono);
+      font-size: 0.70rem;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      color: var(--fg-secondary);
+    }
+    .wig-tab[aria-selected="true"] .kbd-token {
+      color: var(--fg-primary);
+      border-color: var(--border-strong);
+    }
+
+    .clock-readout {
+      height: 33px; padding: 0 10px; border-radius: 8px;
+      background-color: var(--bg-subtle); border: 1px solid var(--border-hairline);
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: var(--font-mono); font-size: clamp(0.82rem, 0.96vw, 1.20rem); font-weight: 600; white-space: nowrap;
+    }
     .svg-pulse-group { transform-box: fill-box; transform-origin: center; animation: beaconScale 2.4s ease-in-out infinite; }
     @keyframes beaconScale { 0%, 100% { transform: scale(0.88); opacity: 0.8; } 50% { transform: scale(1.15); opacity: 1; } }
 
-    .filter-strip { padding: 5px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; overflow: hidden; }
-    .chapter-pills { display: flex; align-items: center; gap: 5px; min-width: 0; overflow: hidden; }
+    /* =========================================================================
+       ROW 2: TEAM SPOTLIGHT FILTER + SLOT PICKER + CTRL+K + DEEP-LINK COPY
+       ========================================================================= */
+    .filter-strip {
+      padding: 5px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
+      overflow: hidden;
+    }
+    .chapter-pills {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex: 1 1 0;
+      min-width: 0;
+      overflow: hidden;
+    }
     .ch-filter-btn {
-      height: 28px; padding: 0 10px; border-radius: 999px;
+      height: 28px; padding: 0 9px; border-radius: 999px;
       border: 1px solid var(--border-hairline); background-color: var(--bg-subtle);
-      color: var(--fg-secondary); font: 600 clamp(0.68rem, 0.76vw, 0.94rem)/1 var(--font-sans);
+      color: var(--fg-secondary); font: 600 clamp(0.66rem, 0.73vw, 0.90rem)/1 var(--font-sans);
       cursor: pointer; touch-action: manipulation; white-space: nowrap;
+      flex-shrink: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis;
       transition-property: transform, background-color, color, border-color; transition-duration: 140ms;
     }
     .ch-filter-btn:hover { color: var(--fg-primary); border-color: var(--border-strong); }
     .ch-filter-btn[aria-pressed="true"] { background-color: var(--fg-primary); color: var(--bg-page); border-color: var(--fg-primary); }
 
+    .subbar-tools {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 0 0 auto;
+    }
+
+    /* ROW 3: MAIN 12-COL STAGE */
     .workspace-12 { min-height: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 10px; align-items: stretch; overflow: hidden; }
     .pane-left { grid-column: span 7; padding: 11px 16px; display: flex; flex-direction: column; min-height: 0; min-width: 0; overflow: hidden; }
     .pane-right { grid-column: span 5; padding: 11px 16px; display: flex; flex-direction: column; min-height: 0; min-width: 0; overflow: hidden; }
     .pane-wide { grid-column: span 12; padding: 11px 16px; display: flex; flex-direction: column; min-height: 0; min-width: 0; overflow: hidden; }
-    [hidden] { display: none !important; }
 
-    .pane-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px solid var(--border-hairline); flex-shrink: 0; }
+    .pane-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px solid var(--border-hairline); flex-shrink: 0; min-width: 0; }
     .pane-bar h2 { font-size: clamp(0.90rem, 1.08vw, 1.38rem); font-weight: 700; letter-spacing: -0.02em; }
 
-    .wig-pill { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px; border-radius: 999px; font-size: clamp(0.68rem, 0.76vw, 0.96rem); font-weight: 600; border: 1px solid var(--border-hairline); background-color: var(--bg-subtle); color: var(--fg-secondary); white-space: nowrap; }
+    .wig-pill { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px; border-radius: 999px; font-size: clamp(0.68rem, 0.76vw, 0.96rem); font-weight: 600; border: 1px solid var(--border-hairline); background-color: var(--bg-subtle); color: var(--fg-secondary); white-space: nowrap; flex-shrink: 0; }
     .wig-pill.done { background-color: var(--status-done-tint); color: var(--status-done); border-color: rgba(48, 164, 108, 0.35); }
     .wig-pill.live { background-color: var(--status-live-tint); color: var(--status-live); border-color: rgba(245, 158, 11, 0.35); }
 
     .zones-stack { flex: 1; min-height: 0; display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 8px; }
-    .tie-box { background-color: var(--bg-subtle); border: 1px solid var(--border-hairline); border-radius: var(--r-inner); padding: 8px 13px; display: flex; flex-direction: column; justify-content: space-between; min-height: 0; min-width: 0; transition-property: opacity, border-color; transition-duration: 160ms; }
+    .tie-box { background-color: var(--bg-subtle); border: 1px solid var(--border-hairline); border-radius: var(--r-inner); padding: 7px 13px; display: flex; flex-direction: column; justify-content: space-between; min-height: 0; min-width: 0; transition-property: opacity, border-color; transition-duration: 160ms; }
     .tie-box.is-spotlight { border-color: var(--status-spot); box-shadow: inset 0 0 0 1px var(--status-spot); }
     .tie-box.is-dimmed { opacity: 0.42; }
 
-    .tb-head { display: flex; justify-content: space-between; align-items: center; font-size: clamp(0.70rem, 0.78vw, 0.98rem); color: var(--fg-secondary); font-weight: 600; }
+    .tb-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: clamp(0.68rem, 0.76vw, 0.96rem); color: var(--fg-secondary); font-weight: 600; }
     .tb-teams { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 10px; }
-    .tb-side { font-size: clamp(0.96rem, 1.26vw, 1.65rem); font-weight: 700; letter-spacing: -0.02em; }
+    .tb-side { font-size: clamp(0.96rem, 1.24vw, 1.62rem); font-weight: 700; letter-spacing: -0.02em; }
     .tb-side.right { text-align: right; }
     .tb-side.won { color: var(--status-done); }
-    .tb-score { padding: 1px 13px; border-radius: var(--r-leaf); background-color: var(--bg-card); border: 1px solid var(--border-strong); font-family: var(--font-mono); font-size: clamp(1.02rem, 1.38vw, 1.80rem); font-weight: 700; }
+    .tb-score { padding: 1px 13px; border-radius: var(--r-leaf); background-color: var(--bg-card); border: 1px solid var(--border-strong); font-family: var(--font-mono); font-size: clamp(1rem, 1.35vw, 1.76rem); font-weight: 700; }
 
     .tb-cats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-    .tb-cat-leaf { background-color: var(--bg-card); border: 1px solid var(--border-hairline); border-radius: var(--r-leaf); padding: 4px 8px; display: flex; justify-content: space-between; align-items: center; font-size: clamp(0.70rem, 0.80vw, 1.02rem); min-width: 0; }
+    .tb-cat-leaf { background-color: var(--bg-card); border: 1px solid var(--border-hairline); border-radius: var(--r-leaf); padding: 3px 8px; display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: clamp(0.68rem, 0.78vw, 1rem); min-width: 0; }
     .tb-cat-leaf.done { border-color: rgba(48, 164, 108, 0.45); background-color: var(--status-done-tint); }
 
-    .queue-foot { margin-top: 8px; padding: 6px 12px; border-radius: var(--r-inner); background-color: var(--bg-subtle); border: 1px solid var(--border-hairline); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 10px; font-size: clamp(0.70rem, 0.78vw, 1rem); color: var(--fg-secondary); flex-shrink: 0; }
+    .queue-foot { margin-top: 8px; padding: 6px 12px; border-radius: var(--r-inner); background-color: var(--bg-subtle); border: 1px solid var(--border-hairline); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 10px; font-size: clamp(0.68rem, 0.76vw, 0.98rem); color: var(--fg-secondary); flex-shrink: 0; }
 
     .table-wrap { flex: 1; min-height: 0; display: flex; flex-direction: column; }
     .wig-table { width: 100%; height: 100%; border-collapse: collapse; table-layout: fixed; }
-    .wig-table thead th { text-align: left; font-size: clamp(0.68rem, 0.76vw, 0.96rem); font-weight: 600; color: var(--fg-secondary); padding: 3px 6px 6px; border-bottom: 1px solid var(--border-strong); }
+    .wig-table thead th { text-align: left; font-size: clamp(0.68rem, 0.76vw, 0.96rem); font-weight: 600; color: var(--fg-secondary); padding: 3px 6px 6px; border-bottom: 1px solid var(--border-strong); white-space: nowrap; }
     .wig-table tbody tr { border-bottom: 1px solid var(--border-hairline); transition-property: opacity, background-color; transition-duration: 150ms; }
     .wig-table tbody tr.cutline-row { border-bottom: 2px dashed var(--status-done); }
     .wig-table tbody tr.spot-row { background-color: var(--status-spot-tint); }
     .wig-table tbody tr.dim-row { opacity: 0.42; }
-    .wig-table td { padding: 3px 6px; font-size: clamp(0.80rem, 0.94vw, 1.22rem); vertical-align: middle; }
+    .wig-table td { padding: 3px 6px; font-size: clamp(0.78rem, 0.92vw, 1.20rem); vertical-align: middle; }
 
     .wig-2x5 { flex: 1; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; }
     .wig-row-5 { min-height: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 9px; }
@@ -210,7 +311,7 @@
     .matrix-grid-table tbody th { text-align: left; padding-left: 10px; }
 
     .wig-footer { padding: 5px 14px; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 14px; }
-    .qr-wig-btn { background-color: var(--bg-subtle); border: 1px solid var(--border-strong); border-radius: 10px; padding: 4px 9px 4px 12px; color: var(--fg-primary); font-family: inherit; cursor: pointer; touch-action: manipulation; display: flex; align-items: center; gap: 10px; text-align: right; }
+    .qr-wig-btn { background-color: var(--bg-subtle); border: 1px solid var(--border-strong); border-radius: 10px; padding: 4px 9px 4px 12px; color: var(--fg-primary); font-family: inherit; cursor: pointer; touch-action: manipulation; display: flex; align-items: center; gap: 10px; text-align: right; flex-shrink: 0; }
     .qr-wig-btn:hover { border-color: var(--status-spot); }
     .qr-wig-btn img { display: block; width: 58px; height: 58px; border-radius: 6px; background: #ffffff; padding: 3px; flex-shrink: 0; }
 
@@ -232,6 +333,7 @@
 <body>
 
   <div class="wig-shell">
+    <!-- ROW 1: COLLISION-PROOF HEADER + KEYS 1-4 TABS -->
     <header class="geist-card wig-header">
       <div class="brand-lockup">
         <div class="geist-mark" aria-hidden="true">
@@ -240,32 +342,37 @@
             <path d="M9.5 14.5 5 4l5.5 3L12 3l1.5 4L19 4l-4.5 10.5" />
           </svg>
         </div>
-        <div class="brand-text truncate">
+        <div class="brand-text">
           <h1 class="truncate">Friendship Badminton Cup 2027</h1>
           <p class="truncate">เชียงใหม่ · ลำพูน · ลำปาง · เชียงราย — OnCourt ดอยสะเก็ด (10&nbsp;สนาม)</p>
         </div>
       </div>
 
-      <div class="roving-tablist" role="tablist" aria-label="มุมมองจอแสดงผล" id="mainTablist">
-        <button type="button" class="wig-tab" role="tab" id="tab-overview" aria-selected="true" aria-controls="panel-overview" tabindex="0" data-view="overview">◉ สนามสด &amp; อันดับ</button>
-        <button type="button" class="wig-tab" role="tab" id="tab-courts" aria-selected="false" aria-controls="panel-courts" tabindex="-1" data-view="courts">▦ ผังสนาม 2×5</button>
-        <button type="button" class="wig-tab" role="tab" id="tab-matrix" aria-selected="false" aria-controls="panel-matrix" tabindex="-1" data-view="matrix">⊞ ตารางไขว้</button>
-        <button type="button" class="wig-tab" role="tab" id="tab-playoffs" aria-selected="false" aria-controls="panel-playoffs" tabindex="-1" data-view="playoffs">★ สายชิงแชมป์</button>
+      <!-- Segmented Tabs with [1-4] Badges -->
+      <div class="roving-tablist" role="tablist" aria-label="มุมมองจอแสดงผล (กดเลข 1-4)" id="mainTablist">
+        <button type="button" class="wig-tab" role="tab" id="tab-overview" aria-selected="true" aria-controls="panel-overview" tabindex="0" data-view="overview">
+          <span class="kbd-token">1</span><span>สนามสด &amp; อันดับ</span>
+        </button>
+        <button type="button" class="wig-tab" role="tab" id="tab-courts" aria-selected="false" aria-controls="panel-courts" tabindex="-1" data-view="courts">
+          <span class="kbd-token">2</span><span>ผังสนาม 2×5</span>
+        </button>
+        <button type="button" class="wig-tab" role="tab" id="tab-matrix" aria-selected="false" aria-controls="panel-matrix" tabindex="-1" data-view="matrix">
+          <span class="kbd-token">3</span><span>ตารางไขว้</span>
+        </button>
+        <button type="button" class="wig-tab" role="tab" id="tab-playoffs" aria-selected="false" aria-controls="panel-playoffs" tabindex="-1" data-view="playoffs">
+          <span class="kbd-token">4</span><span>สายชิงแชมป์</span>
+        </button>
       </div>
 
+      <!-- Core Non-Overlapping Controls -->
       <div class="header-controls">
-        <button type="button" class="wig-btn sim" id="btnStepSim" title="จำลองผลการแข่งขันคืบหน้าไปทีละคู่">▶ จำลอง +1 คู่</button>
+        <button type="button" class="wig-btn sim" id="btnStepSim" title="จำลองผลการแข่งขันคืบหน้าไปทีละคู่">▶ +1 คู่</button>
         <button type="button" class="wig-btn" id="btnResetSim" title="รีเซ็ตผลจำลอง">↺</button>
-        <select id="slotSelect" name="slot" class="wig-select" aria-label="เลือกรอบเวลาแสดงผล"></select>
-        <button type="button" class="wig-btn" id="btnOpenCmd" aria-haspopup="dialog" aria-controls="cmdDialog">
-          <span>แต้มด่วน</span>
-          <kbd class="kbd-token" id="shortcutBadge" translate="no">Ctrl+K</kbd>
-        </button>
-        <button type="button" class="wig-btn" id="btnAutoRotate" aria-pressed="false">⟳ ปิด</button>
+        <button type="button" class="wig-btn" id="btnAutoRotate" aria-pressed="false" title="เปิดหรือปิดสลับหน้าจออัตโนมัติทุก 12 วินาที">⟳ ปิด</button>
         <button type="button" class="wig-btn" id="btnThemeToggle" aria-label="สลับโทนสี">🎨 มืด</button>
         <button type="button" class="wig-btn" id="btnFullScreen" aria-label="แสดงผลแบบเต็มหน้าจอ">⛶ เต็มจอ</button>
         <div class="clock-readout" aria-label="เวลาปัจจุบัน">
-          <svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true">
+          <svg width="9" height="9" viewBox="0 0 12 12" aria-hidden="true">
             <g class="svg-pulse-group"><circle cx="6" cy="6" r="4.5" fill="var(--status-done)" /></g>
           </svg>
           <span id="wigClock">--:--:--</span>
@@ -273,16 +380,25 @@
       </div>
     </header>
 
-    <nav class="geist-card filter-strip" aria-label="ตัวกรองไฮไลต์เฉพาะทีม">
+    <!-- ROW 2: TEAM SPOTLIGHT FILTER + SLOT PICKER + QUICK SCORE (CTRL+K) + COPY URL -->
+    <nav class="geist-card filter-strip" aria-label="ตัวกรองไฮไลต์ทีมและคำสั่งด่วน">
       <div class="chapter-pills" id="chapterFilterBar"></div>
-      <button type="button" class="wig-btn" id="btnCopyUrl" style="height:28px;" title="คัดลอกลิงก์ URL ของมุมมองและตัวกรองปัจจุบัน">🔗 คัดลอกลิงก์มุมมอง</button>
+      <div class="subbar-tools">
+        <select id="slotSelect" name="slot" class="wig-select" style="height:28px;font-size:0.74rem;" aria-label="เลือกรอบเวลาแสดงผล"></select>
+        <button type="button" class="wig-btn" id="btnOpenCmd" style="height:28px;" aria-haspopup="dialog" aria-controls="cmdDialog">
+          <span>แต้มด่วน</span>
+          <kbd class="kbd-token" id="shortcutBadge" translate="no">Ctrl+K</kbd>
+        </button>
+        <button type="button" class="wig-btn" id="btnCopyUrl" style="height:28px;" title="คัดลอกลิงก์ URL ของมุมมองและตัวกรองปัจจุบัน">🔗 ลิงก์</button>
+      </div>
     </nav>
 
+    <!-- ROW 3: MAIN 12-COL STAGE -->
     <main class="workspace-12" id="mainContent" tabindex="-1">
       <section class="geist-card pane-left" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
         <div class="pane-bar">
-          <h2 id="wigRoundHeading">กำลังแข่งขัน รอบเวลาที่ 1</h2>
-          <div style="display:flex;gap:6px;align-items:center;">
+          <h2 id="wigRoundHeading" class="truncate">กำลังแข่งขัน รอบเวลาที่ 1</h2>
+          <div style="display:flex;gap:6px;align-items:center;flex-shrink:0;">
             <span class="wig-pill live" id="wigTimeBadge">09.00–09.30&nbsp;น.</span>
             <span class="wig-pill done" id="wigDoneBadge">✓ 0 / 84&nbsp;คู่</span>
           </div>
@@ -296,7 +412,7 @@
 
       <section class="geist-card pane-right" id="panel-overview-standings" aria-label="ตารางอันดับคะแนนสะสมสด">
         <div class="pane-bar">
-          <h2>ตารางอันดับคะแนนสะสม</h2>
+          <h2 class="truncate">ตารางอันดับคะแนนสะสม</h2>
           <span class="wig-pill done" id="wigCutlinePill">★ เส้นตัด #4: 0&nbsp;แต้ม</span>
         </div>
         <div class="table-wrap">
@@ -317,8 +433,8 @@
 
       <section class="geist-card pane-wide" id="panel-courts" role="tabpanel" aria-labelledby="tab-courts" hidden>
         <div class="pane-bar">
-          <h2 id="wigCourtsHeading">ผังสนามจริง 2×5 (OnCourt Badminton 10&nbsp;สนาม)</h2>
-          <div style="display:flex;gap:8px;align-items:center;">
+          <h2 id="wigCourtsHeading" class="truncate">ผังสนามจริง 2×5 (OnCourt ดอยสะเก็ด 10&nbsp;สนาม)</h2>
+          <div style="display:flex;gap:8px;align-items:center;flex-shrink:0;">
             <button type="button" class="wig-btn" id="btnFlipRow2" style="height:28px;">สลับเลขแถวล่าง: เรียง 6 → 10</button>
             <span class="wig-pill">✓ จบแมตช์ · ◉ กำลังแข่ง · ◌ ซ้อมมือ</span>
           </div>
@@ -336,7 +452,7 @@
 
       <section class="geist-card pane-wide" id="panel-matrix" role="tabpanel" aria-labelledby="tab-matrix" hidden>
         <div class="pane-bar">
-          <h2>ตารางไขว้ผลการพบกันหมดทุกทีม</h2>
+          <h2 class="truncate">ตารางไขว้ผลการพบกันหมดทุกทีม</h2>
           <span class="wig-pill">คลิกปุ่มชื่อทีมด้านบนเพื่อไฮไลต์แถวของทีมได้ทันที</span>
         </div>
         <div style="flex:1;min-height:0;"><table class="matrix-grid-table tabular" id="wigMatrixTable"></table></div>
@@ -344,18 +460,19 @@
 
       <section class="geist-card pane-wide" id="panel-playoffs" role="tabpanel" aria-labelledby="tab-playoffs" hidden>
         <div class="pane-bar">
-          <h2>สายตัดเชือก 4&nbsp;ทีมสูงสุด</h2>
+          <h2 class="truncate">สายตัดเชือก 4&nbsp;ทีมสูงสุด</h2>
           <span class="wig-pill live">รอบชิงชนะเลิศแข่งขันเรียงทีละประเภทบนคอร์ตกลาง</span>
         </div>
         <div style="flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr 0.95fr;gap:12px;" id="wigPlayoffsGrid"></div>
       </section>
     </main>
 
+    <!-- ROW 4: FOOTER + PROMINENT QR -->
     <footer class="geist-card wig-footer">
       <div style="display:flex;align-items:center;gap:10px;min-width:0;">
         <span class="wig-pill live">ประกาศสนาม</span>
         <p class="truncate" style="font-size:clamp(0.80rem,0.92vw,1.16rem);font-weight:500;" id="wigAnnouncement">
-          กัปตันทีมรอบถัดไปกรุณาส่งใบรายชื่อล่วงหน้าอย่างน้อย 10&nbsp;นาทีที่โต๊ะกลาง “มิตรภาพเหนือชัยชนะ”
+          กดปุ่มเลข 1–4 บนคีย์บอร์ดเพื่อสลับหน้าจอได้ทันที · กด Ctrl+K เพื่อลงแต้มด่วนพร้อมปุ่มเลิกทำค่ะ
         </p>
       </div>
       <button type="button" class="qr-wig-btn" id="btnZoomQr" title="คลิกเพื่อขยายคิวอาร์โค้ดขนาดใหญ่กลางจอ">
@@ -379,7 +496,7 @@
         <div class="field-group full"><label for="qsCatSelect">ประเภทการแข่งขัน</label><select id="qsCatSelect" name="category" class="wig-select" style="width:100%;height:40px;"><option value="wd">หญิงคู่</option><option value="xd">คู่ผสม</option><option value="md">ชายคู่</option></select></div>
         <div class="field-group"><label for="qsScoreA" id="qsLabelA">คะแนนฝั่งทีมแรก</label><input id="qsScoreA" name="scoreA" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" class="wig-input mono" placeholder="เช่น 21…" aria-describedby="qsErrorA" /><span class="field-error" id="qsErrorA" hidden></span></div>
         <div class="field-group"><label for="qsScoreB" id="qsLabelB">คะแนนฝั่งทีมที่สอง</label><input id="qsScoreB" name="scoreB" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" class="wig-input mono" placeholder="เช่น 17…" aria-describedby="qsErrorB" /><span class="field-error" id="qsErrorB" hidden></span></div>
-        <div class="field-group full"><label for="qsNoticeInput">ข้อความประกาศแถบล่างจอทีวี (เว้นว่างเพื่อใช้ข้อความอัตโนมัติ)</label><input id="qsNoticeInput" name="tvNotice" type="text" autocomplete="off" class="wig-input" placeholder="เช่น ขอเชิญคู่รอบที่ 4 เตรียมตัวที่สนาม 10…" /></div>
+        <div class="field-group full"><label for="qsNoticeInput">ข้อความประกาศแถบล่างจอกลางสนาม (เว้นว่างเพื่อใช้ข้อความอัตโนมัติ)</label><input id="qsNoticeInput" name="tvNotice" type="text" autocomplete="off" class="wig-input" placeholder="เช่น ขอเชิญคู่รอบที่ 4 เตรียมตัวที่สนาม 10…" /></div>
       </div>
       <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:18px;">
         <button type="button" class="wig-btn" id="btnClearMatchScore" style="height:38px;">ล้างผลคู่นี้…</button>
@@ -465,7 +582,7 @@
     let state = readState();
     let undoSnapshot = null, undoTimer = null, rotateTimer = null, autoRotateOn = false;
     const THEMES = ['dark', 'spruce', 'light'];
-    const THEME_LABELS = { dark: '🎨 มืด', spruce: '🎨 คอร์ตเขียว', light: '🎨 สว่าง' };
+    const THEME_LABELS = { dark: '🎨 มืด', spruce: '🎨 เขียว', light: '🎨 สว่าง' };
     const THEME_HEX = { dark: '#0a0a0a', spruce: '#071e17', light: '#fafafa' };
 
     function getUrlState() {
@@ -496,6 +613,7 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         const merged = raw ? Object.assign(defaultState(), JSON.parse(raw)) : defaultState();
         if (merged.teams) Object.keys(merged.teams).forEach(k => { merged.teams[k] = cleanTeamName(merged.teams[k], k); });
+        merged.tvAnnouncement = cleanText(merged.tvAnnouncement);
         return merged;
       } catch (e) { return defaultState(); }
     }
@@ -594,7 +712,7 @@
       slotSel.value = urlSt.slot;
 
       const chBar = document.getElementById('chapterFilterBar');
-      let chHtml = `<span style="font-size:0.74rem;font-weight:600;color:var(--fg-muted);margin-right:4px;white-space:nowrap;">ไฮไลต์ทีม:</span>`;
+      let chHtml = `<span style="font-size:0.72rem;font-weight:600;color:var(--fg-muted);margin-right:3px;white-space:nowrap;flex-shrink:0;">ไฮไลต์ทีม:</span>`;
       chHtml += `<button type="button" class="ch-filter-btn" data-ch="all" aria-pressed="${spotTeam === null}">ทุกทีม</button>`;
       for (let i = 1; i <= state.teamCount; i++) chHtml += `<button type="button" class="ch-filter-btn" data-ch="${i}" aria-pressed="${spotTeam === i}">${escapeHtml(shortTeam(i))}</button>`;
       chBar.innerHTML = chHtml;
@@ -645,7 +763,7 @@
         tbody.appendChild(tr);
       });
 
-      document.getElementById('wigCourtsHeading').textContent = `ผังสนามจริง 2×5 (OnCourt Badminton 10 สนาม) · รอบเวลาที่ ${intFmt.format(slotObj.slot)} (${slotObj.time})`;
+      document.getElementById('wigCourtsHeading').textContent = `ผังสนามจริง 2×5 (OnCourt ดอยสะเก็ด 10 สนาม) · รอบเวลาที่ ${intFmt.format(slotObj.slot)} (${slotObj.time})`;
       document.getElementById('btnFlipRow2').textContent = state.row2Snake ? 'สลับเลขแถวล่าง: วนตัวยู 10 ← 6' : 'สลับเลขแถวล่าง: เรียง 6 → 10';
       const courtMap = {};
       for (let z = 0; z < 3; z++) CATEGORIES.forEach((c, idx) => { courtMap[z * 3 + idx + 1] = { pair: slotObj.ties[z], cat: c, zone: ZONES[z].name }; });
@@ -658,7 +776,7 @@
         const [a, b] = inf.pair;
         if (spotTeam !== null) card.classList.add(a === spotTeam || b === spotTeam ? 'is-spotlight' : 'is-dimmed');
         const p = parseScore(getCatScore(a, b, inf.cat.key).sA, getCatScore(a, b, inf.cat.key).sB);
-        card.innerHTML = `<div class="tb-head"><strong>สนาม ${intFmt.format(cNo)} · ${inf.zone}</strong><span>${inf.cat.label}</span></div><div style="display:grid;gap:5px;font-weight:600;"><div style="display:flex;justify-content:space-between;"><span class="truncate">${p && p.nA > p.nB ? '✓ ' : ''}${escapeHtml(shortTeam(a))}</span><span class="mono">${p ? intFmt.format(p.nA) : '—'}</span></div><div style="display:flex;justify-content:space-between;"><span class="truncate">${p && p.nB > p.nA ? '✓ ' : ''}${escapeHtml(shortTeam(b))}</span><span class="mono">${p ? intFmt.format(p.nB) : '—'}</span></div></div><div class="tb-head"><span>${p ? '✓ จบแล้ว' : '◉ กำลังแข่ง'}</span></div>`;
+        card.innerHTML = `<div class="tb-head"><strong>สนาม ${intFmt.format(cNo)} · ${inf.zone}</strong><span>${inf.cat.label}</span></div><div style="display:grid;gap:5px;font-weight:600;"><div style="display:flex;justify-content:space-between;gap:6px;"><span class="truncate">${p && p.nA > p.nB ? '✓ ' : ''}${escapeHtml(shortTeam(a))}</span><span class="mono">${p ? intFmt.format(p.nA) : '—'}</span></div><div style="display:flex;justify-content:space-between;gap:6px;"><span class="truncate">${p && p.nB > p.nA ? '✓ ' : ''}${escapeHtml(shortTeam(b))}</span><span class="mono">${p ? intFmt.format(p.nB) : '—'}</span></div></div><div class="tb-head"><span>${p ? '✓ จบแล้ว' : '◉ กำลังแข่ง'}</span></div>`;
         return card;
       };
       const rTop = document.getElementById('wigRowTop'), rBot = document.getElementById('wigRowBottom');
@@ -670,7 +788,7 @@
       renderPlayoffs(standings);
 
       const custom = cleanText(state.tvAnnouncement);
-      document.getElementById('wigAnnouncement').textContent = custom || 'กัปตันทีมรอบถัดไปกรุณาส่งใบรายชื่อล่วงหน้าอย่างน้อย 10 นาทีที่โต๊ะกลาง “มิตรภาพเหนือชัยชนะ”';
+      document.getElementById('wigAnnouncement').textContent = custom || 'กดปุ่มเลข 1–4 บนคีย์บอร์ดเพื่อสลับหน้าจอได้ทันที · กด Ctrl+K เพื่อลงแต้มด่วนพร้อมปุ่มเลิกทำค่ะ';
       const qrUrl = (state.publicUrl || 'https://one2joe.github.io/badminton-cup/').trim();
       const smallSrc = 'https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=4&data=' + encodeURIComponent(qrUrl);
       const largeSrc = 'https://api.qrserver.com/v1/create-qr-code/?size=360x360&margin=8&data=' + encodeURIComponent(qrUrl);
@@ -712,7 +830,7 @@
       const tA = sf1.loser || { name: 'ผู้แพ้รองฯ คู่ 1' }, tB = sf2.loser || { name: 'ผู้แพ้รองฯ คู่ 2' };
       const fin = evalPo('final', fA, fB), trd = evalPo('third', tA, tB);
       const box = (title, court, a, b, res) => `<div class="tie-box"><div class="tb-head"><span>${title}</span><span>${court}</span></div><div class="tb-teams"><div class="tb-side truncate">${escapeHtml(a)}</div><div class="tb-score">${intFmt.format(res.wA)} : ${intFmt.format(res.wB)}</div><div class="tb-side right truncate">${escapeHtml(b)}</div></div><div class="tb-cats">${res.leaves}</div></div>`;
-      document.getElementById('wigPlayoffsGrid').innerHTML = `<div style="display:grid;grid-template-rows:1fr 1fr;gap:10px;min-height:0;">${box('รอบรองชนะเลิศ คู่ 1 (#1 พบ #4)', 'สนาม 1–3', s1.name, s4.name, sf1)}${box('รอบรองชนะเลิศ คู่ 2 (#2 พบ #3)', 'สนาม 4–6', s2.name, s3.name, sf2)}</div><div style="display:grid;grid-template-rows:1fr 1fr;gap:10px;min-height:0;">${box('★ รอบชิงชนะเลิศ', 'คอร์ตกลาง · เรียงทีละประเภท', fA.name, fB.name, fin)}${box('คู่ชิงอันดับ 3', 'คอร์ตข้างเคียง', tA.name, tB.name, trd)}</div><div class="tie-box" style="border-color:var(--border-strong);"><div class="tb-head"><span>ทำเนียบรางวัลเกียรติยศ</span><span>20 ก.พ. 2570</span></div><div><span class="wig-pill done">🏆 ชนะเลิศอันดับ 1</span><div style="font-size:clamp(1.35rem,2vw,2.5rem);font-weight:700;margin-top:8px;" class="truncate">${escapeHtml(fin.winner ? fin.winner.name : 'รอผลคู่ชิงชนะเลิศ…')}</div></div><div style="border-top:1px solid var(--border-hairline);padding-top:10px;display:grid;gap:6px;font-size:0.88rem;"><div style="display:flex;justify-content:space-between;"><span style="color:var(--fg-secondary);">รองชนะเลิศอันดับ 1</span><strong>${escapeHtml(fin.loser ? fin.loser.name : '—')}</strong></div><div style="display:flex;justify-content:space-between;"><span style="color:var(--fg-secondary);">รองชนะเลิศอันดับ 2</span><strong>${escapeHtml(trd.winner ? trd.winner.name : '—')}</strong></div></div></div>`;
+      document.getElementById('wigPlayoffsGrid').innerHTML = `<div style="display:grid;grid-template-rows:1fr 1fr;gap:10px;min-height:0;">${box('รอบรองชนะเลิศ คู่ 1 (#1 พบ #4)', 'สนาม 1–3', s1.name, s4.name, sf1)}${box('รอบรองชนะเลิศ คู่ 2 (#2 พบ #3)', 'สนาม 4–6', s2.name, s3.name, sf2)}</div><div style="display:grid;grid-template-rows:1fr 1fr;gap:10px;min-height:0;">${box('★ รอบชิงชนะเลิศ', 'คอร์ตกลาง · เรียงทีละประเภท', fA.name, fB.name, fin)}${box('คู่ชิงอันดับ 3', 'สนามข้างเคียง', tA.name, tB.name, trd)}</div><div class="tie-box" style="border-color:var(--border-strong);"><div class="tb-head"><span>ทำเนียบรางวัลเกียรติยศ</span><span>20 ก.พ. 2570</span></div><div><span class="wig-pill done">🏆 ชนะเลิศอันดับ 1</span><div style="font-size:clamp(1.35rem,2vw,2.5rem);font-weight:700;margin-top:8px;" class="truncate">${escapeHtml(fin.winner ? fin.winner.name : 'รอผลคู่ชิงชนะเลิศ…')}</div></div><div style="border-top:1px solid var(--border-hairline);padding-top:10px;display:grid;gap:6px;font-size:0.88rem;"><div style="display:flex;justify-content:space-between;gap:8px;"><span style="color:var(--fg-secondary);">รองชนะเลิศอันดับ 1</span><strong class="truncate">${escapeHtml(fin.loser ? fin.loser.name : '—')}</strong></div><div style="display:flex;justify-content:space-between;gap:8px;"><span style="color:var(--fg-secondary);">รองชนะเลิศอันดับ 2</span><strong class="truncate">${escapeHtml(trd.winner ? trd.winner.name : '—')}</strong></div></div></div>`;
     }
 
     document.getElementById('btnFlipRow2').addEventListener('click', () => { state.row2Snake = !state.row2Snake; saveState(); renderAll(); });
@@ -776,7 +894,7 @@
       autoRotateOn = !autoRotateOn;
       ev.currentTarget.setAttribute('aria-pressed', String(autoRotateOn));
       ev.currentTarget.classList.toggle('active-on', autoRotateOn);
-      ev.currentTarget.textContent = autoRotateOn ? '⟳ เปิด (12 วิ)' : '⟳ ปิด';
+      ev.currentTarget.textContent = autoRotateOn ? '⟳ 12 วิ' : '⟳ ปิด';
       clearInterval(rotateTimer);
       if (autoRotateOn) {
         const order = ['overview', 'courts', 'matrix', 'playoffs'];
@@ -789,7 +907,7 @@
     function isF11Fs() { return !isApiFs() && Math.abs(window.innerWidth - window.screen.width) <= 6 && Math.abs(window.innerHeight - window.screen.height) <= 6; }
     function syncFsBtn() {
       if (isApiFs()) { btnFull.textContent = '✕ ย่อจอ'; btnFull.classList.add('active-on'); }
-      else if (isF11Fs()) { btnFull.textContent = '⛶ เต็มจอ (F11)'; btnFull.classList.add('active-on'); }
+      else if (isF11Fs()) { btnFull.textContent = '⛶ F11'; btnFull.classList.add('active-on'); }
       else { btnFull.textContent = '⛶ เต็มจอ'; btnFull.classList.remove('active-on'); }
     }
     btnFull.addEventListener('click', async () => {
@@ -833,7 +951,21 @@
     document.getElementById('btnOpenCmd').addEventListener('click', openCmdDialog);
     document.getElementById('btnCloseCmd').addEventListener('click', () => cmdDialog.close());
 
-    window.addEventListener('keydown', (ev) => { if ((ev.metaKey || ev.ctrlKey) && ev.key.toLowerCase() === 'k') { ev.preventDefault(); if (cmdDialog.open) cmdDialog.close(); else openCmdDialog(); } });
+    /* KEYBOARD 1-4 + CTRL+K (WORKS IN BOTH ENGLISH & THAI LAYOUTS + NUMPAD!) */
+    window.addEventListener('keydown', (ev) => {
+      if ((ev.metaKey || ev.ctrlKey) && (ev.key.toLowerCase() === 'k' || ev.code === 'KeyK')) {
+        ev.preventDefault();
+        if (cmdDialog.open) cmdDialog.close(); else openCmdDialog();
+        return;
+      }
+      if (cmdDialog.open || qrModal.open) return;
+      if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
+      if (['INPUT', 'SELECT', 'TEXTAREA'].includes(ev.target.tagName)) return;
+      if (ev.key === '1' || ev.code === 'Digit1' || ev.code === 'Numpad1') setUrlState({ view: 'overview' }, true);
+      else if (ev.key === '2' || ev.code === 'Digit2' || ev.code === 'Numpad2') setUrlState({ view: 'courts' }, true);
+      else if (ev.key === '3' || ev.code === 'Digit3' || ev.code === 'Numpad3') setUrlState({ view: 'matrix' }, true);
+      else if (ev.key === '4' || ev.code === 'Digit4' || ev.code === 'Numpad4') setUrlState({ view: 'playoffs' }, true);
+    });
 
     document.getElementById('quickScoreForm').addEventListener('submit', (ev) => {
       ev.preventDefault(); clearFieldErrors();
