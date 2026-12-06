@@ -1,51 +1,181 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="th" data-theme="court">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BNI Friendship Badminton Cup 2027 — ตารางแข่งขันและคะแนนสด</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#08221a" id="metaThemeColor" />
+  <title>โต๊ะควบคุม &amp; ตารางคะแนนสด — BNI Friendship Badminton Cup 2027</title>
+  <meta name="description" content="ระบบตารางการแข่งขัน กรอกผลคะแนนสด คำนวณอันดับอัตโนมัติ และรีโมตสั่งการจอทีวี 65 นิ้ว งาน BNI Friendship Badminton Cup 2027" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Host+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
+    /* =========================================================================
+       INDEX.HTML — ULTIMATE CONTROL DESK & MOBILE COMPANION
+       Paired 1:1 with `tv-ultimate.html`:
+       - Same 3 Worlds: `court` (BWF Spruce), `obsidian` (Warm Dark), `paper` (Swiss Daylight)
+       - Same Typography: Host Grotesk + Anuphan + Instrument Serif + JetBrains Mono
+       - Same Motion Craft: Duplicated `clip-path` tabs (0ms on keys 1-4), GPU FLIP
+         standings, Sonner stacked toasts with 5-second Undo, Chapter Passport Drawer
+       - Mobile-First Ergonomics: >=44px tap targets, 16px+ inputs (zero iOS zoom),
+         print-safe A4 QR Standee, LINE summary export, JSON backup/restore
+       ========================================================================= */
     :root {
-      --bni-red: #CF2030;
-      --bni-red-dark: #9E1421;
-      --bni-red-soft: #FFF1F2;
-      --gold: #D97706;
-      --gold-soft: #FEF3C7;
-      --emerald: #059669;
-      --emerald-soft: #ECFDF5;
-      --slate-900: #0F172A;
-      --slate-800: #1E293B;
-      --slate-700: #334155;
-      --slate-600: #475569;
-      --slate-500: #64748B;
-      --slate-200: #E2E8F0;
-      --slate-100: #F1F5F9;
-      --slate-50: #F8FAFC;
-      --radius-lg: 16px;
-      --radius-md: 12px;
-      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.07);
-      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+      --r-outer: 16px;
+      --r-inner: 11px;
+      --r-leaf: 7px;
+      --font-sans: 'Host Grotesk', 'Anuphan', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: 'Instrument Serif', Georgia, serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    /* WORLD 1 (Default): Championship Court Spruce */
+    :root,
+    html[data-theme="court"] {
+      color-scheme: dark;
+      --bg-canvas: #08221a;
+      --bg-surface: #0d3126;
+      --bg-elevated: #124032;
+      --bg-hover: #17503f;
+      --fg-primary: #f7f4eb;
+      --fg-secondary: #b5cfc4;
+      --fg-muted: #7fa596;
+      --border-line: rgba(247, 244, 235, 0.14);
+      --border-strong: rgba(247, 244, 235, 0.32);
+      --specular: rgba(255, 255, 255, 0.06);
+      --focus-ring: #facc15;
+
+      --bni-crimson: #e12535;
+      --bni-soft: rgba(225, 37, 53, 0.20);
+      --sem-win: #34d399;
+      --sem-win-soft: rgba(52, 211, 153, 0.16);
+      --sem-gold: #facc15;
+      --sem-gold-soft: rgba(250, 204, 21, 0.15);
+      --sem-spot: #38bdf8;
+      --sem-spot-soft: rgba(56, 189, 248, 0.16);
+      --line-green: #06c755;
+      --tab-active-bg: #f7f4eb;
+      --tab-active-ink: #08221a;
+      --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.28), inset 0 1px 0 var(--specular);
+      --shadow-float: 0 20px 48px -12px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(247, 244, 235, 0.16);
+    }
+
+    /* WORLD 2: Warm Obsidian Dark */
+    html[data-theme="obsidian"] {
+      color-scheme: dark;
+      --bg-canvas: #0b0c10;
+      --bg-surface: #12141b;
+      --bg-elevated: #191c26;
+      --bg-hover: #222634;
+      --fg-primary: #f4f4f6;
+      --fg-secondary: #a1a6b5;
+      --fg-muted: #707687;
+      --border-line: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.22);
+      --specular: rgba(255, 255, 255, 0.05);
+      --focus-ring: #38bdf8;
+
+      --bni-crimson: #e53945;
+      --bni-soft: rgba(229, 57, 69, 0.17);
+      --sem-win: #10b981;
+      --sem-win-soft: rgba(16, 185, 129, 0.15);
+      --sem-gold: #f59e0b;
+      --sem-gold-soft: rgba(245, 158, 11, 0.15);
+      --sem-spot: #38bdf8;
+      --sem-spot-soft: rgba(56, 189, 248, 0.15);
+      --line-green: #06c755;
+      --tab-active-bg: #f4f4f6;
+      --tab-active-ink: #0b0c10;
+      --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.42), inset 0 1px 0 var(--specular);
+      --shadow-float: 0 22px 52px -12px rgba(0, 0, 0, 0.84), 0 0 0 1px rgba(255, 255, 255, 0.12);
+    }
+
+    /* WORLD 3: Swiss Daylight Paper */
+    html[data-theme="paper"] {
+      color-scheme: light;
+      --bg-canvas: #f2f4f7;
+      --bg-surface: #ffffff;
+      --bg-elevated: #f7f8fa;
+      --bg-hover: #ebedf2;
+      --fg-primary: #0f172a;
+      --fg-secondary: #334155;
+      --fg-muted: #64748b;
+      --border-line: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(15, 23, 42, 0.24);
+      --specular: rgba(255, 255, 255, 0.9);
+      --focus-ring: #0284c7;
+
+      --bni-crimson: #cf2030;
+      --bni-soft: rgba(207, 32, 48, 0.10);
+      --sem-win: #047857;
+      --sem-win-soft: rgba(4, 120, 87, 0.11);
+      --sem-gold: #b45309;
+      --sem-gold-soft: rgba(180, 83, 9, 0.12);
+      --sem-spot: #0369a1;
+      --sem-spot-soft: rgba(3, 105, 161, 0.11);
+      --line-green: #05a847;
+      --tab-active-bg: #0f172a;
+      --tab-active-ink: #ffffff;
+      --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.05), 0 8px 20px -10px rgba(15, 23, 42, 0.08);
+      --shadow-float: 0 20px 48px -12px rgba(15, 23, 42, 0.22), 0 0 0 1px rgba(15, 23, 42, 0.10);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-padding-top: 84px; }
     body {
-      font-family: 'Prompt', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--slate-50);
-      color: var(--slate-800);
-      line-height: 1.55;
-      padding-bottom: 48px;
+      background-color: var(--bg-canvas);
+      color: var(--fg-primary);
+      font: 400 1rem/1.55 var(--font-sans);
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: rgba(56, 189, 248, 0.16);
+      padding-bottom: 64px;
     }
 
-    .hero {
-      background: linear-gradient(135deg, #161A26 0%, #2B1219 55%, var(--bni-red-dark) 100%);
-      color: #fff;
-      padding: 28px 20px 24px;
-      border-bottom: 4px solid var(--bni-red);
+    h1, h2, h3 { text-wrap: balance; letter-spacing: -0.02em; }
+    p { text-wrap: pretty; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .serif-it { font-family: var(--font-serif); font-style: italic; font-weight: 400; }
+    .truncate { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus-ring);
+      outline-offset: 2px;
     }
-    .container { max-width: 1120px; margin: 0 auto; }
+
+    .skip-link {
+      position: fixed;
+      top: 10px;
+      left: 14px;
+      z-index: 400;
+      padding: 10px 18px;
+      border-radius: var(--r-leaf);
+      background-color: var(--focus-ring);
+      color: #000;
+      font-weight: 700;
+      text-decoration: none;
+      transform: translateY(-160%);
+      transition: transform 150ms var(--ease-out);
+    }
+    .skip-link:focus-visible { transform: translateY(0); }
+
+    .container {
+      width: min(100% - 32px, 1180px);
+      margin-inline: auto;
+    }
+
+    /* =========================================================================
+       HERO MASTHEAD & TV GALLERY LAUNCHER
+       ========================================================================= */
+    .hero {
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-line);
+      padding: 24px 0 20px;
+    }
     .hero-top {
       display: flex;
       flex-wrap: wrap;
@@ -53,178 +183,376 @@
       align-items: flex-start;
       gap: 16px;
     }
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .region-pill {
+    .eyebrow-pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      padding: 5px 14px;
+      padding: 4px 12px;
       border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 500;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-line);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--fg-secondary);
       margin-bottom: 10px;
     }
+    .bni-tag {
+      background-color: var(--bni-crimson);
+      color: #ffffff;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 4px;
+      font-size: 0.76rem;
+    }
     .hero h1 {
-      font-family: 'Plus Jakarta Sans', 'Prompt', sans-serif;
-      font-size: clamp(1.45rem, 3.5vw, 2.25rem);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.2;
+      font-size: clamp(1.5rem, 3.2vw, 2.3rem);
+      font-weight: 700;
+      line-height: 1.12;
     }
     .hero-slogan {
       margin-top: 6px;
-      color: rgba(255, 255, 255, 0.86);
-      font-size: 0.96rem;
+      color: var(--fg-secondary);
+      font-size: 0.95rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Universal Buttons & Selects (>= 44px Touch Targets) */
+    .u-btn,
+    .u-select {
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: var(--r-inner);
+      border: 1px solid var(--border-line);
+      background-color: var(--bg-elevated);
+      color: var(--fg-primary);
+      font: 600 0.88rem/1 var(--font-sans);
+      cursor: pointer;
+      touch-action: manipulation;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 140ms var(--ease-out), background-color 140ms ease, border-color 140ms ease;
+    }
+    .u-btn:hover,
+    .u-select:hover {
+      background-color: var(--bg-hover);
+      border-color: var(--border-strong);
+    }
+    .u-btn:active { transform: scale(0.97); }
+    .u-btn.primary {
+      background-color: var(--bni-crimson);
+      color: #ffffff;
+      border-color: var(--bni-crimson);
+    }
+    .u-btn.gold {
+      background-color: var(--sem-gold-soft);
+      color: var(--sem-gold);
+      border-color: rgba(250, 204, 21, 0.40);
+    }
+    .u-btn.line-btn {
+      background-color: var(--line-green);
+      color: #ffffff;
+      border-color: var(--line-green);
+    }
+    .u-btn.active-seg {
+      background-color: var(--tab-active-bg);
+      color: var(--tab-active-ink);
+      border-color: var(--tab-active-bg);
+    }
+    .u-select option {
+      background-color: var(--bg-surface);
+      color: var(--fg-primary);
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-line);
     }
     .meta-chips {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 16px;
+      gap: 8px;
     }
     .meta-chip {
-      background: rgba(15, 23, 42, 0.55);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      padding: 7px 13px;
-      border-radius: 10px;
-      font-size: 0.86rem;
+      padding: 6px 12px;
+      border-radius: var(--r-leaf);
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-line);
+      font-size: 0.83rem;
+      color: var(--fg-secondary);
     }
-    .poster-btn {
+
+    /* Collapsible All-TV Showcase Drawer */
+    .showcase-drawer {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: var(--r-inner);
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-line);
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+    .showcase-drawer.open { display: flex; }
+    .mini-link {
+      min-height: 36px;
+      padding: 0 11px;
+      border-radius: var(--r-leaf);
+      border: 1px solid var(--border-line);
+      background-color: var(--bg-surface);
+      color: var(--fg-primary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .mini-link:hover { border-color: var(--border-strong); background-color: var(--bg-hover); }
+
+    /* =========================================================================
+       STICKY NAVIGATION BAR WITH DUPLICATED CLIP-PATH TABS
+       ========================================================================= */
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 45;
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-line);
+      padding: 8px 0;
+    }
+    .clip-tabs-shell {
+      position: relative;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-line);
+      border-radius: var(--r-inner);
+      padding: 4px;
+    }
+    .clip-tabs-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+    }
+    .nav-tab-btn {
+      min-height: 44px;
+      border: none;
+      border-radius: var(--r-leaf);
+      background: transparent;
+      color: var(--fg-secondary);
+      font: 600 0.88rem/1.2 var(--font-sans);
+      cursor: pointer;
+      touch-action: manipulation;
+      padding: 6px 8px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-height: 44px;
-      padding: 0 16px;
-      background: #fff;
-      color: var(--bni-red-dark);
-      font-weight: 600;
-      font-size: 0.88rem;
-      text-decoration: none;
-      border-radius: 12px;
-      border: none;
-      cursor: pointer;
-      font-family: inherit;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.15s ease;
-    }
-    .poster-btn.outline {
-      background: rgba(255, 255, 255, 0.14);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.32);
-    }
-    .poster-btn:hover { transform: translateY(-1px); }
-
-    .nav-bar {
-      background: #fff;
-      border-bottom: 1px solid var(--slate-200);
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      box-shadow: var(--shadow-sm);
-    }
-    .nav-tabs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
       gap: 6px;
-      padding: 8px 12px;
-      max-width: 1120px;
-      margin: 0 auto;
+      transition: transform 140ms var(--ease-out), color 140ms ease;
     }
-    .tab-btn {
-      min-height: 46px;
-      border: none;
-      border-radius: 10px;
-      background: transparent;
-      color: var(--slate-600);
-      font-family: inherit;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
+    .nav-tab-btn:hover { color: var(--fg-primary); }
+    .nav-tab-btn:active { transform: scale(0.97); }
+
+    .clip-tabs-overlay {
+      position: absolute;
+      inset: 4px;
+      pointer-events: none;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+      background-color: var(--tab-active-bg);
+      border-radius: var(--r-leaf);
+      clip-path: inset(0 75% 0 0 round 7px);
+      transition: clip-path 210ms var(--ease-out);
+    }
+    .clip-tabs-overlay[data-instant="true"] { transition-duration: 0ms; }
+    .nav-tab-clone {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font: 600 0.88rem/1.2 var(--font-sans);
+      color: var(--tab-active-ink);
       padding: 6px 8px;
-      transition: all 0.15s ease;
+      text-align: center;
     }
-    .tab-btn.active { background: var(--bni-red); color: #fff; }
-    .tab-btn:not(.active):hover { background: var(--slate-100); color: var(--slate-900); }
 
-    main.container { padding: 20px 16px 0; }
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
+    @media (max-width: 720px) {
+      .clip-tabs-overlay { display: none; }
+      .clip-tabs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .nav-tab-btn[aria-selected="true"] {
+        background-color: var(--tab-active-bg);
+        color: var(--tab-active-ink);
+      }
+    }
 
-    .toolbar-card {
-      background: #fff;
-      border: 1px solid var(--slate-200);
-      border-radius: var(--radius-lg);
-      padding: 16px;
-      margin-bottom: 18px;
-      box-shadow: var(--shadow-sm);
+    /* =========================================================================
+       KPI SUMMARY + "แชพเตอร์ของฉัน" SELF-CONTEXT + ADMIN TOOLBAR
+       ========================================================================= */
+    main.container { padding-top: 18px; }
+
+    .u-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-line);
+      border-radius: var(--r-outer);
+      box-shadow: var(--shadow-card);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kpi-tile {
+      grid-column: span 3;
+      padding: 14px 16px;
+      margin-bottom: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .kpi-my-chapter {
+      grid-column: span 6;
+      padding: 14px 16px;
+      margin-bottom: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .kpi-my-chapter.pinned {
+      border-color: var(--sem-spot);
+      background: linear-gradient(90deg, var(--sem-spot-soft) 0%, var(--bg-surface) 70%);
+    }
+    .kpi-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--fg-secondary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .kpi-big {
+      font-size: clamp(1.55rem, 2.3vw, 2.2rem);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+    }
+    .gpu-meter {
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background-color: var(--border-line);
+      overflow: hidden;
+    }
+    .gpu-meter > div {
+      width: 100%;
+      height: 100%;
+      background-color: var(--sem-win);
+      transform-origin: left center;
+      transform: scaleX(var(--ratio, 0));
+      transition: transform 260ms var(--ease-out);
+    }
+
+    .pin-chips {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .pin-chip {
+      min-height: 36px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-line);
+      background-color: var(--bg-elevated);
+      color: var(--fg-secondary);
+      font: 600 0.8rem/1 var(--font-sans);
+      cursor: pointer;
+      white-space: nowrap;
+      touch-action: manipulation;
+    }
+    .pin-chip:hover { color: var(--fg-primary); border-color: var(--border-strong); }
+    .pin-chip[aria-pressed="true"] {
+      background-color: var(--sem-spot);
+      color: #031525;
+      border-color: var(--sem-spot);
+    }
+
+    .toolbar-bar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      padding: 12px 16px;
     }
-    .toolbar-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    .seg-btn {
-      min-height: 44px;
-      padding: 0 16px;
-      border: 1px solid var(--slate-200);
-      background: var(--slate-50);
-      color: var(--slate-700);
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .seg-btn.active { background: var(--slate-900); color: #fff; border-color: var(--slate-900); }
-    .action-btn {
-      min-height: 44px;
-      padding: 0 15px;
-      border-radius: 10px;
-      border: 1px solid var(--slate-200);
-      background: #fff;
-      color: var(--slate-800);
-      font-family: inherit;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
     }
-    .action-btn.primary { background: var(--bni-red); color: #fff; border-color: var(--bni-red); }
-    .action-btn.emerald { background: #06C755; color: #fff; border-color: #06C755; }
-    .action-btn.soft { background: var(--bni-red-soft); color: var(--bni-red-dark); border-color: #FECDD3; }
 
-    .card {
-      background: #fff;
-      border: 1px solid var(--slate-200);
-      border-radius: var(--radius-lg);
-      padding: 20px;
-      margin-bottom: 18px;
-      box-shadow: var(--shadow-sm);
-    }
-    .card-header {
+    .card-head {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
+      padding-bottom: 12px;
       margin-bottom: 14px;
+      border-bottom: 1px solid var(--border-line);
     }
-    .card-title { font-size: 1.12rem; font-weight: 700; color: var(--slate-900); }
-    .card-sub { font-size: 0.86rem; color: var(--slate-500); }
+    .card-title { font-size: 1.12rem; font-weight: 700; }
+    .card-sub { font-size: 0.85rem; color: var(--fg-secondary); margin-top: 2px; }
 
-    .guide-banner {
-      background: linear-gradient(90deg, #FFF1F2 0%, #FFFBEB 100%);
-      border: 1px solid #FECDD3;
-      border-radius: var(--radius-md);
+    .u-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background-color: var(--bg-elevated);
+      color: var(--fg-secondary);
+      border: 1px solid var(--border-line);
+      white-space: nowrap;
+    }
+    .u-pill.win  { background-color: var(--sem-win-soft);  color: var(--sem-win);  border-color: rgba(52, 211, 153, 0.35); }
+    .u-pill.gold { background-color: var(--sem-gold-soft); color: var(--sem-gold); border-color: rgba(250, 204, 21, 0.35); }
+    .u-pill.spot { background-color: var(--sem-spot-soft); color: var(--sem-spot); border-color: rgba(56, 189, 248, 0.40); }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Empty-state onboarding banner */
+    .onboard-banner {
+      background-color: var(--bg-elevated);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--r-inner);
       padding: 14px 16px;
       margin-bottom: 16px;
       display: flex;
@@ -234,391 +562,480 @@
       gap: 12px;
     }
 
+    /* Standings Table */
     .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
     table.standings { width: 100%; border-collapse: collapse; min-width: 680px; }
     table.standings th, table.standings td {
-      padding: 12px 10px;
+      padding: 11px 10px;
       text-align: left;
-      border-bottom: 1px solid var(--slate-200);
+      border-bottom: 1px solid var(--border-line);
       font-size: 0.92rem;
     }
-    table.standings th {
-      background: var(--slate-100);
-      color: var(--slate-700);
+    table.standings thead th {
+      color: var(--fg-secondary);
       font-weight: 600;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
+      border-bottom: 1.5px solid var(--border-strong);
       white-space: nowrap;
     }
-    table.standings tr.qualified { background: #F0FDF4; }
-    .rank-badge {
-      display: inline-flex;
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      font-size: 0.86rem;
-      background: var(--slate-200);
-      color: var(--slate-700);
+    table.standings tr.qualified {
+      background-color: var(--sem-win-soft);
     }
-    tr.qualified .rank-badge { background: var(--emerald); color: #fff; }
-    .pts-pill {
-      display: inline-block;
-      min-width: 40px;
-      text-align: center;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-weight: 700;
-      background: var(--bni-red-soft);
-      color: var(--bni-red-dark);
+    table.standings tr.my-row {
+      box-shadow: inset 4px 0 0 var(--sem-spot);
     }
-    .status-tag {
-      display: inline-block;
-      font-size: 0.76rem;
-      font-weight: 600;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: var(--emerald-soft);
-      color: var(--emerald);
+    table.standings tr.cutline-after {
+      border-bottom: 2px dashed var(--sem-gold);
     }
-    .tie-note {
-      display: inline-block;
-      margin-left: 6px;
-      font-size: 0.75rem;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--gold-soft);
-      color: #92400E;
-      font-weight: 500;
+    .team-inspect-btn {
+      background: none;
+      border: none;
+      color: var(--fg-primary);
+      font: 700 0.95rem/1.3 var(--font-sans);
+      cursor: pointer;
+      text-align: left;
+      padding: 2px 0;
     }
+    .team-inspect-btn:hover { text-decoration: underline; color: var(--sem-gold); }
 
+    /* Team Setup & Inputs (font-size >= 16px prevents iOS Safari auto-zoom!) */
     .team-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
       gap: 10px;
-      margin-top: 10px;
     }
     .team-slot-item {
       display: flex;
       align-items: center;
       gap: 8px;
-      background: var(--slate-50);
+      background-color: var(--bg-elevated);
       padding: 8px 10px;
-      border-radius: 10px;
-      border: 1px solid var(--slate-200);
+      border-radius: var(--r-inner);
+      border: 1px solid var(--border-line);
     }
-    .team-slot-label { font-weight: 700; color: var(--bni-red); min-width: 28px; font-size: 0.88rem; }
-    .team-select {
-      flex: 1;
-      min-height: 40px;
-      border: 1px solid var(--slate-200);
-      border-radius: 8px;
-      padding: 4px 8px;
-      font-family: inherit;
-      font-size: 0.88rem;
-      background: #fff;
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .field label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--fg-secondary);
+      margin-bottom: 6px;
+    }
+    .u-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: var(--r-inner);
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-elevated);
+      color: var(--fg-primary);
+      font: 500 16px/1.4 var(--font-sans);
     }
 
-    /* QR Modal / Printable Standee */
+    /* Printable A4 QR Standee (Always crisp white card for reliable scanning & printing!) */
     .qr-standee {
       text-align: center;
-      padding: 24px 16px;
-      border: 2px dashed var(--bni-red);
+      padding: 28px 20px;
+      border: 2px dashed #cf2030;
       border-radius: 18px;
-      background: linear-gradient(180deg, #FFFFFF 0%, #FFF5F6 100%);
+      background: #ffffff;
+      color: #0f172a;
       max-width: 520px;
       margin: 14px auto 0;
     }
     .qr-img-wrap {
       display: inline-flex;
-      padding: 14px;
-      background: #fff;
-      border-radius: 16px;
-      border: 1px solid var(--slate-200);
-      box-shadow: var(--shadow-sm);
+      padding: 12px;
+      background: #ffffff;
+      border-radius: 14px;
+      border: 1px solid #e2e8f0;
       margin: 14px 0;
     }
-    .url-input {
-      flex: 1;
-      min-width: 240px;
-      min-height: 44px;
-      padding: 8px 12px;
-      border: 1px solid var(--slate-200);
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 0.9rem;
-    }
 
-    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-    .chip-btn {
-      min-height: 44px;
-      padding: 0 14px;
-      border-radius: 999px;
-      border: 1px solid var(--slate-200);
-      background: #fff;
-      color: var(--slate-700);
-      font-family: inherit;
-      font-size: 0.85rem;
-      font-weight: 500;
-      cursor: pointer;
+    /* Fixtures & Score Entry Cards */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
     }
-    .chip-btn.active { background: var(--bni-red); color: #fff; border-color: var(--bni-red); }
-
-    .slot-block { margin-bottom: 22px; }
+    .slot-block {
+      margin-bottom: 20px;
+      content-visibility: auto;
+      contain-intrinsic-size: 0 320px;
+    }
     .slot-header {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      background: var(--slate-900);
-      color: #fff;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
       padding: 10px 16px;
-      border-radius: 12px 12px 0 0;
+      border-radius: var(--r-inner) var(--r-inner) 0 0;
     }
-    .bye-pill { background: rgba(255, 255, 255, 0.16); padding: 3px 10px; border-radius: 999px; font-size: 0.8rem; }
     .ties-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
       gap: 12px;
       padding: 14px;
-      background: var(--slate-100);
-      border: 1px solid var(--slate-200);
+      background-color: rgba(0, 0, 0, 0.12);
+      border: 1px solid var(--border-line);
       border-top: none;
-      border-radius: 0 0 12px 12px;
+      border-radius: 0 0 var(--r-inner) var(--r-inner);
     }
     .tie-card {
-      background: #fff;
-      border-radius: 12px;
-      border: 1px solid var(--slate-200);
+      background-color: var(--bg-surface);
+      border-radius: var(--r-inner);
+      border: 1px solid var(--border-line);
       padding: 14px;
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow-card);
     }
-    .tie-card.completed { border-color: #6EE7B7; }
+    .tie-card.completed { border-color: var(--sem-win); }
+    .tie-card.my-match { box-shadow: inset 0 0 0 1.5px var(--sem-spot); border-color: var(--sem-spot); }
     .tie-zone {
       display: flex;
       justify-content: space-between;
       align-items: center;
       font-size: 0.78rem;
       font-weight: 600;
-      color: var(--slate-500);
+      color: var(--fg-secondary);
       margin-bottom: 8px;
     }
     .tie-teams {
-      display: flex;
-      justify-content: space-between;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
       align-items: center;
+      gap: 8px;
       font-weight: 700;
       font-size: 1rem;
       padding-bottom: 10px;
       margin-bottom: 10px;
-      border-bottom: 1px dashed var(--slate-200);
-    }
-    .tie-summary-score {
-      background: var(--slate-100);
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 0.86rem;
-      color: var(--bni-red-dark);
+      border-bottom: 1px dashed var(--border-line);
     }
     .cat-row {
       display: grid;
-      grid-template-columns: 82px 1fr auto 1fr;
+      grid-template-columns: 76px 1fr auto 1fr;
       align-items: center;
       gap: 6px;
       margin-bottom: 8px;
     }
-    .cat-label { font-size: 0.8rem; font-weight: 600; color: var(--slate-600); }
-    .score-box { display: flex; align-items: center; gap: 4px; }
+    .cat-label { font-size: 0.82rem; font-weight: 600; color: var(--fg-secondary); }
+    .score-box { display: flex; align-items: center; gap: 5px; }
     .score-input {
-      width: 54px;
+      width: 56px;
       min-height: 44px;
       text-align: center;
-      border: 1px solid var(--slate-200);
-      border-radius: 8px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1rem;
-      font-weight: 700;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--r-leaf);
+      background-color: var(--bg-elevated);
+      color: var(--fg-primary);
+      font: 700 16px/1 var(--font-mono);
     }
-    .score-input.win { background: var(--emerald-soft); border-color: var(--emerald); color: var(--emerald); }
+    .score-input.win {
+      background-color: var(--sem-win-soft);
+      border-color: var(--sem-win);
+      color: var(--sem-win);
+    }
     .quick-21 {
       min-height: 44px;
-      padding: 0 9px;
-      border: 1px solid var(--slate-200);
-      border-radius: 8px;
-      background: var(--slate-50);
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--slate-600);
+      padding: 0 10px;
+      border: 1px solid var(--border-line);
+      border-radius: var(--r-leaf);
+      background-color: var(--bg-elevated);
+      color: var(--fg-secondary);
+      font: 700 0.78rem/1 var(--font-mono);
       cursor: pointer;
+      touch-action: manipulation;
     }
-    .quick-21:hover { background: var(--bni-red-soft); color: var(--bni-red-dark); border-color: #FECDD3; }
-
-    .bracket-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
-    .podium-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 16px; }
-    .podium-card { padding: 16px; border-radius: 12px; border: 1px solid var(--slate-200); background: var(--slate-50); text-align: center; }
-    .podium-card.champ { background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%); border-color: #F59E0B; }
-
-    .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 18px; }
-    .field label { display: block; font-size: 0.84rem; font-weight: 600; color: var(--slate-700); margin-bottom: 6px; }
-    .field input {
-      width: 100%;
-      min-height: 44px;
-      padding: 8px 12px;
-      border: 1px solid var(--slate-200);
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 0.95rem;
+    .quick-21:hover {
+      background-color: var(--sem-gold-soft);
+      color: var(--sem-gold);
+      border-color: var(--sem-gold);
     }
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
-    .kpi-box { padding: 16px; border-radius: 12px; background: var(--slate-50); border: 1px solid var(--slate-200); }
-    .kpi-box.highlight { background: var(--bni-red-soft); border-color: #FECDD3; }
-    .kpi-val { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.5rem; font-weight: 800; color: var(--slate-900); margin-top: 4px; }
-    .kpi-box.highlight .kpi-val { color: var(--bni-red-dark); }
+
+    .bracket-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px; }
+    .podium-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 16px; }
+    .podium-card {
+      padding: 16px;
+      border-radius: var(--r-inner);
+      border: 1px solid var(--border-line);
+      background-color: var(--bg-elevated);
+      text-align: center;
+    }
+    .podium-card.champ {
+      border-color: var(--sem-gold);
+      background-color: var(--sem-gold-soft);
+    }
 
     .danger-zone {
-      margin-top: 28px;
-      padding-top: 18px;
-      border-top: 1px dashed var(--slate-200);
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--border-line);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
     }
-    .danger-btn {
-      min-height: 44px;
-      padding: 0 16px;
-      border-radius: 10px;
-      border: 1px solid #FCA5A5;
-      background: #FEF2F2;
-      color: #B91C1C;
-      font-family: inherit;
-      font-weight: 600;
-      cursor: pointer;
-    }
 
-    .toast {
+    /* Chapter Passport Drawer */
+    .drawer-scrim {
       position: fixed;
-      bottom: 20px;
-      right: 20px;
-      background: var(--slate-900);
-      color: #fff;
-      padding: 12px 18px;
-      border-radius: 12px;
-      font-size: 0.9rem;
-      box-shadow: var(--shadow-md);
+      inset: 0;
+      background: rgba(0, 0, 0, 0.56);
+      z-index: 210;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.2s ease;
-      z-index: 100;
+      transition: opacity 180ms ease;
     }
-    .toast.show { opacity: 1; }
-
-    @media (max-width: 640px) {
-      .nav-tabs { grid-template-columns: repeat(2, 1fr); }
-      .cat-row { grid-template-columns: 70px 1fr auto 1fr; }
-      .score-input { width: 46px; }
+    .drawer-scrim[data-open="true"] { opacity: 1; pointer-events: auto; }
+    .team-drawer {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      bottom: 14px;
+      width: min(480px, calc(100vw - 28px));
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--r-outer);
+      box-shadow: var(--shadow-float);
+      z-index: 220;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overscroll-behavior: contain;
+      transform: translateX(106%);
+      transition: transform 230ms var(--ease-out);
+    }
+    .team-drawer[data-open="true"] { transform: translateX(0); }
+    .drawer-list {
+      flex: 1;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
+    /* Sonner Stacked Toasts with 5s Undo */
+    .sonner-stack {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      width: min(360px, calc(100vw - 40px));
+      z-index: 300;
+      pointer-events: none;
+    }
+    .sonner-card {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: var(--r-inner);
+      background-color: var(--bg-surface);
+      box-shadow: var(--shadow-float);
+      border-left: 4px solid var(--sem-win);
+      pointer-events: auto;
+      opacity: 1;
+      transform: translateY(var(--ty, 0px)) scale(var(--ts, 1));
+      transform-origin: bottom center;
+      transition: transform 340ms ease, opacity 340ms ease;
+      @starting-style { opacity: 0; transform: translateY(100%) scale(0.96); }
+    }
+    .sonner-card.closing { opacity: 0; transform: translateY(35%) scale(0.95); transition-duration: 190ms; }
+
+    @media (max-width: 960px) {
+      .kpi-tile { grid-column: span 6; }
+      .kpi-my-chapter { grid-column: span 12; }
+    }
+    @media (max-width: 600px) {
+      .kpi-tile { grid-column: span 12; }
+      .cat-row { grid-template-columns: 66px 1fr auto 1fr; }
+      .score-input { width: 48px; }
+    }
+
+    /* Print-Safe A4 QR Standee Mode */
     @media print {
+      body { background: #ffffff !important; color: #0f172a !important; padding: 0 !important; }
       body.print-qr-mode header,
       body.print-qr-mode nav,
-      body.print-qr-mode .toolbar-card,
+      body.print-qr-mode .kpi-strip,
+      body.print-qr-mode .toolbar-bar,
       body.print-qr-mode .tab-panel,
+      body.print-qr-mode #tvCtrlCard,
       body.print-qr-mode #teamConfigCard,
-      body.print-qr-mode .qr-controls-hide-print {
+      body.print-qr-mode .qr-controls-hide-print,
+      body.print-qr-mode .sonner-stack {
         display: none !important;
       }
       body.print-qr-mode #qrConfigCard {
         display: block !important;
         border: none !important;
         box-shadow: none !important;
+        background: #ffffff !important;
       }
       body.print-qr-mode .qr-standee {
         max-width: 100% !important;
         padding: 48px 24px !important;
       }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      .clip-tabs-overlay, .u-btn, .team-drawer, .sonner-card, .gpu-meter > div {
+        transition-duration: 0.01ms !important;
+      }
+    }
   </style>
 </head>
 <body>
 
+  <a class="skip-link" href="#mainWorkspace">ข้ามไปยังพื้นที่จัดการแข่งขันหลัก</a>
+
+  <!-- HERO MASTHEAD -->
   <header class="hero">
     <div class="container">
       <div class="hero-top">
         <div>
-          <div class="region-pill">🏸 BNI UPPER NORTH • เชียงใหม่ • ลำพูน • ลำปาง • เชียงราย</div>
-          <h1>BNI FRIENDSHIP BADMINTON CUP 2027</h1>
-          <p class="hero-slogan">Different Chapters, One BNI Family. ต่างแชพเตอร์ แต่เป็นครอบครัว BNI เดียวกัน ❤️</p>
+          <div class="eyebrow-pill">
+            <span class="bni-tag" translate="no">BNI</span>
+            <span>ภาคเหนือตอนบน · เชียงใหม่ · ลำพูน · ลำปาง · เชียงราย</span>
+          </div>
+          <h1><span translate="no">BNI</span> Friendship Badminton Cup <span class="serif-it">2027</span></h1>
+          <p class="hero-slogan">ต่างแชพเตอร์ แต่เป็นครอบครัวเดียวกัน — โต๊ะควบคุมคะแนนสดและตารางแข่งขันประจำมือถือ</p>
         </div>
+
         <div class="hero-actions">
-          <a class="poster-btn" href="./tv-ultimate.html" target="_blank" rel="noopener">🏆 จอทีวี 65" (Ultimate ฉบับสมบูรณ์)</a>
-          <a class="poster-btn outline" href="./tv-vercel-v2.html" target="_blank" rel="noopener">▲ Vercel V2</a>
-          <a class="poster-btn outline" href="./tv-vercel.html" target="_blank" rel="noopener">▲ Vercel V1</a>
-          <a class="poster-btn outline" href="./tv-promax.html" target="_blank" rel="noopener">🛡️ UI/UX Pro Max</a>
-          <a class="poster-btn outline" href="./tv-impeccable.html" target="_blank" rel="noopener">🏸 Impeccable BWF</a>
-          <a class="poster-btn outline" href="./tv-emil.html" target="_blank" rel="noopener">⚡ Emil Motion</a>
-          <a class="poster-btn outline" href="./tv-taste.html" target="_blank" rel="noopener">🏛️ Taste UI</a>
-          <a class="poster-btn outline" href="./tv-craft-v2.html" target="_blank" rel="noopener">🎯 Craft V2</a>
-          <a class="poster-btn outline" href="./tv-craft.html" target="_blank" rel="noopener">✨ Craft V1</a>
-          <a class="poster-btn outline" href="./tv.html" target="_blank" rel="noopener">📺 Broadcast</a>
-          <a class="poster-btn outline" href="./poster/poster-v2.html" target="_blank" rel="noopener">🖼️ โปสเตอร์ V2</a>
+          <a class="u-btn primary" href="./tv-ultimate.html" target="_blank" rel="noopener">🏆 เปิดจอทีวี 65" (Ultimate)</a>
+          <button type="button" class="u-btn" id="btnToggleShowcase" aria-expanded="false">🎛️ เทียบจอทุกสไตล์ (9 รุ่น)</button>
+          <a class="u-btn" href="./poster/poster-v2.html" target="_blank" rel="noopener">🖼️ โปสเตอร์ V2</a>
+          <button type="button" class="u-btn gold" id="btnThemeSwitch" title="สลับโทนสีเข้าชุดกับจอทีวี">🎨 โทน: คอร์ตเขียว</button>
         </div>
       </div>
-      <div class="meta-chips">
-        <div class="meta-chip">📅 เสาร์ที่ 20 กุมภาพันธ์ 2570</div>
-        <div class="meta-chip">⏰ ลงทะเบียน 08.30 น. | แข่งขัน 09.00–18.00 น.</div>
-        <div class="meta-chip">📍 On Court Badminton (เหมาทั้ง 10 คอร์ต)</div>
-        <div class="meta-chip">📣 รับสมัครระดับแชพเตอร์ ถึง 31 ธ.ค. 2569</div>
+
+      <!-- Collapsible Gallery of All 9 TV Editions -->
+      <div class="showcase-drawer" id="showcaseDrawer">
+        <span style="font-size:0.8rem;font-weight:700;color:var(--fg-secondary);margin-right:4px;">เปิดเทียบหน้าจอทีวี 65":</span>
+        <a class="mini-link" href="./tv-ultimate.html" target="_blank" rel="noopener">🏆 Ultimate (รวม 7 สกิล)</a>
+        <a class="mini-link" href="./tv-vercel-v2.html" target="_blank" rel="noopener">▲ Vercel V2 (Split-Rail)</a>
+        <a class="mini-link" href="./tv-vercel.html" target="_blank" rel="noopener">▲ Vercel V1 (Geist)</a>
+        <a class="mini-link" href="./tv-promax.html" target="_blank" rel="noopener">🛡️ UI/UX Pro Max</a>
+        <a class="mini-link" href="./tv-impeccable.html" target="_blank" rel="noopener">🏸 Impeccable BWF</a>
+        <a class="mini-link" href="./tv-emil.html" target="_blank" rel="noopener">⚡ Emil Motion</a>
+        <a class="mini-link" href="./tv-taste.html" target="_blank" rel="noopener">🏛️ Design Taste 2.5</a>
+        <a class="mini-link" href="./tv-craft-v2.html" target="_blank" rel="noopener">🎯 Craft V2 (10 คอร์ต)</a>
+        <a class="mini-link" href="./tv-craft.html" target="_blank" rel="noopener">✨ Craft V1</a>
+        <a class="mini-link" href="./tv.html" target="_blank" rel="noopener">📺 Broadcast เดิม</a>
+      </div>
+
+      <div class="meta-strip">
+        <div class="meta-chips">
+          <span class="meta-chip">📅 เสาร์ที่ 20 ก.พ. 2570</span>
+          <span class="meta-chip">⏰ ลงทะเบียน 08.30 น. · แข่งขัน 09.00–18.00 น.</span>
+          <span class="meta-chip">📍 <span translate="no">On Court Badminton</span> (เหมาครบ 10 คอร์ต)</span>
+          <span class="meta-chip">📣 ปิดรับสมัครระดับแชพเตอร์ 31 ธ.ค. 2569</span>
+        </div>
       </div>
     </div>
   </header>
 
-  <nav class="nav-bar" aria-label="เมนูหลัก">
-    <div class="nav-tabs">
-      <button class="tab-btn active" data-tab="standings">🏆 ตารางคะแนนสด</button>
-      <button class="tab-btn" data-tab="fixtures">🏸 ตารางแข่ง & กรอกผล</button>
-      <button class="tab-btn" data-tab="playoffs">🥇 รอบตัดเชือก 4 ทีม</button>
-      <button class="tab-btn" data-tab="rules">📋 กติกา & งบประมาณ</button>
+  <!-- STICKY NAVIGATION WITH DUPLICATED CLIP-PATH TABS -->
+  <nav class="sticky-nav" aria-label="เมนูหลัก">
+    <div class="container">
+      <div class="clip-tabs-shell">
+        <div class="clip-tabs-grid" role="tablist" id="navTablist">
+          <button type="button" class="nav-tab-btn" role="tab" aria-selected="true" tabindex="0" data-tab="standings">🏆 ตารางคะแนนสด</button>
+          <button type="button" class="nav-tab-btn" role="tab" aria-selected="false" tabindex="-1" data-tab="fixtures">🏸 ตารางแข่ง &amp; ลงแต้ม</button>
+          <button type="button" class="nav-tab-btn" role="tab" aria-selected="false" tabindex="-1" data-tab="playoffs">🥇 รอบชิงแชมป์ 4 ทีม</button>
+          <button type="button" class="nav-tab-btn" role="tab" aria-selected="false" tabindex="-1" data-tab="rules">📋 กติกา &amp; คำนวณงบ</button>
+        </div>
+        <div class="clip-tabs-overlay" id="navTabsOverlay" aria-hidden="true">
+          <div class="nav-tab-clone">🏆 ตารางคะแนนสด</div>
+          <div class="nav-tab-clone">🏸 ตารางแข่ง &amp; ลงแต้ม</div>
+          <div class="nav-tab-clone">🥇 รอบชิงแชมป์ 4 ทีม</div>
+          <div class="nav-tab-clone">📋 กติกา &amp; คำนวณงบ</div>
+        </div>
+      </div>
     </div>
   </nav>
 
-  <main class="container">
-    <div class="toolbar-card">
+  <!-- MAIN WORKSPACE -->
+  <main class="container" id="mainWorkspace" tabindex="-1">
+    <!-- 3-SECOND KPI SUMMARY + "แชพเตอร์ของฉัน" SELF-CONTEXT BANNER -->
+    <section class="kpi-strip" aria-label="สรุปสถานะการแข่งขันสด">
+      <article class="u-card kpi-tile">
+        <div class="kpi-label">
+          <span>ความคืบหน้ารอบพบกันหมด</span>
+          <span class="mono" id="kpiMatchesRatio">0 / 84</span>
+        </div>
+        <div class="kpi-big tabular" id="kpiPctText">0%</div>
+        <div class="gpu-meter" aria-hidden="true"><div id="kpiMeterFill" style="--ratio:0;"></div></div>
+      </article>
+
+      <article class="u-card kpi-tile">
+        <div class="kpi-label">
+          <span>เกณฑ์เข้ารอบ 4 ทีมสุดท้าย</span>
+          <span class="u-pill win">★ อันดับ 1–4</span>
+        </div>
+        <div class="kpi-big tabular" id="kpiCutlineVal">0 คะแนน</div>
+        <div style="font-size:0.78rem;color:var(--fg-muted);display:flex;justify-content:space-between;" class="truncate">
+          <span class="truncate" id="kpiLeaderName">รอผลคู่แรก</span>
+          <span class="mono" id="kpiGapVal">ห่าง #5: 0</span>
+        </div>
+      </article>
+
+      <article class="u-card kpi-my-chapter" id="myChapterCard">
+        <div class="kpi-label">
+          <span id="myChapterStatusText" style="color:var(--fg-primary);font-weight:700;">👋 แตะเลือก “แชพเตอร์ของฉัน” เพื่อดูคอร์ตแข่งและคิวนัดถัดไปของทีมคุณทันที</span>
+        </div>
+        <div class="pin-chips" id="myChapterChips"></div>
+      </article>
+    </section>
+
+    <!-- ADMIN & TOURNAMENT SETUP TOOLBAR -->
+    <div class="u-card toolbar-bar">
       <div class="toolbar-group">
-        <span style="font-weight:700;font-size:0.9rem;">จำนวนทีมที่เข้าร่วม:</span>
-        <button class="seg-btn" data-teamcount="6">6 แชพเตอร์</button>
-        <button class="seg-btn" data-teamcount="7">7 แชพเตอร์</button>
-        <button class="seg-btn active" data-teamcount="8">8 แชพเตอร์</button>
+        <span style="font-weight:700;font-size:0.88rem;color:var(--fg-secondary);">สายการแข่งขัน:</span>
+        <button type="button" class="u-btn seg-teamcount" data-teamcount="6">6 แชพเตอร์</button>
+        <button type="button" class="u-btn seg-teamcount" data-teamcount="7">7 แชพเตอร์</button>
+        <button type="button" class="u-btn seg-teamcount active-seg" data-teamcount="8">8 แชพเตอร์</button>
       </div>
       <div class="toolbar-group">
-        <button class="action-btn soft" id="btnToggleTeams">✏️ ตั้งชื่อแชพเตอร์ (T1–T8)</button>
-        <button class="action-btn" id="btnToggleTvCtrl">📺 ควบคุมจอทีวี 65"</button>
-        <button class="action-btn" id="btnToggleQr">📱 QR Code หน้างาน</button>
-        <button class="action-btn" id="btnExportJson">💾 สำรองผลคะแนน</button>
-        <label class="action-btn" style="cursor:pointer;">
+        <button type="button" class="u-btn" id="btnToggleTeams">✏️ ตั้งชื่อแชพเตอร์ (T1–T8)</button>
+        <button type="button" class="u-btn gold" id="btnToggleTvCtrl">📺 รีโมตสั่งจอทีวี 65"</button>
+        <button type="button" class="u-btn" id="btnToggleQr">📱 ป้าย QR หน้างาน</button>
+        <button type="button" class="u-btn" id="btnExportJson">💾 สำรองผล</button>
+        <label class="u-btn" style="cursor:pointer;">
           📂 นำเข้าไฟล์ผล
           <input type="file" id="inputImportJson" accept=".json" style="display:none;" />
         </label>
       </div>
     </div>
 
-    <!-- Collapsible TV 65" Remote Control -->
-    <section class="card" id="tvCtrlCard" style="display:none;">
-      <div class="card-header">
+    <!-- COLLAPSIBLE 1: TV 65" REMOTE CONTROL -->
+    <section class="u-card" id="tvCtrlCard" style="display:none;">
+      <div class="card-head">
         <div>
-          <h2 class="card-title">รีโมตควบคุมหน้าจอทีวี 65" ประจำสนาม (อัปเดตขึ้นจอทันที)</h2>
-          <p class="card-sub">เปิดหน้าจอ <a href="./tv.html" target="_blank" rel="noopener" style="color:var(--bni-red);font-weight:700;">tv.html</a> ลากไปวางบนจอทีวีที่ต่อสาย HDMI แล้วกด F11 เต็มจอ คะแนนและประกาศจากหน้านี้จะซิงก์ขึ้นทีวีแบบเรียลไทม์ทันที</p>
+          <h2 class="card-title">📺 รีโมตควบคุมหน้าจอทีวี 65" ประจำสนาม (ซิงก์ขึ้นจอแบบเรียลไทม์)</h2>
+          <p class="card-sub">เปิดหน้าจอ <a href="./tv-ultimate.html" target="_blank" rel="noopener" style="color:var(--sem-gold);font-weight:700;text-decoration:underline;">tv-ultimate.html</a> บนจอทีวีที่ต่อสาย HDMI แล้วสั่งเปลี่ยนรอบหรือส่งข้อความประกาศจากตรงนี้ได้ทันที</p>
         </div>
-        <button class="action-btn" id="btnCloseTvCtrl">ปิดหน้าต่างนี้</button>
+        <button type="button" class="u-btn" id="btnCloseTvCtrl">✕ ปิดหน้าต่างนี้</button>
       </div>
-      <div class="calc-grid" style="margin-bottom:12px;">
+      <div class="field-grid">
         <div class="field">
-          <label for="tvSlotSelect">รอบแข่งขันที่แสดงบนจอทีวี</label>
-          <select id="tvSlotSelect" class="team-select" style="width:100%;min-height:44px;">
-            <option value="auto">อัตโนมัติ (เกาะติดรอบที่กำลังแข่งขัน)</option>
+          <label for="tvSlotSelect">รอบแข่งขันที่ล็อกแสดงบนจอทีวี</label>
+          <select id="tvSlotSelect" class="u-select" style="width:100%;">
+            <option value="auto">อัตโนมัติ (เกาะติดรอบที่กำลังแข่งขันสด)</option>
             <option value="1">ล็อกแสดง รอบเวลาที่ 1</option>
             <option value="2">ล็อกแสดง รอบเวลาที่ 2</option>
             <option value="3">ล็อกแสดง รอบเวลาที่ 3</option>
@@ -632,91 +1049,92 @@
           </select>
         </div>
         <div class="field" style="grid-column: span 2;">
-          <label for="tvTickerInput">ข้อความประกาศวิ่งด้านล่างจอทีวี 65"</label>
-          <input type="text" id="tvTickerInput" placeholder="พิมพ์ประกาศถึงนักกีฬา เช่น ขอเชิญกัปตันรอบถัดไปส่งใบรายชื่อที่โต๊ะกลางล่วงหน้า 10 นาทีค่ะ" />
+          <label for="tvTickerInput">ข้อความประกาศด้านล่างจอทีวี 65"</label>
+          <input type="text" id="tvTickerInput" class="u-input" autocomplete="off" placeholder="พิมพ์ประกาศถึงนักกีฬา เช่น ขอเชิญกัปตันรอบถัดไปส่งใบรายชื่อที่โต๊ะกลางล่วงหน้า 10 นาทีค่ะ…" />
         </div>
       </div>
       <div class="toolbar-group">
-        <span style="font-size:0.84rem;font-weight:600;color:var(--slate-600);">ข้อความด่วน 1 แตะ:</span>
-        <button type="button" class="chip-btn tv-preset" data-msg="📣 ขอให้นักกีฬารอบถัดไปส่งใบรายชื่อที่โต๊ะกลางล่วงหน้า 10 นาที และเตรียมวอร์มอัปที่คอร์ต 10 ค่ะ">ส่งใบรายชื่อล่วงหน้า 10 นาที</button>
-        <button type="button" class="chip-btn tv-preset" data-msg="🍱 พักรับประทานอาหารกลางวันและ Networking 12.00–13.00 น. เริ่มแข่งขันรอบบ่ายเวลา 13.00 น. ค่ะ">ประกาศพักเที่ยง</button>
-        <button type="button" class="chip-btn tv-preset" data-msg="🏆 ขอเชิญสมาชิกทุกแชพเตอร์ร่วมเชียร์การแข่งขันรอบชิงชนะเลิศที่คอร์ตกลางค่ะ!">เชิญรุมเชียร์คู่ชิงแชมป์</button>
+        <span style="font-size:0.82rem;font-weight:600;color:var(--fg-secondary);">ประกาศด่วน 1 แตะ:</span>
+        <button type="button" class="pin-chip tv-preset" data-msg="📣 ขอให้นักกีฬารอบถัดไปส่งใบรายชื่อที่โต๊ะกลางล่วงหน้า 10 นาที และซ้อมมือได้ที่คอร์ต 10 ค่ะ">ส่งใบรายชื่อล่วงหน้า 10 นาที</button>
+        <button type="button" class="pin-chip tv-preset" data-msg="🍱 พักรับประทานอาหารกลางวันและพูดคุยแลกเปลี่ยนธุรกิจ 12.00–13.00 น. เริ่มรอบบ่าย 13.00 น. ค่ะ">ประกาศพักเที่ยง</button>
+        <button type="button" class="pin-chip tv-preset" data-msg="🏆 ขอเชิญสมาชิกทุกแชพเตอร์ร่วมเชียร์การแข่งขันรอบชิงชนะเลิศติดขอบคอร์ตกลางค่ะ!">เชิญร่วมเชียร์คู่ชิงแชมป์</button>
       </div>
     </section>
 
-    <!-- Collapsible Team Name Assignment -->
-    <section class="card" id="teamConfigCard" style="display:none;">
-      <div class="card-header">
+    <!-- COLLAPSIBLE 2: CHAPTER SLOT ASSIGNMENT -->
+    <section class="u-card" id="teamConfigCard" style="display:none;">
+      <div class="card-head">
         <div>
-          <h2 class="card-title">จับสลากและกำหนดชื่อแชพเตอร์ประจำสาย</h2>
-          <p class="card-sub">เลือกจากรายชื่อทั้ง 12 แชพเตอร์ภาคเหนือตอนบน (เชียงใหม่ ลำพูน ลำปาง เชียงราย)</p>
+          <h2 class="card-title">✏️ จับสลากและกำหนดชื่อแชพเตอร์ประจำสาย (T1–T8)</h2>
+          <p class="card-sub">เลือกจากรายชื่อทั้ง 12 แชพเตอร์ภาคเหนือตอนบน หรือทีมที่ 2 เสริม — อัปเดตตรงกันทุกหน้าจอทันที</p>
         </div>
-        <button class="action-btn" id="btnCloseTeams">เสร็จสิ้น</button>
+        <button type="button" class="u-btn" id="btnCloseTeams">✓ เสร็จสิ้น</button>
       </div>
       <div class="team-grid" id="teamSlotContainer"></div>
     </section>
 
-    <!-- Collapsible QR Standee Generator -->
-    <section class="card" id="qrConfigCard" style="display:none;">
-      <div class="card-header qr-controls-hide-print">
+    <!-- COLLAPSIBLE 3: PRINTABLE A4 QR STANDEE -->
+    <section class="u-card" id="qrConfigCard" style="display:none;">
+      <div class="card-head qr-controls-hide-print">
         <div>
-          <h2 class="card-title">ป้ายสแกน QR Code ประจำโต๊ะลงทะเบียนและหน้าคอร์ต</h2>
-          <p class="card-sub">เมื่อเปิด GitHub Pages หรือ Cloudflare Pages แล้ว วางลิงก์จริงด้านล่างเพื่อสร้างป้ายสแกนสั่งพิมพ์ขนาด A4 ได้เลย</p>
+          <h2 class="card-title">📱 ป้ายสแกน QR Code ประจำโต๊ะลงทะเบียนและหน้าคอร์ต</h2>
+          <p class="card-sub">วางลิงก์เว็บออนไลน์แล้วกดพิมพ์ป้ายขนาด A4 พื้นขาวคมชัดสำหรับติดหน้างานได้ทันที</p>
         </div>
-        <button class="action-btn" id="btnCloseQr">ปิดหน้าต่างนี้</button>
+        <button type="button" class="u-btn" id="btnCloseQr">✕ ปิดหน้าต่างนี้</button>
       </div>
-      <div class="toolbar-group qr-controls-hide-print" style="margin-bottom:10px;">
-        <input type="url" class="url-input" id="qrUrlInput" value="https://one2joe.github.io/badminton-cup/" aria-label="ลิงก์เว็บออนไลน์" />
-        <button class="action-btn" id="btnCopyUrl">🔗 คัดลอกลิงก์</button>
-        <button class="action-btn primary" id="btnPrintQr">🖨️ พิมพ์ป้าย QR Code (A4)</button>
+      <div class="toolbar-group qr-controls-hide-print" style="margin-bottom:12px;">
+        <input type="url" class="u-input" id="qrUrlInput" style="flex:1;min-width:240px;" value="https://one2joe.github.io/badminton-cup/" aria-label="ลิงก์เว็บออนไลน์" />
+        <button type="button" class="u-btn" id="btnCopyUrl">🔗 คัดลอกลิงก์</button>
+        <button type="button" class="u-btn primary" id="btnPrintQr">🖨️ พิมพ์ป้าย QR Code (A4)</button>
       </div>
       <div class="qr-standee">
-        <div style="font-size:0.86rem;font-weight:700;color:var(--bni-red);">BNI UPPER NORTH • เชียงใหม่ • ลำพูน • ลำปาง • เชียงราย</div>
-        <div style="font-size:1.45rem;font-weight:800;color:var(--slate-900);margin-top:4px;">BNI FRIENDSHIP BADMINTON CUP 2027</div>
-        <div style="font-size:0.95rem;color:var(--slate-600);margin-top:2px;">สแกนเพื่อดูตารางเวลาการแข่งขัน ผังคอร์ต และผลคะแนนสด</div>
+        <div style="font-size:0.86rem;font-weight:700;color:#cf2030;">BNI UPPER NORTH • เชียงใหม่ • ลำพูน • ลำปาง • เชียงราย</div>
+        <div style="font-size:1.45rem;font-weight:800;color:#0f172a;margin-top:4px;">BNI FRIENDSHIP BADMINTON CUP 2027</div>
+        <div style="font-size:0.95rem;color:#475569;margin-top:2px;">สแกนเพื่อดูตารางเวลาการแข่งขัน ผังคอร์ต และผลคะแนนสดบนมือถือ</div>
         <div class="qr-img-wrap">
-          <img id="qrCodeImg" width="220" height="220" alt="QR Code สำหรับเปิดตารางการแข่งขัน" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=6&data=https%3A%2F%2Fone2joe.github.io%2Fbadminton-cup%2F" />
+          <img id="qrCodeImg" width="220" height="220" alt="คิวอาร์โค้ดสำหรับสแกนเปิดตารางการแข่งขัน" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=6&data=https%3A%2F%2Fone2joe.github.io%2Fbadminton-cup%2F" />
         </div>
-        <div id="qrUrlCaption" style="font-size:0.88rem;font-weight:600;color:var(--slate-700);word-break:break-all;">https://one2joe.github.io/badminton-cup/</div>
-        <div style="font-size:0.82rem;color:var(--slate-500);margin-top:6px;">เสาร์ที่ 20 ก.พ. 2570 • สนาม On Court Badminton (เหมาทั้ง 10 คอร์ต)</div>
+        <div id="qrUrlCaption" style="font-size:0.88rem;font-weight:700;color:#1e293b;word-break:break-all;">https://one2joe.github.io/badminton-cup/</div>
+        <div style="font-size:0.82rem;color:#64748b;margin-top:6px;">เสาร์ที่ 20 ก.พ. 2570 • สนาม On Court Badminton (เหมาทั้ง 10 คอร์ต)</div>
       </div>
     </section>
 
+    <!-- PANEL 1: LIVE STANDINGS -->
     <section class="tab-panel active" id="panel-standings">
-      <div id="emptyGuideBanner" class="guide-banner">
+      <div id="emptyGuideBanner" class="onboard-banner">
         <div>
-          <strong>พร้อมเริ่มบันทึกผลการแข่งขันแล้วค่ะ!</strong>
-          <div style="font-size:0.86rem;color:var(--slate-600);">ยังไม่มีผลคะแนนที่กรอกไว้ คุณสามารถไปกรอกแต้มแมตช์แรก หรือกดเติมผลจำลองเพื่อทดสอบการคิด Tie-Break 4 ขั้นตอนได้ทันที</div>
+          <strong style="font-size:1rem;">พร้อมเริ่มบันทึกผลการแข่งขันคู่เปิดสนามแล้วค่ะ!</strong>
+          <div style="font-size:0.86rem;color:var(--fg-secondary);margin-top:2px;">ยังไม่มีผลคะแนนที่บันทึกไว้ คุณสามารถไปหน้าลงแต้มรายคอร์ต หรือกดลองเติมผลจำลองเพื่อดูการชี้ขาดกรณีแต้มเท่า 4 ขั้นตอนและเอฟเฟกต์บนจอทีวีได้ทันที</div>
         </div>
         <div class="toolbar-group">
-          <button class="action-btn primary" id="btnGoFixtures">ไปหน้ากรอกผลแข่งขัน</button>
-          <button class="action-btn" id="btnLoadDemo">✨ ลองเติมผลจำลอง (ทดสอบแต้มเท่า)</button>
+          <button type="button" class="u-btn primary" id="btnGoFixtures">🏸 ไปหน้าลงแต้มแข่งขัน</button>
+          <button type="button" class="u-btn gold" id="btnLoadDemo">✨ ลองเติมผลจำลอง</button>
         </div>
       </div>
 
-      <div class="card">
-        <div class="card-header">
+      <div class="u-card">
+        <div class="card-head">
           <div>
-            <h2 class="card-title">ตารางอันดับคะแนนสะสมรอบพบกันหมด</h2>
-            <p class="card-sub">ชนะประเภทละ 1 คะแนน • คัด 4 อันดับแรกเข้าสู่รอบรองชนะเลิศ (ตัดสินแต้มเท่าอัตโนมัติตามกติกา 4 ขั้นตอน)</p>
+            <h2 class="card-title">ตารางอันดับคะแนนสะสมรอบพบกันหมด (แตะชื่อทีมเพื่อดูสถิติและคิวทั้งวัน)</h2>
+            <p class="card-sub">ชนะ 1 ประเภท ได้ 1 คะแนนสะสม · คัด 4 อันดับแรกเข้าสู่รอบรองชนะเลิศ (ตัดสินแต้มเท่าอัตโนมัติตามกติกา 4 ขั้นตอน)</p>
           </div>
           <div class="toolbar-group">
-            <span id="progressSummary" style="font-weight:600;font-size:0.88rem;color:var(--bni-red-dark);"></span>
-            <button class="action-btn emerald" id="btnShareLine">💬 คัดลอกสรุปผลส่ง LINE</button>
+            <span class="u-pill gold" id="progressSummary">บันทึกผลแล้ว 0 / 84 ประเภท</span>
+            <button type="button" class="u-btn line-btn" id="btnShareLine">💬 คัดลอกสรุปผลส่ง LINE</button>
           </div>
         </div>
 
         <div class="table-wrap">
-          <table class="standings">
+          <table class="standings tabular">
             <thead>
               <tr>
-                <th>อันดับ</th>
-                <th>แชพเตอร์</th>
-                <th>พบกัน (คู่ทีม)</th>
-                <th>คะแนนสะสม (ชนะ-แพ้ประเภท)</th>
-                <th>แต้มลูกได้-เสีย</th>
-                <th>ผลต่างลูก</th>
-                <th>สถานะเข้ารอบ / เกณฑ์ชี้ขาด</th>
+                <th scope="col">อันดับ</th>
+                <th scope="col">แชพเตอร์ (แตะดูคิวแข่ง)</th>
+                <th scope="col">พบกัน (คู่ทีม)</th>
+                <th scope="col">คะแนนสะสม (ชนะ–แพ้)</th>
+                <th scope="col">แต้มลูกได้–เสีย</th>
+                <th scope="col">ผลต่างลูก</th>
+                <th scope="col">สถานะเข้ารอบ / เกณฑ์ชี้ขาด</th>
               </tr>
             </thead>
             <tbody id="standingsBody"></tbody>
@@ -725,30 +1143,34 @@
       </div>
     </section>
 
+    <!-- PANEL 2: FIXTURES & SCORE ENTRY -->
     <section class="tab-panel" id="panel-fixtures">
-      <div class="card">
-        <div class="card-header">
+      <div class="u-card">
+        <div class="card-head">
           <div>
-            <h2 class="card-title">ตารางประกบคู่และกรอกแต้มประจำคอร์ต (โซน A, B, C)</h2>
-            <p class="card-sub">แตะปุ่ม "21" เพื่อใส่แต้มฝั่งชนะอย่างรวดเร็ว แล้วกรอกเฉพาะแต้มของอีกฝั่ง ระบบบันทึกอัตโนมัติทันที</p>
+            <h2 class="card-title">ตารางประกบคู่และลงแต้มประจำคอร์ต (โซน A, B, C)</h2>
+            <p class="card-sub">แตะปุ่ม “21” เพื่อใส่แต้มฝั่งชนะในคลิกเดียว แล้วกรอกเฉพาะแต้มของอีกฝั่ง คะแนนจะซิงก์ขึ้นจอทีวี 65" ทันทีพร้อมปุ่มเลิกทำ (Undo)</p>
           </div>
+          <input type="search" id="fixtureSearchInput" class="u-input" style="max-width:260px;" autocomplete="off" spellcheck="false" placeholder="ค้นหาชื่อทีม หรือรอบเวลา…" aria-label="ค้นหาคู่แข่งขัน" />
         </div>
-        <div class="filter-row" id="fixtureFilterRow"></div>
+
+        <div class="pin-chips" id="fixtureFilterRow" style="margin-bottom:16px;"></div>
         <div id="fixturesContainer"></div>
 
         <div class="danger-zone">
-          <div style="font-size:0.85rem;color:var(--slate-500);">ข้อมูลผลคะแนนทั้งหมดถูกบันทึกไว้ในเบราว์เซอร์เครื่องนี้อัตโนมัติ แนะนำให้กด "สำรองผลคะแนน" เก็บไว้ทุกครึ่งวัน</div>
-          <button class="danger-btn" id="btnResetAll">🗑️ ล้างผลคะแนนทั้งหมด</button>
+          <div style="font-size:0.84rem;color:var(--fg-muted);">ข้อมูลผลคะแนนถูกบันทึกในเครื่องอัตโนมัติ แนะนำให้กด “💾 สำรองผล” เก็บเป็นไฟล์ไว้ทุกครึ่งวันค่ะ</div>
+          <button type="button" class="u-btn" id="btnResetAll" style="border-color:var(--bni-crimson);color:var(--bni-crimson);">🗑️ ล้างผลคะแนนทั้งหมด…</button>
         </div>
       </div>
     </section>
 
+    <!-- PANEL 3: PLAYOFFS -->
     <section class="tab-panel" id="panel-playoffs">
-      <div class="card">
-        <div class="card-header">
+      <div class="u-card">
+        <div class="card-head">
           <div>
-            <h2 class="card-title">สายการแข่งขันรอบรองชนะเลิศ & ชิงชนะเลิศ (4 อันดับแรก)</h2>
-            <p class="card-sub">ดึงชื่อ 4 แชพเตอร์นำจากตารางคะแนนสดให้อัตโนมัติ • รอบชิงชนะเลิศแข่งเรียงทีละประเภทบนคอร์ตกลาง</p>
+            <h2 class="card-title">สายการแข่งขันรอบรองชนะเลิศ &amp; รอบชิงชนะเลิศ (4 อันดับแรก)</h2>
+            <p class="card-sub">ดึงชื่อ 4 แชพเตอร์นำจากตารางคะแนนสดให้อัตโนมัติ · รอบชิงชนะเลิศแข่งเรียงทีละประเภท (หญิงคู่ → คู่ผสม → ชายคู่) บนคอร์ตกลาง</p>
           </div>
         </div>
         <div class="bracket-grid" id="playoffsContainer"></div>
@@ -756,63 +1178,78 @@
       </div>
     </section>
 
+    <!-- PANEL 4: RULES & BUDGET CALCULATOR -->
     <section class="tab-panel" id="panel-rules">
-      <div class="card">
-        <div class="card-header">
+      <div class="u-card">
+        <div class="card-head">
           <div>
             <h2 class="card-title">เครื่องคำนวณงบประมาณและค่าสมัครต่อแชพเตอร์</h2>
-            <p class="card-sub">ปรับตัวเลขต้นทุนจริงหรือเงินสนับสนุนเพื่อจำลองค่าสมัครต่อทีมหลังปิดรับสมัคร 31 ธ.ค. 2569</p>
+            <p class="card-sub">ปรับตัวเลขต้นทุนจริงหรือเงินสนับสนุนเพื่อจำลองค่าสมัครต่อทีมหลังสรุปยอดสมัครวันที่ 31 ธ.ค. 2569</p>
           </div>
         </div>
-        <div class="calc-grid">
+        <div class="field-grid">
           <div class="field">
             <label for="calcTeams">จำนวนทีมที่สมัครจริง (ทีม)</label>
-            <input type="number" id="calcTeams" min="4" max="12" value="8" />
+            <input type="number" id="calcTeams" class="u-input mono" min="4" max="12" value="8" />
           </div>
           <div class="field">
             <label for="calcCourt">ค่าเหมาสนาม 10 คอร์ต 9 ชม. (บาท)</label>
-            <input type="number" id="calcCourt" step="500" value="18000" />
+            <input type="number" id="calcCourt" class="u-input mono" step="500" value="18000" />
           </div>
           <div class="field">
             <label for="calcShuttle">ค่าลูกแบดขนไก่ตลอดงาน (บาท)</label>
-            <input type="number" id="calcShuttle" step="500" value="13600" />
+            <input type="number" id="calcShuttle" class="u-input mono" step="500" value="13600" />
           </div>
           <div class="field">
             <label for="calcOrg">ถ้วยรางวัล + ป้าย + กรรมการ + น้ำดื่ม (บาท)</label>
-            <input type="number" id="calcOrg" step="500" value="21900" />
+            <input type="number" id="calcOrg" class="u-input mono" step="500" value="21900" />
           </div>
           <div class="field">
             <label for="calcFood">อาหารกลางวันรวม (ใส่ 0 หากแยกจ่ายเอง)</label>
-            <input type="number" id="calcFood" step="500" value="0" />
+            <input type="number" id="calcFood" class="u-input mono" step="500" value="0" />
           </div>
           <div class="field">
-            <label for="calcSponsor">เงินสนับสนุน Sponsor ช่วยลดต้นทุน (บาท)</label>
-            <input type="number" id="calcSponsor" step="1000" value="0" />
+            <label for="calcSponsor">เงินสนับสนุนช่วยลดต้นทุน (บาท)</label>
+            <input type="number" id="calcSponsor" class="u-input mono" step="1000" value="0" />
           </div>
         </div>
-        <div class="kpi-grid" id="budgetKpiContainer"></div>
+        <div class="podium-grid" id="budgetKpiContainer"></div>
       </div>
 
-      <div class="card">
-        <h2 class="card-title" style="margin-bottom:12px;">สรุปกติกาหลักและเกณฑ์ตัดสินแต้มเท่า 4 ขั้นตอน</h2>
-        <ul style="padding-left:20px;display:grid;gap:8px;font-size:0.93rem;">
-          <li><strong>คุณสมบัตินักกีฬา:</strong> สมาชิก BNI ปัจจุบันของแชพเตอร์เท่านั้น ขั้นต่ำทีมละ 6 คน (ชาย 3 • หญิง 3) มีตัวสำรองได้</li>
-          <li><strong>การจัดตัวผู้เล่น:</strong> การพบกัน 1 ครั้งแข่ง 3 ประเภท (หญิงคู่, คู่ผสม, ชายคู่) ห้ามนักกีฬาลงซ้ำประเภทในคู่ทีมเดียวกัน แต่สลับคู่ในรอบถัดไปได้อิสระ</li>
-          <li><strong>การนับคะแนนหลัก:</strong> รอบเก็บคะแนนแข่ง 1 เกม 21 แต้ม (ดิวส์เพดานไม่เกิน 25 แต้ม) <strong>ชนะ 1 ประเภท ได้รับ 1 คะแนนสะสม</strong></li>
-          <li><strong>เกณฑ์ตัดสินกรณีคะแนนสะสมเท่ากัน (4-Step Tie-Break):</strong>
-            <ol style="padding-left:20px;margin-top:4px;">
-              <li><strong>คะแนนสะสมรวม:</strong> จำนวนประเภทที่ชนะทั้งหมด</li>
-              <li><strong>ผลการพบกันเอง (Head-to-Head / มินิลีก):</strong> หากเท่ากัน 2 ทีม ดูผู้ชนะตอนเจอกันตรงทันที / หากเท่ากัน 3 ทีมขึ้นไป คิดคะแนนสะสมเฉพาะแมตช์ในกลุ่มทีมที่เท่ากัน</li>
-              <li><strong>ผลต่างแต้มลูกเฉพาะในกลุ่มทีมที่เท่ากัน:</strong> คิดแต้มลูกได้ลบเสียเฉพาะแมตช์ที่เจอกันเอง เพื่อไม่บีบให้ตบขยี้แต้มทีมท้ายตาราง</li>
-              <li><strong>ผลต่างแต้มลูกรวมทุกแมตช์ และแต้มลูกได้รวม:</strong> ใช้เป็นเกณฑ์สำรองด่านสุดท้าย</li>
-            </ol>
-          </li>
+      <div class="u-card">
+        <div class="card-head">
+          <h2 class="card-title">สรุปกติกาหลักและลำดับการตัดสินกรณีแต้มเท่า 4 ขั้นตอน</h2>
+        </div>
+        <ul style="padding-left:20px;display:grid;gap:10px;font-size:0.94rem;color:var(--fg-secondary);">
+          <li><strong style="color:var(--fg-primary);">คุณสมบัตินักกีฬา:</strong> สมาชิก BNI ปัจจุบันของแชพเตอร์นั้นเท่านั้น ขั้นต่ำทีมละ 6 คน (ชาย 3 · หญิง 3) มีตัวสำรองสลับลงได้</li>
+          <li><strong style="color:var(--fg-primary);">การจัดคู่ลงสนาม:</strong> การพบกัน 1 ครั้งแข่งครบ 3 ประเภท (หญิงคู่, คู่ผสม, ชายคู่) ห้ามคนเดียวลงซ้ำ 2 ประเภทในคู่ทีมเดียวกัน แต่เปลี่ยนคู่ในรอบถัดไปได้อิสระ</li>
+          <li><strong style="color:var(--fg-primary);">ระบบคะแนนมิตรภาพ:</strong> รอบพบกันหมดแข่ง 1 เกม 21 แต้ม (ดิวส์เพดานไม่เกิน 25 แต้ม) <strong style="color:var(--sem-win);">ชนะ 1 ประเภท ได้รับ 1 คะแนนสะสม</strong></li>
+          <li><strong style="color:var(--fg-primary);">เกณฑ์ตัดสินเมื่อคะแนนสะสมเท่ากัน:</strong> (1) คะแนนสะสมรวม → (2) ผลการพบกันเอง (หากเท่ากัน 3 ทีมขึ้นไปคิดเฉพาะแมตช์ในกลุ่มที่เท่ากัน) → (3) ผลต่างแต้มลูกเฉพาะในกลุ่มทีมที่เท่ากัน → (4) ผลต่างแต้มลูกรวมทั้งหมดและแต้มลูกได้รวม</li>
         </ul>
       </div>
     </section>
   </main>
 
-  <div class="toast" id="toastMsg" role="status" aria-live="polite"></div>
+  <!-- CHAPTER PASSPORT DRAWER -->
+  <div class="drawer-scrim" id="drawerScrim"></div>
+  <aside class="team-drawer" id="teamDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTeamName">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+      <div>
+        <span class="u-pill win" id="drawerRankBadge">อันดับ -</span>
+        <h2 id="drawerTeamName" style="font-size:1.2rem;font-weight:700;margin-top:6px;">-</h2>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button type="button" class="u-btn" id="btnPinDrawerTeam" style="min-height:38px;">★ ตั้งเป็นทีมฉัน</button>
+        <button type="button" class="u-btn" id="btnCloseDrawer" style="min-height:38px;" aria-label="ปิดหน้าต่างข้อมูลทีม">✕</button>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;" id="drawerCatStats"></div>
+    <div style="font-size:0.82rem;font-weight:700;color:var(--fg-secondary);">ตารางคิวแข่งขันตลอดทั้งวัน</div>
+    <div class="drawer-list" id="drawerScheduleList"></div>
+  </aside>
+
+  <!-- SONNER STACKED TOASTER WITH 5S UNDO -->
+  <div class="sonner-stack" id="sonnerStack" aria-live="polite"></div>
 
   <script>
     const CHAPTER_OPTIONS = [
@@ -870,20 +1307,30 @@
     ];
 
     const ZONE_NAMES = [
-      'โซน A • คอร์ต 1–3',
-      'โซน B • คอร์ต 4–6',
-      'โซน C • คอร์ต 7–9'
+      'โซน A · คอร์ต 1–3',
+      'โซน B · คอร์ต 4–6',
+      'โซน C · คอร์ต 7–9'
     ];
 
     const STORAGE_KEY = 'bni_badminton_cup_2027_v1';
+    const THEME_PREF_KEY = 'bni_badminton_cup_theme_v1';
+    const MY_TEAM_KEY = 'bni_badminton_cup_my_team_v1';
+    const numFmt = new Intl.NumberFormat('th-TH');
+    const signFmt = new Intl.NumberFormat('th-TH', { signDisplay: 'exceptZero' });
+
+    const tvChannel = typeof BroadcastChannel !== 'undefined'
+      ? new BroadcastChannel('bni_badminton_cup_2027_live')
+      : null;
 
     function createDefaultState() {
       const defaultUrl = window.location.protocol.startsWith('http')
-        ? window.location.href.split('#')[0]
+        ? window.location.href.split('?')[0].split('#')[0]
         : 'https://one2joe.github.io/badminton-cup/';
       return {
         teamCount: 8,
         publicUrl: defaultUrl,
+        tvPinSlot: 'auto',
+        tvAnnouncement: '',
         teams: {
           1: 'BNI Winner (เชียงใหม่)',
           2: 'BNI Honor (เชียงใหม่)',
@@ -901,107 +1348,218 @@
     }
 
     let state = loadState();
+    let myTeamId = localStorage.getItem(MY_TEAM_KEY) ? parseInt(localStorage.getItem(MY_TEAM_KEY), 10) : null;
+    let searchQuery = '';
+    let activeTabId = 'standings';
+    let drawerTeamId = null;
+    let lastTriggerEl = null;
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return createDefaultState();
-        const parsed = JSON.parse(raw);
-        return Object.assign(createDefaultState(), parsed);
+        return raw ? Object.assign(createDefaultState(), JSON.parse(raw)) : createDefaultState();
       } catch (e) {
         return createDefaultState();
       }
     }
 
-    const tvChannel = typeof BroadcastChannel !== 'undefined'
-      ? new BroadcastChannel('bni_badminton_cup_2027_live')
-      : null;
-
-    function saveState(msg) {
+    function saveState(toastTitle, toastSub, undoBackupJson) {
       state.updatedAt = Date.now();
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       if (tvChannel) tvChannel.postMessage({ type: 'STATE_UPDATED', ts: state.updatedAt });
-      if (msg) showToast(msg);
+      if (toastTitle) pushToast(toastTitle, toastSub || '', undoBackupJson || null);
     }
 
-    window.addEventListener('storage', (ev) => {
-      if (ev.key === STORAGE_KEY && ev.newValue) {
-        try {
-          state = Object.assign(createDefaultState(), JSON.parse(ev.newValue));
+    function shortTeam(id) {
+      return String(state.teams[id] || `ทีม T${id}`).replace(/\s*\(.*\)/, '');
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    /* =========================================================================
+       SONNER STACKED TOASTS WITH 5-SECOND UNDO
+       ========================================================================= */
+    const toasts = [];
+    let stackHovered = false;
+    const stackEl = document.getElementById('sonnerStack');
+    stackEl.addEventListener('mouseenter', () => { stackHovered = true; layoutToasts(); });
+    stackEl.addEventListener('mouseleave', () => { stackHovered = false; layoutToasts(); });
+
+    function pushToast(title, sub = '', undoJson = null) {
+      const card = document.createElement('div');
+      card.className = 'sonner-card';
+      card.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:0.74rem;font-weight:700;color:var(--sem-win);">✓ ซิงก์ข้อมูลเรียบร้อย</span>
+          ${undoJson ? '<button type="button" class="u-btn undo-btn" style="min-height:28px;padding:0 8px;font-size:0.74rem;">เลิกทำ</button>' : ''}
+        </div>
+        <div style="font-size:0.9rem;font-weight:700;margin-top:3px;">${escapeHtml(title)}</div>
+        ${sub ? `<div style="font-size:0.78rem;color:var(--fg-secondary);margin-top:1px;">${escapeHtml(sub)}</div>` : ''}
+      `;
+      stackEl.appendChild(card);
+
+      const rec = { card, rem: 4600, last: Date.now() };
+      if (undoJson) {
+        card.querySelector('.undo-btn').addEventListener('click', () => {
+          state = JSON.parse(undoJson);
+          saveState('คืนค่าคะแนนก่อนหน้าแล้ว', 'อัปเดตตารางและจอทีวีกลับเป็นค่าเดิมแล้วค่ะ');
           renderAll();
-        } catch (err) {}
-      }
-    });
-
-    window.addEventListener('DOMContentLoaded', () => {
-      const btnToggleTv = document.getElementById('btnToggleTvCtrl');
-      const btnCloseTv = document.getElementById('btnCloseTvCtrl');
-      const tvCard = document.getElementById('tvCtrlCard');
-      const tvSlotSel = document.getElementById('tvSlotSelect');
-      const tvTickerIn = document.getElementById('tvTickerInput');
-
-      if (btnToggleTv && tvCard) {
-        tvSlotSel.value = state.tvPinSlot || 'auto';
-        tvTickerIn.value = state.tvAnnouncement || '';
-
-        btnToggleTv.addEventListener('click', () => {
-          tvCard.style.display = tvCard.style.display === 'none' ? 'block' : 'none';
-        });
-        btnCloseTv.addEventListener('click', () => {
-          tvCard.style.display = 'none';
-        });
-        tvSlotSel.addEventListener('change', () => {
-          state.tvPinSlot = tvSlotSel.value;
-          saveState('อัปเดตรอบที่แสดงบนจอทีวีแล้ว');
-        });
-        tvTickerIn.addEventListener('input', () => {
-          state.tvAnnouncement = tvTickerIn.value;
-          saveState();
-        });
-        document.querySelectorAll('.tv-preset').forEach(btn => {
-          btn.addEventListener('click', () => {
-            tvTickerIn.value = btn.dataset.msg;
-            state.tvAnnouncement = btn.dataset.msg;
-            saveState('ส่งข้อความประกาศขึ้นจอทีวี 65" แล้ว');
-          });
+          dismissToast(rec);
         });
       }
-    });
-
-    function showToast(text) {
-      const el = document.getElementById('toastMsg');
-      el.textContent = text;
-      el.classList.add('show');
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2300);
+      toasts.unshift(rec);
+      if (toasts.length > 3) dismissToast(toasts.pop());
+      layoutToasts();
     }
 
+    function layoutToasts() {
+      toasts.forEach((t, i) => {
+        t.card.style.setProperty('--ty', stackHovered ? `${-i * 78}px` : `${-i * 10}px`);
+        t.card.style.setProperty('--ts', stackHovered ? '1' : String(1 - i * 0.05));
+        t.card.style.zIndex = String(300 - i);
+      });
+    }
+
+    function dismissToast(rec) {
+      const idx = toasts.indexOf(rec);
+      if (idx >= 0) toasts.splice(idx, 1);
+      rec.card.classList.add('closing');
+      setTimeout(() => rec.card.remove(), 200);
+      layoutToasts();
+    }
+
+    setInterval(() => {
+      const now = Date.now();
+      toasts.slice().forEach(t => {
+        if (document.hidden || stackHovered) { t.last = now; return; }
+        t.rem -= (now - t.last);
+        t.last = now;
+        if (t.rem <= 0) dismissToast(t);
+      });
+    }, 200);
+
+    /* =========================================================================
+       THEME WORLD SYNC (`court` / `obsidian` / `paper`)
+       ========================================================================= */
+    const THEMES = ['court', 'obsidian', 'paper'];
+    const THEME_META = {
+      court:    { color: '#08221a', label: '🎨 โทน: คอร์ตเขียว' },
+      obsidian: { color: '#0b0c10', label: '🎨 โทน: เข้มขรึม' },
+      paper:    { color: '#f2f4f7', label: '🎨 โทน: กระดาษสว่าง' }
+    };
+
+    function applyTheme(t) {
+      const valid = THEMES.includes(t) ? t : 'court';
+      document.documentElement.setAttribute('data-theme', valid);
+      localStorage.setItem(THEME_PREF_KEY, valid);
+      document.getElementById('metaThemeColor').setAttribute('content', THEME_META[valid].color);
+      document.getElementById('btnThemeSwitch').textContent = THEME_META[valid].label;
+    }
+
+    const urlTheme = new URLSearchParams(window.location.search).get('theme');
+    applyTheme(urlTheme || localStorage.getItem(THEME_PREF_KEY) || 'court');
+
+    document.getElementById('btnThemeSwitch').addEventListener('click', () => {
+      const cur = document.documentElement.getAttribute('data-theme') || 'court';
+      applyTheme(THEMES[(THEMES.indexOf(cur) + 1) % THEMES.length]);
+    });
+
+    document.getElementById('btnToggleShowcase').addEventListener('click', (ev) => {
+      const dr = document.getElementById('showcaseDrawer');
+      const open = dr.classList.toggle('open');
+      ev.currentTarget.setAttribute('aria-expanded', String(open));
+    });
+
+    /* =========================================================================
+       DUPLICATED CLIP-PATH NAVIGATION TABS (0ms on keyboard 1-4)
+       ========================================================================= */
+    function switchTab(tabId, instant = false) {
+      activeTabId = tabId;
+      const btns = Array.from(document.querySelectorAll('#navTablist .nav-tab-btn'));
+      const target = btns.find(b => b.dataset.tab === tabId) || btns[0];
+      btns.forEach(b => {
+        const on = b === target;
+        b.setAttribute('aria-selected', String(on));
+        b.setAttribute('tabindex', on ? '0' : '-1');
+      });
+
+      const listRect = document.getElementById('navTablist').getBoundingClientRect();
+      const btnRect = target.getBoundingClientRect();
+      const overlay = document.getElementById('navTabsOverlay');
+      if (listRect.width > 0) {
+        const l = ((btnRect.left - listRect.left) / listRect.width) * 100;
+        const r = 100 - (((btnRect.right - listRect.left) / listRect.width) * 100);
+        overlay.dataset.instant = instant ? 'true' : 'false';
+        overlay.style.clipPath = `inset(0 ${r.toFixed(2)}% 0 ${l.toFixed(2)}% round 7px)`;
+      }
+
+      document.querySelectorAll('.tab-panel').forEach(p => {
+        p.classList.toggle('active', p.id === `panel-${tabId}`);
+      });
+    }
+
+    const navBtns = Array.from(document.querySelectorAll('#navTablist .nav-tab-btn'));
+    navBtns.forEach((btn, idx) => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab, false));
+      btn.addEventListener('keydown', (ev) => {
+        let ni = null;
+        if (ev.key === 'ArrowRight') ni = (idx + 1) % navBtns.length;
+        else if (ev.key === 'ArrowLeft') ni = (idx - 1 + navBtns.length) % navBtns.length;
+        if (ni !== null) {
+          ev.preventDefault();
+          navBtns[ni].focus();
+          switchTab(navBtns[ni].dataset.tab, true);
+        }
+      });
+    });
+    window.addEventListener('resize', () => switchTab(activeTabId, true));
+
+    window.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Escape' && drawerTeamId !== null) { closeDrawer(); return; }
+      if (['INPUT', 'SELECT', 'TEXTAREA'].includes(ev.target.tagName)) return;
+      if (ev.key === '1') switchTab('standings', true);
+      if (ev.key === '2') switchTab('fixtures', true);
+      if (ev.key === '3') switchTab('playoffs', true);
+      if (ev.key === '4') switchTab('rules', true);
+    });
+
+    /* =========================================================================
+       SCORING & 4-STEP TIE-BREAK ENGINE
+       ========================================================================= */
     function tieKey(a, b) {
       return a < b ? `${state.teamCount}_${a}_${b}` : `${state.teamCount}_${b}_${a}`;
     }
 
     function getCatScore(a, b, catKey) {
-      const key = tieKey(a, b);
-      const rec = (state.scores[key] && state.scores[key][catKey]) || { p1: '', p2: '' };
-      if (a < b) return { sA: rec.p1, sB: rec.p2 };
-      return { sA: rec.p2, sB: rec.p1 };
+      const rec = (state.scores[tieKey(a, b)] && state.scores[tieKey(a, b)][catKey]) || { p1: '', p2: '' };
+      return a < b ? { sA: rec.p1, sB: rec.p2 } : { sA: rec.p2, sB: rec.p1 };
     }
 
-    function setCatScore(a, b, catKey, valA, valB) {
+    function setCatScore(a, b, catKey, valA, valB, silent = false) {
+      const backup = silent ? null : JSON.stringify(state);
       const key = tieKey(a, b);
       if (!state.scores[key]) state.scores[key] = {};
-      if (a < b) {
-        state.scores[key][catKey] = { p1: valA, p2: valB };
-      } else {
-        state.scores[key][catKey] = { p1: valB, p2: valA };
+      state.scores[key][catKey] = a < b ? { p1: valA, p2: valB } : { p1: valB, p2: valA };
+      if (!silent) {
+        const parsed = parseScorePair(valA, valB);
+        const catObj = CATEGORIES.find(c => c.key === catKey);
+        if (parsed) {
+          saveState(
+            `${shortTeam(a)} ${parsed.nA} – ${parsed.nB} ${shortTeam(b)}`,
+            `บันทึกผล${catObj ? catObj.label : ''}ขึ้นจอทีวี 65" แล้ว`,
+            backup
+          );
+        } else {
+          saveState();
+        }
       }
-      saveState();
     }
 
     function parseScorePair(sA, sB) {
-      if (sA === '' || sB === '' || sA === null || sB === null) return null;
-      const nA = parseInt(sA, 10);
-      const nB = parseInt(sB, 10);
+      if (sA === '' || sB === '' || sA == null || sB == null) return null;
+      const nA = parseInt(sA, 10), nB = parseInt(sB, 10);
       if (Number.isNaN(nA) || Number.isNaN(nB) || nA === nB) return null;
       return { nA, nB };
     }
@@ -1013,133 +1571,87 @@
         stats[i] = {
           id: i,
           name: state.teams[i] || `ทีม T${i}`,
-          tiesCompleted: 0,
-          wins: 0,
-          losses: 0,
-          pf: 0,
-          pa: 0,
-          tieReason: ''
+          tiesCompleted: 0, wins: 0, losses: 0, pf: 0, pa: 0, tieReason: '',
+          byCat: { wd: { w: 0, l: 0 }, xd: { w: 0, l: 0 }, md: { w: 0, l: 0 } }
         };
       }
-
       const pairResults = {};
       for (let i = 1; i <= n; i++) {
         for (let j = i + 1; j <= n; j++) {
           let wI = 0, wJ = 0, pfI = 0, pfJ = 0, validCats = 0;
           CATEGORIES.forEach(c => {
             const { sA, sB } = getCatScore(i, j, c.key);
-            const parsed = parseScorePair(sA, sB);
-            if (parsed) {
+            const p = parseScorePair(sA, sB);
+            if (p) {
               validCats++;
-              pfI += parsed.nA;
-              pfJ += parsed.nB;
-              if (parsed.nA > parsed.nB) wI++;
-              else wJ++;
+              pfI += p.nA; pfJ += p.nB;
+              if (p.nA > p.nB) { wI++; stats[i].byCat[c.key].w++; stats[j].byCat[c.key].l++; }
+              else { wJ++; stats[j].byCat[c.key].w++; stats[i].byCat[c.key].l++; }
             }
           });
           if (validCats > 0) {
-            stats[i].wins += wI;
-            stats[i].losses += wJ;
-            stats[i].pf += pfI;
-            stats[i].pa += pfJ;
-            stats[j].wins += wJ;
-            stats[j].losses += wI;
-            stats[j].pf += pfJ;
-            stats[j].pa += pfI;
-            if (validCats === 3) {
-              stats[i].tiesCompleted++;
-              stats[j].tiesCompleted++;
-            }
-            pairResults[`${i}_${j}`] = { wA: wI, wB: wJ, pfA: pfI, pfB: pfJ, complete: validCats === 3 };
+            stats[i].wins += wI; stats[i].losses += wJ; stats[i].pf += pfI; stats[i].pa += pfJ;
+            stats[j].wins += wJ; stats[j].losses += wI; stats[j].pf += pfJ; stats[j].pa += pfI;
+            if (validCats === 3) { stats[i].tiesCompleted++; stats[j].tiesCompleted++; }
+            pairResults[`${i}_${j}`] = { wA: wI, wB: wJ, pfA: pfI, pfB: pfJ, valid: validCats };
           }
         }
       }
 
       function getDirect(a, b) {
         if (a < b) return pairResults[`${a}_${b}`] || null;
-        const rev = pairResults[`${b}_${a}`];
-        if (!rev) return null;
-        return { wA: rev.wB, wB: rev.wA, pfA: rev.pfB, pfB: rev.pfA, complete: rev.complete };
+        const r = pairResults[`${b}_${a}`];
+        return r ? { wA: r.wB, wB: r.wA, pfA: r.pfB, pfB: r.pfA, valid: r.valid } : null;
       }
 
       function groupByValue(ids, fn) {
-        const map = new Map();
-        ids.forEach(id => {
-          const v = fn(id);
-          if (!map.has(v)) map.set(v, []);
-          map.get(v).push(id);
-        });
-        return Array.from(map.entries())
-          .sort((a, b) => b[0] - a[0])
-          .map(([val, items]) => ({ val, items }));
+        const m = new Map();
+        ids.forEach(id => { const v = fn(id); if (!m.has(v)) m.set(v, []); m.get(v).push(id); });
+        return Array.from(m.entries()).sort((a, b) => b[0] - a[0]).map(([val, items]) => ({ val, items }));
       }
 
-      function resolveGroup(teamIds) {
-        if (teamIds.length <= 1) return teamIds;
-
-        if (teamIds.length === 2) {
-          const [a, b] = teamIds;
+      function resolveGroup(ids) {
+        if (ids.length <= 1) return ids;
+        if (ids.length === 2) {
+          const [a, b] = ids;
           const d = getDirect(a, b);
           if (d && d.wA !== d.wB && (stats[a].wins > 0 || stats[b].wins > 0)) {
-            if (d.wA > d.wB) {
-              stats[a].tieReason = 'ชนะผลพบกันโดยตรง (H2H)';
-              return [a, b];
-            } else {
-              stats[b].tieReason = 'ชนะผลพบกันโดยตรง (H2H)';
-              return [b, a];
+            if (d.wA > d.wB) { stats[a].tieReason = 'ชนะตอนเจอกันเอง'; return [a, b]; }
+            stats[b].tieReason = 'ชนะตอนเจอกันเอง'; return [b, a];
+          }
+        }
+        if (ids.length >= 3) {
+          const mlW = {}; ids.forEach(id => { mlW[id] = 0; });
+          for (let x = 0; x < ids.length; x++) {
+            for (let y = x + 1; y < ids.length; y++) {
+              const d = getDirect(ids[x], ids[y]);
+              if (d) { mlW[ids[x]] += d.wA; mlW[ids[y]] += d.wB; }
             }
           }
-        }
-
-        if (teamIds.length >= 3) {
-          const mlWins = {};
-          teamIds.forEach(id => { mlWins[id] = 0; });
-          for (let x = 0; x < teamIds.length; x++) {
-            for (let y = x + 1; y < teamIds.length; y++) {
-              const a = teamIds[x], b = teamIds[y];
-              const d = getDirect(a, b);
-              if (d) {
-                mlWins[a] += d.wA;
-                mlWins[b] += d.wB;
-              }
-            }
-          }
-          const buckets = groupByValue(teamIds, id => mlWins[id]);
-          if (buckets.length > 1) {
-            buckets[0].items.forEach(id => {
-              if (stats[id].wins > 0) stats[id].tieReason = 'คะแนนมินิลีกกลุ่มแต้มเท่า';
-            });
-            return buckets.flatMap(b => resolveGroup(b.items));
+          const b = groupByValue(ids, id => mlW[id]);
+          if (b.length > 1) {
+            b[0].items.forEach(id => { if (stats[id].wins > 0) stats[id].tieReason = 'คะแนนกลุ่มทีมเท่า'; });
+            return b.flatMap(g => resolveGroup(g.items));
           }
         }
-
-        const mlDiff = {};
-        teamIds.forEach(id => { mlDiff[id] = 0; });
-        for (let x = 0; x < teamIds.length; x++) {
-          for (let y = x + 1; y < teamIds.length; y++) {
-            const a = teamIds[x], b = teamIds[y];
-            const d = getDirect(a, b);
-            if (d) {
-              mlDiff[a] += (d.pfA - d.pfB);
-              mlDiff[b] += (d.pfB - d.pfA);
-            }
+        const mlD = {}; ids.forEach(id => { mlD[id] = 0; });
+        for (let x = 0; x < ids.length; x++) {
+          for (let y = x + 1; y < ids.length; y++) {
+            const d = getDirect(ids[x], ids[y]);
+            if (d) { mlD[ids[x]] += (d.pfA - d.pfB); mlD[ids[y]] += (d.pfB - d.pfA); }
           }
         }
-        const diffBuckets = groupByValue(teamIds, id => mlDiff[id]);
-        if (diffBuckets.length > 1) {
-          diffBuckets[0].items.forEach(id => {
-            if (stats[id].wins > 0) stats[id].tieReason = 'ผลต่างแต้มลูกเฉพาะกลุ่มแต้มเท่า';
-          });
-          return diffBuckets.flatMap(b => resolveGroup(b.items));
+        const db = groupByValue(ids, id => mlD[id]);
+        if (db.length > 1) {
+          db[0].items.forEach(id => { if (stats[id].wins > 0) stats[id].tieReason = 'แต้มลูกได้เสียกลุ่มเท่า'; });
+          return db.flatMap(g => resolveGroup(g.items));
         }
-
-        return [...teamIds].sort((a, b) => {
-          const diffA = stats[a].pf - stats[a].pa;
-          const diffB = stats[b].pf - stats[b].pa;
-          if (diffB !== diffA) {
-            if (diffB > diffA) stats[b].tieReason = 'ผลต่างแต้มลูกรวม';
+        return [...ids].sort((a, b) => {
+          const da = stats[a].pf - stats[a].pa, db2 = stats[b].pf - stats[b].pa;
+          if (db2 !== da) {
+            if (db2 > da) stats[b].tieReason = 'ผลต่างแต้มลูกรวม';
             else stats[a].tieReason = 'ผลต่างแต้มลูกรวม';
-            return diffB - diffA;
+            return db2 - da;
           }
           if (stats[b].pf !== stats[a].pf) return stats[b].pf - stats[a].pf;
           return a - b;
@@ -1147,14 +1659,147 @@
       }
 
       const allIds = Object.keys(stats).map(Number);
-      const winBuckets = groupByValue(allIds, id => stats[id].wins);
-      const orderedIds = winBuckets.flatMap(b => resolveGroup(b.items));
+      const ordered = groupByValue(allIds, id => stats[id].wins).flatMap(b => resolveGroup(b.items));
+      const rows = ordered.map((id, idx) => ({ rank: idx + 1, ...stats[id], diff: stats[id].pf - stats[id].pa }));
+      return { rows, getDirect };
+    }
 
-      return orderedIds.map((id, idx) => ({
-        rank: idx + 1,
-        ...stats[id],
-        diff: stats[id].pf - stats[id].pa
-      }));
+    /* =========================================================================
+       CHAPTER PASSPORT DRAWER
+       ========================================================================= */
+    function openDrawer(teamId, triggerEl) {
+      drawerTeamId = teamId;
+      lastTriggerEl = triggerEl || null;
+      renderDrawer();
+      document.getElementById('drawerScrim').dataset.open = 'true';
+      document.getElementById('teamDrawer').dataset.open = 'true';
+      document.getElementById('btnCloseDrawer').focus();
+    }
+
+    function closeDrawer() {
+      drawerTeamId = null;
+      document.getElementById('drawerScrim').dataset.open = 'false';
+      document.getElementById('teamDrawer').dataset.open = 'false';
+      if (lastTriggerEl) lastTriggerEl.focus();
+    }
+
+    document.getElementById('btnCloseDrawer').addEventListener('click', closeDrawer);
+    document.getElementById('drawerScrim').addEventListener('click', closeDrawer);
+    document.getElementById('btnPinDrawerTeam').addEventListener('click', () => {
+      if (!drawerTeamId) return;
+      myTeamId = myTeamId === drawerTeamId ? null : drawerTeamId;
+      if (myTeamId) localStorage.setItem(MY_TEAM_KEY, String(myTeamId));
+      else localStorage.removeItem(MY_TEAM_KEY);
+      renderAll();
+    });
+
+    function renderDrawer() {
+      if (!drawerTeamId) return;
+      const schedule = FIXTURE_SCHEDULES[state.teamCount] || FIXTURE_SCHEDULES[8];
+      const { rows, getDirect } = computeStandings();
+      const st = rows.find(r => r.id === drawerTeamId);
+      if (!st) return;
+
+      document.getElementById('drawerRankBadge').textContent = st.rank <= 4
+        ? `★ อันดับ ${st.rank} (พื้นที่เข้ารอบ 4 ทีมสุดท้าย) · ${st.wins} คะแนน`
+        : `อันดับ ${st.rank} · ${st.wins} คะแนน`;
+      document.getElementById('drawerTeamName').textContent = `T${st.id} ${st.name}`;
+      document.getElementById('btnPinDrawerTeam').textContent =
+        myTeamId === st.id ? '✓ ทีมของฉันแล้ว' : '★ ตั้งเป็นทีมฉัน';
+
+      document.getElementById('drawerCatStats').innerHTML = CATEGORIES.map(c => {
+        const rec = st.byCat[c.key];
+        return `
+          <div style="background:var(--bg-elevated);border:1px solid var(--border-line);border-radius:var(--r-inner);padding:10px;text-align:center;">
+            <div style="font-size:0.78rem;color:var(--fg-secondary);font-weight:600;">${c.label}</div>
+            <div class="mono" style="font-size:1.05rem;font-weight:700;margin-top:4px;">${rec.w} – ${rec.l}</div>
+          </div>
+        `;
+      }).join('');
+
+      const listEl = document.getElementById('drawerScheduleList');
+      listEl.innerHTML = '';
+      schedule.forEach(sl => {
+        const zIdx = sl.ties.findIndex(([x, y]) => x === drawerTeamId || y === drawerTeamId);
+        const div = document.createElement('div');
+        div.style.cssText = 'padding:10px 12px;border-radius:8px;background:var(--bg-elevated);border:1px solid var(--border-line);display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:0.84rem;';
+        if (zIdx < 0) {
+          div.innerHTML = `<div><strong>รอบที่ ${sl.slot}</strong> (${sl.time})</div><span class="u-pill">ได้พักซ้อมคอร์ต 10</span>`;
+        } else {
+          const [x, y] = sl.ties[zIdx];
+          const opp = x === drawerTeamId ? y : x;
+          const d = getDirect(drawerTeamId, opp);
+          if (d && d.valid === 3) {
+            const won = d.wA > d.wB;
+            div.innerHTML = `<div><strong>รอบ ${sl.slot}</strong> · พบ <strong>${escapeHtml(shortTeam(opp))}</strong><div style="color:var(--fg-muted);font-size:0.76rem;">${ZONE_NAMES[zIdx]}</div></div><span class="u-pill ${won ? 'win' : 'gold'} mono">${won ? '✓ ชนะ' : 'จบแล้ว'} ${d.wA}–${d.wB}</span>`;
+          } else {
+            div.innerHTML = `<div><strong>รอบ ${sl.slot} (${sl.time})</strong> · พบ <strong>${escapeHtml(shortTeam(opp))}</strong><div style="color:var(--fg-muted);font-size:0.76rem;">${ZONE_NAMES[zIdx]}</div></div><span class="u-pill spot">◉ รอแข่ง</span>`;
+          }
+        }
+        listEl.appendChild(div);
+      });
+    }
+
+    /* =========================================================================
+       RENDER SECTIONS
+       ========================================================================= */
+    function renderKpiAndMyChapter(rows) {
+      const schedule = FIXTURE_SCHEDULES[state.teamCount] || FIXTURE_SCHEDULES[8];
+      const entered = rows.reduce((a, r) => a + r.wins, 0);
+      const total = (state.teamCount * (state.teamCount - 1) / 2) * 3;
+      const ratio = total > 0 ? entered / total : 0;
+
+      document.getElementById('kpiMatchesRatio').textContent = `${numFmt.format(entered)} / ${numFmt.format(total)}`;
+      document.getElementById('kpiPctText').textContent = `${Math.round(ratio * 100)}%`;
+      document.getElementById('kpiMeterFill').style.setProperty('--ratio', ratio.toFixed(3));
+
+      const r1 = rows[0], r4 = rows[3], r5 = rows[4];
+      const gap = r4 && r5 ? r4.wins - r5.wins : 0;
+      document.getElementById('kpiCutlineVal').textContent = `${numFmt.format(r4 ? r4.wins : 0)} คะแนน`;
+      document.getElementById('kpiLeaderName').textContent = entered > 0 ? `ผู้นำ: ${shortTeam(r1.id)}` : 'รอผลคู่แรก';
+      document.getElementById('kpiGapVal').textContent = r5 ? `ห่าง #5: ${gap}` : '';
+
+      // Active slot for self-context message
+      const incIdx = schedule.findIndex(sl => !sl.ties.every(([a, b]) =>
+        CATEGORIES.every(c => parseScorePair(getCatScore(a, b, c.key).sA, getCatScore(a, b, c.key).sB) !== null)
+      ));
+      const curSlot = schedule[incIdx >= 0 ? incIdx : schedule.length - 1];
+
+      const myCard = document.getElementById('myChapterCard');
+      const myText = document.getElementById('myChapterStatusText');
+      if (myTeamId && myTeamId > state.teamCount) myTeamId = null;
+      myCard.classList.toggle('pinned', Boolean(myTeamId));
+
+      if (myTeamId) {
+        const myRow = rows.find(r => r.id === myTeamId);
+        const zNow = curSlot.ties.findIndex(([x, y]) => x === myTeamId || y === myTeamId);
+        let msg = '';
+        if (zNow >= 0) {
+          const [x, y] = curSlot.ties[zNow];
+          const opp = x === myTeamId ? y : x;
+          msg = `รอบที่ ${curSlot.slot} ลงสนามที่ ${ZONE_NAMES[zNow]} พบ ${shortTeam(opp)}`;
+        } else {
+          msg = `รอบที่ ${curSlot.slot} ได้พักซ้อมมือที่คอร์ต 10`;
+        }
+        myText.textContent = `★ ทีมของคุณ (${shortTeam(myTeamId)} · อันดับ ${myRow ? myRow.rank : '-'} มี ${myRow ? myRow.wins : 0} คะแนน): ${msg}`;
+      } else {
+        myText.textContent = '👋 แตะเลือก “แชพเตอร์ของฉัน” เพื่อไฮไลต์คู่แข่งและดูสถานะทีมของคุณทันที';
+      }
+
+      const chips = document.getElementById('myChapterChips');
+      let html = `<button type="button" class="pin-chip" data-my="all" aria-pressed="${!myTeamId}">ดูทุกทีม</button>`;
+      for (let i = 1; i <= state.teamCount; i++) {
+        html += `<button type="button" class="pin-chip" data-my="${i}" aria-pressed="${myTeamId === i}"><span translate="no">T${i}</span> ${escapeHtml(shortTeam(i).replace('BNI ',''))}</button>`;
+      }
+      chips.innerHTML = html;
+      chips.querySelectorAll('[data-my]').forEach(b => {
+        b.addEventListener('click', () => {
+          myTeamId = b.dataset.my === 'all' ? null : parseInt(b.dataset.my, 10);
+          if (myTeamId) localStorage.setItem(MY_TEAM_KEY, String(myTeamId));
+          else localStorage.removeItem(MY_TEAM_KEY);
+          renderAll();
+        });
+      });
     }
 
     function renderQrBox() {
@@ -1172,11 +1817,12 @@
         const current = state.teams[i] || `ทีม T${i}`;
         const wrap = document.createElement('div');
         wrap.className = 'team-slot-item';
-        const label = document.createElement('span');
-        label.className = 'team-slot-label';
+        const label = document.createElement('strong');
+        label.style.cssText = 'color:var(--sem-gold);min-width:28px;';
         label.textContent = `T${i}`;
         const sel = document.createElement('select');
-        sel.className = 'team-select';
+        sel.className = 'u-select';
+        sel.style.flex = '1';
         const opts = [...CHAPTER_OPTIONS];
         if (!opts.includes(current)) opts.unshift(current);
         opts.forEach(ch => {
@@ -1187,8 +1833,9 @@
           sel.appendChild(o);
         });
         sel.addEventListener('change', () => {
+          const backup = JSON.stringify(state);
           state.teams[i] = sel.value;
-          saveState('อัปเดตชื่อแชพเตอร์แล้ว');
+          saveState(`ตั้งชื่อสาย T${i} เป็น ${sel.value}`, 'ซิงก์ชื่อแชพเตอร์ขึ้นจอทีวีแล้ว', backup);
           renderAll();
         });
         wrap.appendChild(label);
@@ -1197,35 +1844,42 @@
       }
     }
 
-    function renderStandings() {
-      const rows = computeStandings();
-      const totalMatchesEntered = rows.reduce((acc, r) => acc + r.wins, 0);
-      const totalPossibleMatches = (state.teamCount * (state.teamCount - 1) / 2) * 3;
-
-      document.getElementById('emptyGuideBanner').style.display = totalMatchesEntered === 0 ? 'flex' : 'none';
-      document.getElementById('progressSummary').textContent =
-        `บันทึกผลแล้ว ${totalMatchesEntered} / ${totalPossibleMatches} ประเภท`;
+    function renderStandings(rows) {
+      const entered = rows.reduce((a, r) => a + r.wins, 0);
+      const total = (state.teamCount * (state.teamCount - 1) / 2) * 3;
+      document.getElementById('emptyGuideBanner').style.display = entered === 0 ? 'flex' : 'none';
+      document.getElementById('progressSummary').textContent = `บันทึกผลแล้ว ${numFmt.format(entered)} / ${numFmt.format(total)} ประเภท`;
 
       const tbody = document.getElementById('standingsBody');
       tbody.innerHTML = '';
       rows.forEach(r => {
         const tr = document.createElement('tr');
-        if (r.rank <= 4) tr.className = 'qualified';
-        const diffText = r.diff > 0 ? `+${r.diff}` : `${r.diff}`;
+        const cls = [];
+        if (r.rank <= 4) cls.push('qualified');
+        if (r.id === myTeamId) cls.push('my-row');
+        if (r.rank === 4 && rows.length > 4) cls.push('cutline-after');
+        tr.className = cls.join(' ');
+
+        const arrow = r.diff > 0 ? '▲' : (r.diff < 0 ? '▼' : '•');
         const statusHtml = r.rank <= 4
-          ? `<span class="status-tag">เข้ารอบรองฯ (อันดับ ${r.rank})</span>`
-          : `<span style="color:var(--slate-500);font-size:0.82rem;">รอบจัดอันดับ</span>`;
-        const reasonHtml = r.tieReason ? `<span class="tie-note">${r.tieReason}</span>` : '';
+          ? `<span class="u-pill win">★ เข้ารอบรองฯ (อันดับ ${r.rank})</span>`
+          : `<span style="color:var(--fg-muted);font-size:0.82rem;">รอบจัดอันดับ</span>`;
+        const reasonHtml = r.tieReason ? ` <span class="u-pill gold">${escapeHtml(r.tieReason)}</span>` : '';
 
         tr.innerHTML = `
-          <td><span class="rank-badge">${r.rank}</span></td>
-          <td><strong>${escapeHtml(r.name)}</strong> <span style="color:var(--slate-500);font-size:0.8rem;">(T${r.id})</span></td>
-          <td>${r.tiesCompleted} / ${state.teamCount - 1}</td>
-          <td><span class="pts-pill">${r.wins}</span> <span style="color:var(--slate-500);font-size:0.82rem;">(${r.wins}-${r.losses})</span></td>
-          <td>${r.pf} – ${r.pa}</td>
-          <td style="font-weight:600;">${diffText}</td>
+          <td class="mono" style="font-weight:700;">${r.rank <= 4 ? '★ ' : '#'}${r.rank}</td>
+          <td>
+            <button type="button" class="team-inspect-btn" data-inspect="${r.id}">
+              ${escapeHtml(r.name)} <span style="color:var(--fg-muted);font-weight:500;">(T${r.id})</span> ›
+            </button>
+          </td>
+          <td class="mono">${r.tiesCompleted} / ${state.teamCount - 1}</td>
+          <td><span class="u-pill gold mono" style="font-size:0.9rem;">${r.wins} แต้ม</span> <span style="color:var(--fg-muted);font-size:0.82rem;">(${r.wins}–${r.losses})</span></td>
+          <td class="mono">${r.pf} – ${r.pa}</td>
+          <td class="mono" style="font-weight:700;">${arrow}${signFmt.format(r.diff)}</td>
           <td>${statusHtml}${reasonHtml}</td>
         `;
+        tr.querySelector('[data-inspect]').addEventListener('click', (ev) => openDrawer(r.id, ev.currentTarget));
         tbody.appendChild(tr);
       });
     }
@@ -1234,43 +1888,47 @@
       const filterRow = document.getElementById('fixtureFilterRow');
       filterRow.innerHTML = '';
 
-      const makeChip = (val, label) => {
-        const btn = document.createElement('button');
-        btn.className = 'chip-btn' + (state.filterTeam === val ? ' active' : '');
-        btn.textContent = label;
-        btn.addEventListener('click', () => {
+      const addChip = (val, label) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'pin-chip';
+        b.setAttribute('aria-pressed', String(state.filterTeam === val));
+        b.textContent = label;
+        b.addEventListener('click', () => {
           state.filterTeam = val;
           saveState();
           renderFixtures();
         });
-        return btn;
+        filterRow.appendChild(b);
       };
 
-      filterRow.appendChild(makeChip('all', 'ทุกคู่แข่งขัน'));
-      filterRow.appendChild(makeChip('pending', 'เฉพาะคู่ที่ยังไม่จบ'));
+      addChip('all', 'ทุกคู่แข่งขัน');
+      addChip('pending', 'เฉพาะคู่ที่ยังไม่จบ');
       for (let i = 1; i <= state.teamCount; i++) {
-        const shortName = (state.teams[i] || `T${i}`).replace(/\s*\(.*\)/, '');
-        filterRow.appendChild(makeChip(String(i), `T${i}: ${shortName}`));
+        addChip(String(i), `T${i} ${shortTeam(i).replace('BNI ','')}`);
       }
 
       const schedule = FIXTURE_SCHEDULES[state.teamCount] || FIXTURE_SCHEDULES[8];
       const container = document.getElementById('fixturesContainer');
       container.innerHTML = '';
-
+      const q = searchQuery.trim().toLowerCase();
       let visibleCount = 0;
 
       schedule.forEach(slotObj => {
-        const filteredTies = slotObj.ties.map((pair, zIdx) => ({ pair, zIdx })).filter(({ pair }) => {
+        const filteredTies = slotObj.ties.map((pair, zIdx) => ({ pair, zIdx })).filter(({ pair, zIdx }) => {
           const [a, b] = pair;
-          if (state.filterTeam === 'all') return true;
           if (state.filterTeam === 'pending') {
-            return !CATEGORIES.every(c => {
-              const { sA, sB } = getCatScore(a, b, c.key);
-              return parseScorePair(sA, sB) !== null;
-            });
+            const allDone = CATEGORIES.every(c => parseScorePair(getCatScore(a, b, c.key).sA, getCatScore(a, b, c.key).sB) !== null);
+            if (allDone) return false;
+          } else if (state.filterTeam !== 'all') {
+            const tid = parseInt(state.filterTeam, 10);
+            if (a !== tid && b !== tid) return false;
           }
-          const tId = parseInt(state.filterTeam, 10);
-          return a === tId || b === tId;
+          if (q) {
+            const hay = `รอบ ${slotObj.slot} ${slotObj.time} ${ZONE_NAMES[zIdx]} t${a} t${b} ${state.teams[a]} ${state.teams[b]}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
         });
 
         if (filteredTies.length === 0) return;
@@ -1278,12 +1936,11 @@
 
         const block = document.createElement('div');
         block.className = 'slot-block';
-
-        const byeNames = slotObj.byes.map(id => `T${id} ${(state.teams[id] || '').replace(/\s*\(.*\)/, '')}`).join(', ');
+        const byeNames = slotObj.byes.map(id => `T${id} ${shortTeam(id)}`).join(', ');
         block.innerHTML = `
           <div class="slot-header">
-            <div><strong>รอบเวลาที่ ${slotObj.slot}</strong> • ${slotObj.time}</div>
-            ${byeNames ? `<div class="bye-pill">พักรอบ: ${escapeHtml(byeNames)}</div>` : ''}
+            <div><strong>รอบเวลาที่ ${slotObj.slot}</strong> · <span style="color:var(--sem-gold);">${slotObj.time}</span></div>
+            ${byeNames ? `<span class="u-pill">ได้พักซ้อมคอร์ต 10: ${escapeHtml(byeNames)}</span>` : ''}
           </div>
           <div class="ties-grid"></div>
         `;
@@ -1291,30 +1948,28 @@
         const grid = block.querySelector('.ties-grid');
         filteredTies.forEach(({ pair, zIdx }) => {
           const [a, b] = pair;
-          const nameA = (state.teams[a] || `T${a}`).replace(/\s*\(.*\)/, '');
-          const nameB = (state.teams[b] || `T${b}`).replace(/\s*\(.*\)/, '');
-
+          const nameA = shortTeam(a), nameB = shortTeam(b);
           let wA = 0, wB = 0, doneCats = 0;
           CATEGORIES.forEach(c => {
-            const { sA, sB } = getCatScore(a, b, c.key);
-            const p = parseScorePair(sA, sB);
-            if (p) {
-              doneCats++;
-              if (p.nA > p.nB) wA++; else wB++;
-            }
+            const p = parseScorePair(getCatScore(a, b, c.key).sA, getCatScore(a, b, c.key).sB);
+            if (p) { doneCats++; if (p.nA > p.nB) wA++; else wB++; }
           });
 
           const card = document.createElement('div');
-          card.className = 'tie-card' + (doneCats === 3 ? ' completed' : '');
+          const cls = ['tie-card'];
+          if (doneCats === 3) cls.push('completed');
+          if (a === myTeamId || b === myTeamId) cls.push('my-match');
+          card.className = cls.join(' ');
+
           card.innerHTML = `
             <div class="tie-zone">
               <span>${ZONE_NAMES[zIdx] || 'คอร์ตกลาง'}</span>
-              <span>${doneCats === 3 ? '✅ จบครบ 3 ประเภท' : `กรอกแล้ว ${doneCats}/3`}</span>
+              <span class="u-pill ${doneCats === 3 ? 'win' : ''}">${doneCats === 3 ? '✓ จบครบ 3 ประเภท' : `ลงแล้ว ${doneCats}/3`}</span>
             </div>
             <div class="tie-teams">
-              <span>T${a} ${escapeHtml(nameA)}</span>
-              <span class="tie-summary-score">${wA} – ${wB}</span>
-              <span>T${b} ${escapeHtml(nameB)}</span>
+              <span class="truncate">T${a} ${escapeHtml(nameA)}</span>
+              <span class="u-pill gold mono" style="font-size:0.9rem;">${wA} : ${wB}</span>
+              <span class="truncate" style="text-align:right;">${escapeHtml(nameB)} T${b}</span>
             </div>
             <div class="cats-wrap"></div>
           `;
@@ -1323,66 +1978,59 @@
           CATEGORIES.forEach(c => {
             const { sA, sB } = getCatScore(a, b, c.key);
             const parsed = parseScorePair(sA, sB);
-            const winA = parsed && parsed.nA > parsed.nB;
-            const winB = parsed && parsed.nB > parsed.nA;
-
             const row = document.createElement('div');
             row.className = 'cat-row';
             row.innerHTML = `
               <span class="cat-label">${c.label}</span>
               <div class="score-box">
-                <input type="number" min="0" max="30" class="score-input ${winA ? 'win' : ''}" value="${sA}" placeholder="0" aria-label="${c.label} ${nameA}" />
+                <input type="text" inputmode="numeric" autocomplete="off" class="score-input ${parsed && parsed.nA > parsed.nB ? 'win' : ''}" value="${escapeHtml(sA)}" placeholder="0" aria-label="${c.label} ${nameA}" />
                 <button type="button" class="quick-21" title="ตั้งแต้มชนะ 21">21</button>
               </div>
-              <span style="color:var(--slate-500);font-weight:700;">:</span>
+              <span style="color:var(--fg-muted);font-weight:700;">:</span>
               <div class="score-box" style="justify-content:flex-end;">
                 <button type="button" class="quick-21" title="ตั้งแต้มชนะ 21">21</button>
-                <input type="number" min="0" max="30" class="score-input ${winB ? 'win' : ''}" value="${sB}" placeholder="0" aria-label="${c.label} ${nameB}" />
+                <input type="text" inputmode="numeric" autocomplete="off" class="score-input ${parsed && parsed.nB > parsed.nA ? 'win' : ''}" value="${escapeHtml(sB)}" placeholder="0" aria-label="${c.label} ${nameB}" />
               </div>
             `;
-
-            const inputs = row.querySelectorAll('.score-input');
-            const btns21 = row.querySelectorAll('.quick-21');
-
-            const onInputChange = () => {
-              setCatScore(a, b, c.key, inputs[0].value.trim(), inputs[1].value.trim());
-              renderStandings();
-              renderPlayoffs();
-              renderFixtures();
+            const ins = row.querySelectorAll('.score-input');
+            const b21 = row.querySelectorAll('.quick-21');
+            const commitScore = () => {
+              setCatScore(a, b, c.key, ins[0].value.trim(), ins[1].value.trim(), false);
+              renderAll();
             };
-
-            inputs[0].addEventListener('change', onInputChange);
-            inputs[1].addEventListener('change', onInputChange);
-
-            btns21[0].addEventListener('click', () => {
-              inputs[0].value = '21';
-              if (inputs[1].value === '' || inputs[1].value === '21') inputs[1].focus();
-              onInputChange();
+            ins[0].addEventListener('change', commitScore);
+            ins[1].addEventListener('change', commitScore);
+            b21[0].addEventListener('click', () => {
+              ins[0].value = '21';
+              if (ins[1].value === '' || ins[1].value === '21') ins[1].focus();
+              else commitScore();
             });
-            btns21[1].addEventListener('click', () => {
-              inputs[1].value = '21';
-              if (inputs[0].value === '' || inputs[0].value === '21') inputs[0].focus();
-              onInputChange();
+            b21[1].addEventListener('click', () => {
+              ins[1].value = '21';
+              if (ins[0].value === '' || ins[0].value === '21') ins[0].focus();
+              else commitScore();
             });
-
             catsWrap.appendChild(row);
           });
-
           grid.appendChild(card);
         });
-
         container.appendChild(block);
       });
 
       if (visibleCount === 0) {
         container.innerHTML = `
-          <div class="guide-banner">
-            <div><strong>ครบทุกแมตช์ในหมวดที่เลือกแล้วค่ะ!</strong></div>
-            <button class="action-btn primary" id="btnShowAllFixtures">ดูตารางทั้งหมดทุกคู่</button>
+          <div class="onboard-banner">
+            <div>
+              <strong>ไม่พบคู่แข่งขันที่ตรงกับตัวกรองปัจจุบันค่ะ</strong>
+              <div style="font-size:0.84rem;color:var(--fg-secondary);">กดปุ่มด้านขวาเพื่อกลับไปแสดงตารางการแข่งขันครบทุกคู่</div>
+            </div>
+            <button type="button" class="u-btn primary" id="btnResetFixtureFilter">แสดงทุกคู่แข่งขัน</button>
           </div>
         `;
-        document.getElementById('btnShowAllFixtures').addEventListener('click', () => {
+        document.getElementById('btnResetFixtureFilter').addEventListener('click', () => {
           state.filterTeam = 'all';
+          searchQuery = '';
+          document.getElementById('fixtureSearchInput').value = '';
           renderFixtures();
         });
       }
@@ -1394,9 +2042,7 @@
       CATEGORIES.forEach(c => {
         const sc = rec[c.key] || { p1: '', p2: '' };
         const p = parseScorePair(sc.p1, sc.p2);
-        if (p) {
-          if (p.nA > p.nB) wA++; else wB++;
-        }
+        if (p) { if (p.nA > p.nB) wA++; else wB++; }
       });
       let winner = null, loser = null;
       if (wA >= 2 && wA > wB) { winner = teamA; loser = teamB; }
@@ -1404,18 +2050,14 @@
       return { wA, wB, winner, loser };
     }
 
-    function renderPlayoffs() {
-      const standings = computeStandings();
-      const s1 = standings[0], s2 = standings[1], s3 = standings[2], s4 = standings[3];
-
+    function renderPlayoffs(rows) {
+      const [s1, s2, s3, s4] = rows;
       const sf1Res = evalPlayoffTie('sf1', s1, s4);
       const sf2Res = evalPlayoffTie('sf2', s2, s3);
-
-      const fTeamA = sf1Res.winner || { name: 'ผู้ชนะคู่ตัดเชือกที่ 1' };
-      const fTeamB = sf2Res.winner || { name: 'ผู้ชนะคู่ตัดเชือกที่ 2' };
-      const tTeamA = sf1Res.loser || { name: 'ผู้แพ้คู่ตัดเชือกที่ 1' };
-      const tTeamB = sf2Res.loser || { name: 'ผู้แพ้คู่ตัดเชือกที่ 2' };
-
+      const fTeamA = sf1Res.winner || { name: 'ผู้ชนะคู่รองฯ 1' };
+      const fTeamB = sf2Res.winner || { name: 'ผู้ชนะคู่รองฯ 2' };
+      const tTeamA = sf1Res.loser || { name: 'ผู้แพ้คู่รองฯ 1' };
+      const tTeamB = sf2Res.loser || { name: 'ผู้แพ้คู่รองฯ 2' };
       const finalRes = evalPlayoffTie('final', fTeamA, fTeamB);
       const thirdRes = evalPlayoffTie('third', tTeamA, tTeamB);
 
@@ -1425,21 +2067,21 @@
       const stages = [
         { key: 'sf1', title: 'รอบรองชนะเลิศ คู่ที่ 1 (คอร์ต 1–3)', sub: 'อันดับ 1 พบ อันดับ 4', a: s1, b: s4, res: sf1Res },
         { key: 'sf2', title: 'รอบรองชนะเลิศ คู่ที่ 2 (คอร์ต 4–6)', sub: 'อันดับ 2 พบ อันดับ 3', a: s2, b: s3, res: sf2Res },
-        { key: 'final', title: '🏆 รอบชิงชนะเลิศ (คอร์ตกลาง เรียงทีละประเภท)', sub: 'หญิงคู่ → คู่ผสม → ชายคู่', a: fTeamA, b: fTeamB, res: finalRes },
-        { key: 'third', title: '🥉 รอบชิงอันดับ 3', sub: 'ชิงถ้วยรองชนะเลิศอันดับ 2', a: tTeamA, b: tTeamB, res: thirdRes }
+        { key: 'final', title: '🏆 รอบชิงชนะเลิศ (คอร์ตกลาง)', sub: 'เรียงทีละประเภท', a: fTeamA, b: fTeamB, res: finalRes },
+        { key: 'third', title: '🥉 รอบชิงอันดับ 3', sub: 'คอร์ตข้างเคียง', a: tTeamA, b: tTeamB, res: thirdRes }
       ];
 
       stages.forEach(st => {
         const card = document.createElement('div');
         card.className = 'tie-card';
-        const shortA = (st.a.name || '').replace(/\s*\(.*\)/, '');
-        const shortB = (st.b.name || '').replace(/\s*\(.*\)/, '');
+        const shortA = String(st.a.name || '').replace(/\s*\(.*\)/, '');
+        const shortB = String(st.b.name || '').replace(/\s*\(.*\)/, '');
         card.innerHTML = `
           <div class="tie-zone"><span>${st.title}</span><span>${st.sub}</span></div>
           <div class="tie-teams">
-            <span>${escapeHtml(shortA)}</span>
-            <span class="tie-summary-score">${st.res.wA} – ${st.res.wB}</span>
-            <span>${escapeHtml(shortB)}</span>
+            <span class="truncate">${escapeHtml(shortA)}</span>
+            <span class="u-pill gold mono">${st.res.wA} : ${st.res.wB}</span>
+            <span class="truncate" style="text-align:right;">${escapeHtml(shortB)}</span>
           </div>
           <div class="cats-wrap"></div>
         `;
@@ -1452,40 +2094,45 @@
           row.innerHTML = `
             <span class="cat-label">${c.label}</span>
             <div class="score-box">
-              <input type="number" min="0" max="30" class="score-input ${p && p.nA > p.nB ? 'win' : ''}" value="${rec.p1}" placeholder="0" />
+              <input type="text" inputmode="numeric" class="score-input ${p && p.nA > p.nB ? 'win' : ''}" value="${escapeHtml(rec.p1)}" placeholder="0" />
+              <button type="button" class="quick-21">21</button>
             </div>
             <span>:</span>
             <div class="score-box" style="justify-content:flex-end;">
-              <input type="number" min="0" max="30" class="score-input ${p && p.nB > p.nA ? 'win' : ''}" value="${rec.p2}" placeholder="0" />
+              <button type="button" class="quick-21">21</button>
+              <input type="text" inputmode="numeric" class="score-input ${p && p.nB > p.nA ? 'win' : ''}" value="${escapeHtml(rec.p2)}" placeholder="0" />
             </div>
           `;
           const ins = row.querySelectorAll('.score-input');
-          const savePlayoff = () => {
+          const b21 = row.querySelectorAll('.quick-21');
+          const savePo = () => {
+            const backup = JSON.stringify(state);
             if (!state.playoffs[st.key]) state.playoffs[st.key] = {};
             state.playoffs[st.key][c.key] = { p1: ins[0].value.trim(), p2: ins[1].value.trim() };
-            saveState();
-            renderPlayoffs();
+            saveState('บันทึกผลรอบชิงแชมป์แล้ว', `${shortA} พบ ${shortB}`, backup);
+            renderAll();
           };
-          ins[0].addEventListener('change', savePlayoff);
-          ins[1].addEventListener('change', savePlayoff);
+          ins[0].addEventListener('change', savePo);
+          ins[1].addEventListener('change', savePo);
+          b21[0].addEventListener('click', () => { ins[0].value = '21'; if (!ins[1].value) ins[1].focus(); else savePo(); });
+          b21[1].addEventListener('click', () => { ins[1].value = '21'; if (!ins[0].value) ins[0].focus(); else savePo(); });
           wrap.appendChild(row);
         });
         container.appendChild(card);
       });
 
-      const podium = document.getElementById('podiumContainer');
-      podium.innerHTML = `
+      document.getElementById('podiumContainer').innerHTML = `
         <div class="podium-card champ">
-          <div style="font-size:0.85rem;font-weight:700;color:#92400E;">🏆 แชมป์ BNI Badminton Cup 2027</div>
-          <div style="font-size:1.15rem;font-weight:800;margin-top:6px;">${escapeHtml(finalRes.winner ? finalRes.winner.name : 'รอผลรอบชิงชนะเลิศ')}</div>
+          <div style="font-size:0.84rem;font-weight:700;color:var(--sem-gold);">🏆 แชมป์ BNI Badminton Cup 2027</div>
+          <div style="font-size:1.2rem;font-weight:700;margin-top:6px;">${escapeHtml(finalRes.winner ? finalRes.winner.name : 'รอผลรอบชิงชนะเลิศ')}</div>
         </div>
         <div class="podium-card">
-          <div style="font-size:0.85rem;font-weight:600;color:var(--slate-600);">🥈 รองชนะเลิศอันดับ 1</div>
-          <div style="font-size:1.05rem;font-weight:700;margin-top:6px;">${escapeHtml(finalRes.loser ? finalRes.loser.name : 'รอผลรอบชิงชนะเลิศ')}</div>
+          <div style="font-size:0.84rem;font-weight:600;color:var(--fg-secondary);">🥈 รองชนะเลิศอันดับ 1</div>
+          <div style="font-size:1.08rem;font-weight:700;margin-top:6px;">${escapeHtml(finalRes.loser ? finalRes.loser.name : 'รอผลรอบชิงชนะเลิศ')}</div>
         </div>
         <div class="podium-card">
-          <div style="font-size:0.85rem;font-weight:600;color:var(--slate-600);">🥉 รองชนะเลิศอันดับ 2</div>
-          <div style="font-size:1.05rem;font-weight:700;margin-top:6px;">${escapeHtml(thirdRes.winner ? thirdRes.winner.name : 'รอผลคู่ชิงอันดับ 3')}</div>
+          <div style="font-size:0.84rem;font-weight:600;color:var(--fg-secondary);">🥉 รองชนะเลิศอันดับ 2</div>
+          <div style="font-size:1.08rem;font-weight:700;margin-top:6px;">${escapeHtml(thirdRes.winner ? thirdRes.winner.name : 'รอผลคู่ชิงอันดับ 3')}</div>
         </div>
       `;
     }
@@ -1498,79 +2145,100 @@
       const food = parseFloat(document.getElementById('calcFood').value) || 0;
       const sponsor = parseFloat(document.getElementById('calcSponsor').value) || 0;
 
-      const gross = court + shuttle + org + food;
-      const net = Math.max(0, gross - sponsor);
-      const perTeamExact = Math.ceil(net / teams);
-      const recommendedTeam = Math.ceil(perTeamExact / 100) * 100;
-      const perPlayer6 = Math.ceil(recommendedTeam / 6);
-      const perPlayer8 = Math.ceil(recommendedTeam / 8);
+      const net = Math.max(0, court + shuttle + org + food - sponsor);
+      const recommended = Math.ceil(Math.ceil(net / teams) / 100) * 100;
+      const p6 = Math.ceil(recommended / 6);
+      const p8 = Math.ceil(recommended / 8);
 
       document.getElementById('budgetKpiContainer').innerHTML = `
-        <div class="kpi-box">
-          <div style="font-size:0.82rem;color:var(--slate-500);">งบประมาณสุทธิ (หัก Sponsor แล้ว)</div>
-          <div class="kpi-val">${net.toLocaleString('th-TH')} ฿</div>
+        <div class="podium-card">
+          <div style="font-size:0.82rem;color:var(--fg-secondary);">งบประมาณสุทธิรวม</div>
+          <div class="mono" style="font-size:1.45rem;font-weight:700;margin-top:6px;">${numFmt.format(net)} ฿</div>
         </div>
-        <div class="kpi-box highlight">
-          <div style="font-size:0.82rem;color:var(--bni-red-dark);font-weight:600;">ค่าสมัครแนะนำต่อแชพเตอร์ (${teams} ทีม)</div>
-          <div class="kpi-val">${recommendedTeam.toLocaleString('th-TH')} ฿</div>
+        <div class="podium-card champ">
+          <div style="font-size:0.82rem;font-weight:700;color:var(--sem-gold);">ค่าสมัครแนะนำต่อแชพเตอร์ (${teams} ทีม)</div>
+          <div class="mono" style="font-size:1.55rem;font-weight:700;margin-top:6px;">${numFmt.format(recommended)} ฿</div>
         </div>
-        <div class="kpi-box">
-          <div style="font-size:0.82rem;color:var(--slate-500);">เฉลี่ยต่อคน (ส่ง 6 คน / ส่ง 8 คน)</div>
-          <div class="kpi-val">${perPlayer6.toLocaleString('th-TH')} / ${perPlayer8.toLocaleString('th-TH')} ฿</div>
+        <div class="podium-card">
+          <div style="font-size:0.82rem;color:var(--fg-secondary);">เฉลี่ยต่อคน (ทีม 6 คน / ทีม 8 คน)</div>
+          <div class="mono" style="font-size:1.35rem;font-weight:700;margin-top:6px;">${numFmt.format(p6)} / ${numFmt.format(p8)} ฿</div>
         </div>
       `;
     }
 
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    function switchTab(tabId) {
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `panel-${tabId}`));
-    }
-
     function renderAll() {
-      document.querySelectorAll('.seg-btn').forEach(b => {
-        b.classList.toggle('active', parseInt(b.dataset.teamcount, 10) === state.teamCount);
+      document.querySelectorAll('.seg-teamcount').forEach(b => {
+        b.classList.toggle('active-seg', parseInt(b.dataset.teamcount, 10) === state.teamCount);
       });
+      const { rows } = computeStandings();
+      renderKpiAndMyChapter(rows);
       renderQrBox();
       renderTeamSlots();
-      renderStandings();
+      renderStandings(rows);
       renderFixtures();
-      renderPlayoffs();
+      renderPlayoffs(rows);
       renderBudget();
+      if (drawerTeamId !== null) renderDrawer();
     }
 
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
-    });
-
-    document.querySelectorAll('.seg-btn').forEach(btn => {
+    /* =========================================================================
+       WIRE ALL CONTROLS & LISTENERS
+       ========================================================================= */
+    document.querySelectorAll('.seg-teamcount').forEach(btn => {
       btn.addEventListener('click', () => {
+        const backup = JSON.stringify(state);
         state.teamCount = parseInt(btn.dataset.teamcount, 10);
         state.filterTeam = 'all';
         document.getElementById('calcTeams').value = String(state.teamCount);
-        saveState(`สลับเป็นตาราง ${state.teamCount} แชพเตอร์แล้ว`);
+        saveState(`สลับเป็นสายการแข่งขัน ${state.teamCount} แชพเตอร์แล้ว`, 'ซิงก์ตารางใหม่ขึ้นจอทีวีเรียบร้อย', backup);
         renderAll();
       });
     });
 
+    document.getElementById('fixtureSearchInput').addEventListener('input', (ev) => {
+      searchQuery = ev.target.value;
+      renderFixtures();
+    });
+
+    // TV Remote Card
+    const tvCard = document.getElementById('tvCtrlCard');
+    const tvSlotSel = document.getElementById('tvSlotSelect');
+    const tvTickerIn = document.getElementById('tvTickerInput');
+    tvSlotSel.value = state.tvPinSlot || 'auto';
+    tvTickerIn.value = state.tvAnnouncement || '';
+
+    document.getElementById('btnToggleTvCtrl').addEventListener('click', () => {
+      tvCard.style.display = tvCard.style.display === 'none' ? 'block' : 'none';
+    });
+    document.getElementById('btnCloseTvCtrl').addEventListener('click', () => { tvCard.style.display = 'none'; });
+    tvSlotSel.addEventListener('change', () => {
+      state.tvPinSlot = tvSlotSel.value;
+      saveState('อัปเดตรอบที่แสดงบนจอทีวี 65" แล้ว');
+    });
+    tvTickerIn.addEventListener('input', () => {
+      state.tvAnnouncement = tvTickerIn.value;
+      saveState();
+    });
+    document.querySelectorAll('.tv-preset').forEach(btn => {
+      btn.addEventListener('click', () => {
+        tvTickerIn.value = btn.dataset.msg;
+        state.tvAnnouncement = btn.dataset.msg;
+        saveState('ส่งประกาศขึ้นจอทีวี 65" แล้ว', btn.dataset.msg);
+      });
+    });
+
+    // Teams & QR Cards
     document.getElementById('btnToggleTeams').addEventListener('click', () => {
-      const card = document.getElementById('teamConfigCard');
-      card.style.display = card.style.display === 'none' ? 'block' : 'none';
+      const c = document.getElementById('teamConfigCard');
+      c.style.display = c.style.display === 'none' ? 'block' : 'none';
     });
     document.getElementById('btnCloseTeams').addEventListener('click', () => {
       document.getElementById('teamConfigCard').style.display = 'none';
     });
 
     document.getElementById('btnToggleQr').addEventListener('click', () => {
-      const card = document.getElementById('qrConfigCard');
-      card.style.display = card.style.display === 'none' ? 'block' : 'none';
+      const c = document.getElementById('qrConfigCard');
+      c.style.display = c.style.display === 'none' ? 'block' : 'none';
     });
     document.getElementById('btnCloseQr').addEventListener('click', () => {
       document.getElementById('qrConfigCard').style.display = 'none';
@@ -1582,7 +2250,7 @@
     });
     document.getElementById('btnCopyUrl').addEventListener('click', () => {
       navigator.clipboard.writeText(state.publicUrl || 'https://one2joe.github.io/badminton-cup/')
-        .then(() => showToast('คัดลอกลิงก์เว็บเรียบร้อยแล้ว'));
+        .then(() => pushToast('คัดลอกลิงก์เว็บออนไลน์แล้ว', 'นำไปส่งในกลุ่ม LINE หรือสร้าง QR ได้เลยค่ะ'));
     });
     document.getElementById('btnPrintQr').addEventListener('click', () => {
       document.body.classList.add('print-qr-mode');
@@ -1590,12 +2258,13 @@
       setTimeout(() => document.body.classList.remove('print-qr-mode'), 500);
     });
 
+    // LINE Standings Copy
     document.getElementById('btnShareLine').addEventListener('click', () => {
-      const rows = computeStandings();
+      const { rows } = computeStandings();
       const entered = rows.reduce((a, r) => a + r.wins, 0);
       const total = (state.teamCount * (state.teamCount - 1) / 2) * 3;
       const lines = [
-        '🏸 อัปเดตตารางคะแนนสด BNI FRIENDSHIP BADMINTON CUP 2027',
+        '🏸 สรุปตารางคะแนนสด BNI FRIENDSHIP BADMINTON CUP 2027',
         `(บันทึกผลแล้ว ${entered}/${total} ประเภท)`,
         ''
       ];
@@ -1608,12 +2277,13 @@
       lines.push('');
       lines.push('🔗 ดูตารางแข่งและผลสด: ' + (state.publicUrl || 'https://one2joe.github.io/badminton-cup/'));
       navigator.clipboard.writeText(lines.join('\n'))
-        .then(() => showToast('คัดลอกข้อความสรุปผลแล้ว นำไปวางส่งในกลุ่ม LINE ได้เลย!'));
+        .then(() => pushToast('คัดลอกสรุปผลสำหรับส่ง LINE แล้ว', 'นำไปกดวางในกลุ่มกัปตันแชพเตอร์ได้เลยค่ะ'));
     });
 
-    document.getElementById('btnGoFixtures').addEventListener('click', () => switchTab('fixtures'));
+    document.getElementById('btnGoFixtures').addEventListener('click', () => switchTab('fixtures', false));
 
     document.getElementById('btnLoadDemo').addEventListener('click', () => {
+      const backup = JSON.stringify(state);
       const schedule = FIXTURE_SCHEDULES[state.teamCount];
       state.scores = {};
       schedule.forEach((slotObj, sIdx) => {
@@ -1621,19 +2291,19 @@
           CATEGORIES.forEach((c, cIdx) => {
             const winFirst = ((a + b + sIdx + tIdx + cIdx) % 2 === 0);
             const losePts = 12 + ((a * 3 + b + cIdx * 2) % 8);
-            setCatScore(a, b, c.key, winFirst ? '21' : String(losePts), winFirst ? String(losePts) : '21');
+            setCatScore(a, b, c.key, winFirst ? '21' : String(losePts), winFirst ? String(losePts) : '21', true);
           });
         });
       });
-      saveState('เติมผลจำลองครบทุกคู่แล้ว สามารถดูการชี้ขาดแต้มเท่าในตารางได้เลย');
+      saveState('เติมผลจำลองครบทุกคู่แล้ว', 'สามารถดูการชี้ขาดแต้มเท่าและดูผลบนจอทีวี 65" ได้ทันที', backup);
       renderAll();
     });
 
     document.getElementById('btnResetAll').addEventListener('click', () => {
-      if (!window.confirm('ยืนยันการล้างผลคะแนนทั้งหมดหรือไม่? (รายชื่อแชพเตอร์จะยังคงอยู่เหมือนเดิม)')) return;
+      const backup = JSON.stringify(state);
       state.scores = {};
       state.playoffs = { sf1: {}, sf2: {}, final: {}, third: {} };
-      saveState('ล้างผลคะแนนเรียบร้อยแล้ว');
+      saveState('ล้างผลคะแนนทั้งหมดแล้ว', 'หากกดผิด สามารถกดปุ่มเลิกทำด้านบนได้ภายใน 5 วินาทีค่ะ', backup);
       renderAll();
     });
 
@@ -1645,7 +2315,7 @@
       a.download = `bni-badminton-scores-${state.teamCount}teams.json`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast('ดาวน์โหลดไฟล์สำรองผลคะแนนแล้ว');
+      pushToast('ดาวน์โหลดไฟล์สำรองผลคะแนนแล้ว', `bni-badminton-scores-${state.teamCount}teams.json`);
     });
 
     document.getElementById('inputImportJson').addEventListener('change', (ev) => {
@@ -1654,12 +2324,13 @@
       const reader = new FileReader();
       reader.onload = () => {
         try {
+          const backup = JSON.stringify(state);
           const imported = JSON.parse(String(reader.result));
           state = Object.assign(createDefaultState(), imported);
-          saveState('นำเข้าผลคะแนนสำเร็จแล้ว');
+          saveState('นำเข้าไฟล์ผลคะแนนสำเร็จแล้ว', 'อัปเดตตารางและจอทีวีตามไฟล์ที่เลือกเรียบร้อย', backup);
           renderAll();
         } catch (err) {
-          showToast('ไฟล์ไม่ถูกต้อง กรุณาเลือกไฟล์ .json ที่สำรองจากระบบนี้');
+          pushToast('ไฟล์ไม่ถูกต้อง', 'กรุณาเลือกไฟล์ .json ที่สำรองจากระบบนี้ค่ะ');
         }
       };
       reader.readAsText(file);
@@ -1669,7 +2340,17 @@
       document.getElementById(id).addEventListener('input', renderBudget);
     });
 
+    window.addEventListener('storage', (ev) => {
+      if (ev.key === STORAGE_KEY && ev.newValue) {
+        try { state = Object.assign(createDefaultState(), JSON.parse(ev.newValue)); renderAll(); } catch (e) {}
+      }
+    });
+    if (tvChannel) {
+      tvChannel.addEventListener('message', () => { state = loadState(); renderAll(); });
+    }
+
     renderAll();
+    requestAnimationFrame(() => switchTab('standings', true));
   </script>
 </body>
 </html>
