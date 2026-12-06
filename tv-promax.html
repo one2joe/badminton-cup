@@ -4,38 +4,37 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0b0f19" id="metaThemeColor" />
-  <title>Friendship Badminton Cup 2027 — Accessible Arena Hub (UI/UX Pro Max)</title>
+  <title>กระดานคะแนนสด — Friendship Badminton Cup 2027 (UI/UX Pro Max)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&family=Lexend:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     /* =========================================================================
-       DESIGN #8: TV-PROMAX.HTML — UI/UX PRO MAX ACCESSIBLE HUB (UPGRADED)
-       - Lexend + Noto Sans Thai Distance Legibility + 3-Step Distance Zoom
-       - WCAG 1.4.1 Non-Color-Alone Semantic Symbols (★, ✓, ◉, ▲, ▼)
-       - Progressive-Disclosure Team Passport Drawer (WD/XD/MD + Full Day Schedule)
-       - Zero "BNI" logo/text & zero "T1/T2" prefixes anywhere
-       - True 2x5 Venue Floor Map (OnCourt Badminton ดอยสะเก็ด เชียงใหม่)
-       - 3 WCAG AA+/AAA Themes: Dark Slate / Court Spruce / Daylight Crisp
-       - Step-by-Step Progressive Simulator + Auto-Rotate Toggle + F11 Fullscreen
-       - Prominent QR (60px + 280px Modal) + Strict Zero-Scroll 100vw x 100vh
+       DESIGN #8: TV-PROMAX.HTML — UI/UX PRO MAX ACCESSIBLE HUB (POLISHED)
+       - Zero "BNI", Zero "T1/T2", Zero "65-inch" assumptions anywhere
+       - Collision-Proof Flex App Bar (chrome stays crisp & non-overlapping even
+         when 8m / 12m Distance Zoom is active on the stage!)
+       - Visible [1] [2] [3] Badges + Keyboard Switching in EN/TH & Numpad
+       - WCAG 1.4.1 Non-Color Symbols + Team Passport Drawer + 2x5 Floor Map
        ========================================================================= */
     :root {
       --font-ui: 'Lexend', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-mono: 'JetBrains Mono', ui-monospace, monospace;
       --zoom: 1;
+      --chrome-xs: clamp(0.68rem, 0.74vw, 0.92rem);
+      --chrome-md: clamp(0.86rem, 1vw, 1.26rem);
     }
 
     html[data-scale="far"]   { --zoom: 1.07; }
     html[data-scale="ultra"] { --zoom: 1.13; }
 
     :root {
-      --type-xs: calc(clamp(0.70rem, 0.76vw, 0.96rem) * var(--zoom));
-      --type-sm: calc(clamp(0.82rem, 0.90vw, 1.14rem) * var(--zoom));
-      --type-md: calc(clamp(0.94rem, 1.06vw, 1.36rem) * var(--zoom));
-      --type-lg: calc(clamp(1.08rem, 1.28vw, 1.66rem) * var(--zoom));
-      --type-xl: calc(clamp(1.28rem, 1.56vw, 2.02rem) * var(--zoom));
-      --type-display: calc(clamp(1.65rem, 2.15vw, 2.75rem) * var(--zoom));
+      --type-xs: calc(clamp(0.68rem, 0.75vw, 0.94rem) * var(--zoom));
+      --type-sm: calc(clamp(0.80rem, 0.88vw, 1.12rem) * var(--zoom));
+      --type-md: calc(clamp(0.92rem, 1.04vw, 1.32rem) * var(--zoom));
+      --type-lg: calc(clamp(1.04rem, 1.24vw, 1.60rem) * var(--zoom));
+      --type-xl: calc(clamp(1.22rem, 1.50vw, 1.94rem) * var(--zoom));
+      --type-display: calc(clamp(1.55rem, 2.05vw, 2.65rem) * var(--zoom));
     }
 
     /* THEME 1: Dark Slate Pro (WCAG AA+ >= 10:1) */
@@ -141,7 +140,7 @@
     .hub-shell {
       width: 100vw;
       height: 100vh;
-      padding: 11px 16px;
+      padding: 10px 16px;
       display: grid;
       grid-template-rows: auto minmax(0, 1fr) auto;
       gap: 10px;
@@ -155,43 +154,84 @@
       box-shadow: var(--elev-2);
     }
 
-    /* TOP ACCESSIBLE BAR */
+    /* =========================================================================
+       COLLISION-PROOF FLEX APP BAR (Immune to Distance Zoom Overflow!)
+       ========================================================================= */
     .app-bar {
-      padding: 7px 14px;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.35fr);
+      padding: 6px 13px;
+      display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 10px;
+      min-width: 0;
+      overflow: hidden;
     }
 
-    .brand-id { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-id {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1 1 0;
+      min-width: 110px;
+      overflow: hidden;
+    }
     .pm-crest {
-      width: 38px; height: 38px; border-radius: 9px;
+      width: 34px; height: 34px; border-radius: 9px;
       background: var(--sem-brand-soft); border: 1.5px solid var(--sem-brand);
       color: var(--sem-brand); display: inline-grid; place-items: center; flex-shrink: 0;
     }
-    .brand-titles { min-width: 0; }
-    .brand-titles h1 { font-size: var(--type-md); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; }
-    .brand-titles p { font-size: var(--type-xs); color: var(--text-muted); }
+    .brand-titles { min-width: 0; overflow: hidden; }
+    .brand-titles h1 { font-size: clamp(0.92rem, 1.12vw, 1.44rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; }
+    .brand-titles p { font-size: var(--chrome-xs); color: var(--text-muted); }
+
+    @media (max-width: 1280px) {
+      .brand-titles p { display: none; }
+    }
 
     .nav-pills {
-      display: inline-flex; gap: 3px; background: var(--surface-subtle);
-      padding: 3px; border-radius: 10px; border: 1px solid var(--border-default);
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: var(--surface-subtle);
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid var(--border-default);
+      flex: 0 0 auto;
     }
     .ds-tab {
-      height: 36px; padding: 0 12px; border: none; border-radius: 7px;
+      height: 34px; padding: 0 10px; border: none; border-radius: 7px;
       background: transparent; color: var(--text-muted);
-      font: 700 var(--type-xs)/1 inherit; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+      font: 700 var(--chrome-xs)/1 inherit; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+      transition: background-color 140ms ease, color 140ms ease, transform 100ms ease;
     }
-    .ds-tab[aria-selected="true"] { background: var(--text-strong); color: var(--surface-card); }
+    .ds-tab:hover { color: var(--text-strong); }
+    .ds-tab:active { transform: scale(0.97); }
+    .ds-tab[aria-selected="true"] {
+      background: var(--text-strong);
+      color: var(--surface-card);
+    }
+    .kbd-pm {
+      font-family: var(--font-mono);
+      font-size: 0.70rem;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(128, 128, 128, 0.22);
+    }
 
-    .utility-group { display: flex; align-items: center; justify-content: flex-end; gap: 6px; min-width: 0; }
+    .utility-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex: 0 0 auto;
+    }
     .ds-btn {
-      height: 36px; padding: 0 10px; border-radius: 8px;
+      height: 34px; padding: 0 9px; border-radius: 8px;
       border: 1px solid var(--border-default); background: var(--surface-subtle);
-      color: var(--text-strong); font: 700 var(--type-xs)/1 inherit;
+      color: var(--text-strong); font: 700 var(--chrome-xs)/1 inherit;
       cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px;
+      flex-shrink: 0;
     }
     .ds-btn:hover { background: var(--surface-interactive); border-color: var(--border-strong); }
     .ds-btn:active { transform: scale(0.97); }
@@ -199,10 +239,10 @@
     .ds-btn.active-on { background: var(--sem-warning-bg); color: var(--sem-warning); border-color: var(--sem-warning); }
 
     .clock-chip {
-      height: 36px; padding: 0 11px; border-radius: 8px;
+      height: 34px; padding: 0 10px; border-radius: 8px;
       background: var(--surface-subtle); border: 1px solid var(--border-default);
       display: inline-flex; align-items: center; font-family: var(--font-mono);
-      font-size: var(--type-md); font-weight: 700;
+      font-size: var(--chrome-md); font-weight: 700; white-space: nowrap;
     }
 
     /* MAIN 12-COLUMN GRID */
@@ -214,21 +254,21 @@
       align-items: stretch;
       overflow: hidden;
     }
-    .col-7 { grid-column: span 7; padding: 12px 16px; display: flex; flex-direction: column; min-height: 0; min-width: 0; overflow: hidden; }
-    .col-5 { grid-column: span 5; padding: 12px 16px; display: flex; flex-direction: column; min-height: 0; min-width: 0; overflow: hidden; }
-    .col-12 { grid-column: span 12; padding: 12px 16px; display: flex; flex-direction: column; min-height: 0; min-width: 0; overflow: hidden; }
+    .col-7 { grid-column: span 7; padding: 11px 15px; display: flex; flex-direction: column; min-height: 0; min-width: 0; overflow: hidden; }
+    .col-5 { grid-column: span 5; padding: 11px 15px; display: flex; flex-direction: column; min-height: 0; min-width: 0; overflow: hidden; }
+    .col-12 { grid-column: span 12; padding: 11px 15px; display: flex; flex-direction: column; min-height: 0; min-width: 0; overflow: hidden; }
 
     .sec-head {
       display: flex; align-items: center; justify-content: space-between;
-      gap: 10px; padding-bottom: 8px; margin-bottom: 9px;
-      border-bottom: 1px solid var(--border-default); flex-shrink: 0;
+      gap: 10px; padding-bottom: 8px; margin-bottom: 8px;
+      border-bottom: 1px solid var(--border-default); flex-shrink: 0; min-width: 0;
     }
-    .sec-title { font-size: var(--type-md); font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    .sec-title { font-size: var(--type-md); font-weight: 800; display: flex; align-items: center; gap: 8px; min-width: 0; }
 
     .sem-badge {
       display: inline-flex; align-items: center; gap: 4px;
       padding: 3px 9px; border-radius: 999px; font-size: var(--type-xs);
-      font-weight: 700; border: 1px solid transparent; white-space: nowrap;
+      font-weight: 700; border: 1px solid transparent; white-space: nowrap; flex-shrink: 0;
     }
     .sem-badge.success { background: var(--sem-success-bg); color: var(--sem-success); border-color: var(--sem-success); }
     .sem-badge.warning { background: var(--sem-warning-bg); color: var(--sem-warning); border-color: var(--sem-warning); }
@@ -236,15 +276,15 @@
     .sem-badge.brand   { background: var(--sem-brand-soft); color: var(--sem-brand);   border-color: var(--sem-brand); }
 
     /* LEFT 7-COL: COURT ZONE CARDS */
-    .zones-col { flex: 1; min-height: 0; display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 9px; }
+    .zones-col { flex: 1; min-height: 0; display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 8px; }
     .match-card {
       background: var(--surface-subtle); border: 1px solid var(--border-default);
-      border-radius: 11px; padding: 8px 14px; display: flex; flex-direction: column;
-      justify-content: space-between; min-height: 0;
+      border-radius: 11px; padding: 7px 13px; display: flex; flex-direction: column;
+      justify-content: space-between; min-height: 0; min-width: 0;
     }
     .match-card.is-complete { border-width: 2px; border-color: var(--sem-success); }
 
-    .mc-top { display: flex; justify-content: space-between; align-items: center; font-size: var(--type-xs); color: var(--text-muted); font-weight: 700; }
+    .mc-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: var(--type-xs); color: var(--text-muted); font-weight: 700; }
     .mc-scoreline { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 10px; }
     .mc-team-btn {
       background: none; border: none; color: var(--text-strong); font-family: inherit;
@@ -257,15 +297,15 @@
 
     .mc-tally {
       background: var(--surface-card); border: 2px solid var(--border-strong);
-      padding: 1px 14px; border-radius: 8px; font-family: var(--font-mono);
+      padding: 1px 13px; border-radius: 8px; font-family: var(--font-mono);
       font-size: var(--type-xl); font-weight: 800;
     }
 
-    .mc-subgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+    .mc-subgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
     .mc-subpill {
       background: var(--surface-card); border: 1px solid var(--border-default);
-      border-radius: 7px; padding: 4px 8px; display: flex;
-      justify-content: space-between; align-items: center; font-size: var(--type-xs); font-weight: 600;
+      border-radius: 7px; padding: 3px 8px; display: flex;
+      justify-content: space-between; align-items: center; gap: 6px; font-size: var(--type-xs); font-weight: 600; min-width: 0;
     }
     .mc-subpill.done { border-color: var(--sem-success); background: var(--sem-success-bg); }
 
@@ -283,7 +323,7 @@
       background: var(--surface-subtle); border: 1px solid var(--border-default);
       border-radius: 8px; padding: 0 10px; color: var(--text-strong);
       font-family: inherit; cursor: pointer;
-      display: grid; grid-template-columns: 40px minmax(0, 1fr) auto auto 18px;
+      display: grid; grid-template-columns: 40px minmax(0, 1fr) auto auto 16px;
       align-items: center; gap: 8px; text-align: left;
     }
     .chapter-row-btn:hover { background: var(--surface-interactive); border-color: var(--border-strong); }
@@ -315,17 +355,17 @@
 
     /* FOOTER + PROMINENT QR */
     .footer-bar {
-      padding: 6px 14px;
+      padding: 5px 14px;
       display: grid; grid-template-columns: minmax(0, 1fr) auto;
       align-items: center; gap: 14px;
     }
     .qr-pm-btn {
       background: var(--surface-subtle); border: 1.5px solid var(--border-strong);
       border-radius: 10px; padding: 4px 9px 4px 12px; color: var(--text-strong);
-      font-family: inherit; cursor: pointer; display: flex; align-items: center; gap: 10px; text-align: right;
+      font-family: inherit; cursor: pointer; display: flex; align-items: center; gap: 10px; text-align: right; flex-shrink: 0;
     }
     .qr-pm-btn:hover { border-color: var(--sem-brand); }
-    .qr-pm-btn img { display: block; width: 60px; height: 60px; border-radius: 6px; background: #ffffff; padding: 3px; flex-shrink: 0; }
+    .qr-pm-btn img { display: block; width: 58px; height: 58px; border-radius: 6px; background: #ffffff; padding: 3px; flex-shrink: 0; }
 
     /* TEAM PASSPORT DRAWER */
     .drawer-backdrop {
@@ -356,7 +396,7 @@
     dialog.pm-modal::backdrop { background: rgba(0, 0, 0, 0.68); }
 
     .pm-toast {
-      position: fixed; right: 20px; bottom: 92px; z-index: 250;
+      position: fixed; right: 20px; bottom: 90px; z-index: 250;
       background: var(--surface-card); color: var(--text-strong);
       border: 1.5px solid var(--border-strong); border-left: 5px solid var(--sem-success);
       border-radius: 10px; padding: 10px 14px; box-shadow: var(--elev-5);
@@ -369,34 +409,42 @@
 <body>
 
   <div class="hub-shell">
-    <!-- TOP ACCESSIBLE APP BAR -->
+    <!-- COLLISION-PROOF TOP ACCESSIBLE APP BAR -->
     <header class="ds-card app-bar">
       <div class="brand-id">
         <div class="pm-crest" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 19a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" />
             <path d="M9.5 14.5 5 4l5.5 3L12 3l1.5 4L19 4l-4.5 10.5" />
           </svg>
         </div>
-        <div class="brand-titles truncate">
+        <div class="brand-titles">
           <h1 class="truncate">FRIENDSHIP BADMINTON CUP 2027</h1>
-          <p class="truncate">OnCourt Badminton ดอยสะเก็ด — แตะชื่อทีมเพื่อเปิดดูตารางคิวแข่งรายทีม</p>
+          <p class="truncate">OnCourt ดอยสะเก็ด — แตะชื่อทีมเพื่อเปิดดูตารางคิวแข่งรายทีม</p>
         </div>
       </div>
 
-      <nav class="nav-pills" role="tablist" aria-label="เลือกมุมมองกระดาน">
-        <button type="button" class="ds-tab" role="tab" aria-selected="true" data-view="main">◉ กระดานหลัก</button>
-        <button type="button" class="ds-tab" role="tab" aria-selected="false" data-view="courts10">▦ ผังสนาม 2×5</button>
-        <button type="button" class="ds-tab" role="tab" aria-selected="false" data-view="playoffs">★ สายชิงแชมป์</button>
+      <!-- Segmented View Tabs (Keys 1-3) -->
+      <nav class="nav-pills" role="tablist" aria-label="เลือกมุมมองกระดาน (กดเลข 1-3)">
+        <button type="button" class="ds-tab" role="tab" aria-selected="true" tabindex="0" data-view="main">
+          <span class="kbd-pm">1</span><span>กระดานหลัก</span>
+        </button>
+        <button type="button" class="ds-tab" role="tab" aria-selected="false" tabindex="-1" data-view="courts10">
+          <span class="kbd-pm">2</span><span>ผังสนาม 2×5</span>
+        </button>
+        <button type="button" class="ds-tab" role="tab" aria-selected="false" tabindex="-1" data-view="playoffs">
+          <span class="kbd-pm">3</span><span>สายชิงแชมป์</span>
+        </button>
       </nav>
 
+      <!-- Non-Overlapping Utility Controls -->
       <div class="utility-group">
-        <button type="button" class="ds-btn sim" id="btnStepSim" title="จำลองผลการแข่งขันคืบหน้าไปทีละคู่">▶ จำลอง +1 คู่</button>
+        <button type="button" class="ds-btn sim" id="btnStepSim" title="จำลองผลการแข่งขันคืบหน้าไปทีละคู่">▶ +1 คู่</button>
         <button type="button" class="ds-btn" id="btnResetSim" title="รีเซ็ตผลจำลอง">↺</button>
-        <button type="button" class="ds-btn" id="btnAutoRotate" aria-pressed="false">⟳ ปิด</button>
-        <button type="button" class="ds-btn" id="btnZoomScale" title="ปรับขนาดตัวอักษรสำหรับระยะยืนมองไกล">🔍 ปกติ</button>
+        <button type="button" class="ds-btn" id="btnAutoRotate" aria-pressed="false" title="เปิดหรือปิดสลับหน้าจออัตโนมัติทุก 12 วินาที">⟳ ปิด</button>
+        <button type="button" class="ds-btn" id="btnZoomScale" title="ปรับขนาดตัวอักษรเนื้อหาสำหรับระยะยืนมองไกล">🔍 ปกติ</button>
         <button type="button" class="ds-btn" id="btnCycleTheme" title="สลับโทนสี WCAG AA+">🎨 เข้ม</button>
-        <button type="button" class="ds-btn" id="btnFullscreen">⛶ เต็มจอ</button>
+        <button type="button" class="ds-btn" id="btnFullscreen" title="สลับโหมดเต็มหน้าจอ (รองรับ F11)">⛶ เต็มจอ</button>
         <div class="clock-chip" id="pmClock" aria-label="เวลาปัจจุบัน">09:00:00</div>
       </div>
     </header>
@@ -407,7 +455,7 @@
       <section class="ds-card col-7" id="pmLeftPane" aria-labelledby="liveZonesHeading">
         <div class="sec-head">
           <h2 class="sec-title" id="liveZonesHeading">
-            <span id="pmSlotTitle">กำลังแข่งขัน รอบเวลาที่ 1</span>
+            <span class="truncate" id="pmSlotTitle">กำลังแข่งขัน รอบเวลาที่ 1</span>
             <span class="sem-badge brand tabular" id="pmSlotTime">09.00–09.30 น.</span>
           </h2>
           <span class="sem-badge info tabular" id="pmDoneCounter">✓ จบแล้ว 0 / 84 คู่</span>
@@ -424,7 +472,7 @@
       <!-- VIEW 1 RIGHT: INTERACTIVE STANDINGS -->
       <section class="ds-card col-5" id="pmRightPane" aria-labelledby="standingsHeading">
         <div class="sec-head">
-          <h2 class="sec-title" id="standingsHeading">ตารางอันดับ (แตะดูคิวรายทีม)</h2>
+          <h2 class="sec-title truncate" id="standingsHeading">ตารางอันดับ (แตะดูคิวรายทีม)</h2>
           <span class="sem-badge success tabular" id="pmCutlineTag">★ เส้นตัด #4: 0 แต้ม</span>
         </div>
         <div class="standings-stack" id="pmStandingsList"></div>
@@ -433,10 +481,10 @@
       <!-- VIEW 2: AUTHENTIC 2x5 COURT MAP -->
       <section class="ds-card col-12" id="pmCourts10Pane" style="display:none;" aria-label="ผังสนามจริง 2x5">
         <div class="sec-head">
-          <h2 class="sec-title" id="pmCourts10Title">ผังสนามจริง 2×5 (OnCourt Badminton 10 สนาม)</h2>
-          <div style="display:flex;gap:8px;align-items:center;">
-            <button type="button" class="ds-btn" id="btnFlipRow2" style="height:30px;">สลับเลขแถวล่าง: เรียง 6 → 10</button>
-            <span class="sem-badge info">✓ = แข่งจบแล้ว • ◉ = กำลังแข่งขัน</span>
+          <h2 class="sec-title truncate" id="pmCourts10Title">ผังสนามจริง 2×5 (OnCourt ดอยสะเก็ด 10 สนาม)</h2>
+          <div style="display:flex;gap:8px;align-items:center;flex-shrink:0;">
+            <button type="button" class="ds-btn" id="btnFlipRow2" style="height:28px;">สลับเลขแถวล่าง: เรียง 6 → 10</button>
+            <span class="sem-badge info">✓ = จบแล้ว • ◉ = กำลังแข่ง</span>
           </div>
         </div>
         <div class="pm-2x5">
@@ -453,7 +501,7 @@
       <!-- VIEW 3: PLAYOFFS -->
       <section class="ds-card col-12" id="pmPlayoffsPane" style="display:none;" aria-label="สายการแข่งขันรอบชิงแชมป์">
         <div class="sec-head">
-          <h2 class="sec-title">สายตัดเชือกชิงแชมป์ 4 ทีมสูงสุด</h2>
+          <h2 class="sec-title truncate">สายตัดเชือกชิงแชมป์ 4 ทีมสูงสุด</h2>
           <span class="sem-badge warning">คู่ชิงแชมป์แข่งเรียงทีละประเภทบนคอร์ตกลาง</span>
         </div>
         <div class="po-grid" id="pmPlayoffsGrid"></div>
@@ -465,15 +513,15 @@
       <div style="display:flex;align-items:center;gap:10px;min-width:0;">
         <span class="sem-badge brand">ประกาศสนาม</span>
         <p class="truncate" style="font-size:var(--type-sm);font-weight:600;" id="pmLiveNotice" aria-live="polite">
-          กัปตันทีมรอบถัดไปกรุณาส่งใบรายชื่อล่วงหน้า 10 นาทีที่โต๊ะกลาง • แตะชื่อทีมบนจอเพื่อเช็กคิวแข่งทั้งวันได้ทันทีค่ะ
+          กดปุ่มเลข 1–3 บนคีย์บอร์ดเพื่อสลับหน้าจอได้ทันที • แตะชื่อทีมบนจอเพื่อเช็กคิวแข่งทั้งวันค่ะ
         </p>
       </div>
       <button type="button" class="qr-pm-btn" id="btnZoomQr" title="คลิกเพื่อขยายคิวอาร์โค้ดขนาดใหญ่กลางจอ">
         <div>
-          <strong style="display:block;font-size:0.76rem;">📱 สแกนดูตารางมือถือ</strong>
-          <span style="font-size:0.68rem;color:var(--text-muted);">คลิกเพื่อขยาย QR ใหญ่</span>
+          <strong style="display:block;font-size:0.75rem;">📱 สแกนดูตารางมือถือ</strong>
+          <span style="font-size:0.66rem;color:var(--text-muted);">คลิกเพื่อขยาย QR ใหญ่</span>
         </div>
-        <img id="pmQrImg" width="60" height="60" alt="คิวอาร์โค้ดสำหรับสแกนเปิดดูตารางแข่งขันบนโทรศัพท์มือถือ" />
+        <img id="pmQrImg" width="58" height="58" alt="คิวอาร์โค้ดสำหรับสแกนเปิดดูตารางแข่งขันบนโทรศัพท์มือถือ" />
       </button>
     </footer>
   </div>
@@ -482,9 +530,9 @@
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="chapter-drawer" id="chapterDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTeamTitle">
     <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
-      <div>
+      <div style="min-width:0;">
         <span class="sem-badge info" id="drawerRankBadge">อันดับ —</span>
-        <h2 style="font-size:var(--type-xl);font-weight:800;margin-top:6px;" id="drawerTeamTitle">—</h2>
+        <h2 style="font-size:var(--type-xl);font-weight:800;margin-top:6px;" class="truncate" id="drawerTeamTitle">—</h2>
       </div>
       <button type="button" class="ds-btn" id="btnCloseDrawer" aria-label="ปิดหน้าต่างข้อมูลทีม">✕ ปิด</button>
     </div>
@@ -577,6 +625,7 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         const merged = raw ? Object.assign(defaultState(), JSON.parse(raw)) : defaultState();
         if (merged.teams) Object.keys(merged.teams).forEach(k => { merged.teams[k] = cleanTeamName(merged.teams[k], k); });
+        merged.tvAnnouncement = cleanText(merged.tvAnnouncement);
         return merged;
       } catch (e) { return defaultState(); }
     }
@@ -641,7 +690,6 @@
 
     function isSlotComplete(slotObj) { return slotObj.ties.every(([a, b]) => CATEGORIES.every(c => parseScore(getCatScore(a, b, c.key).sA, getCatScore(a, b, c.key).sB) !== null)); }
 
-    /* TEAM PASSPORT DRAWER (Zero BNI / Zero T-codes!) */
     function openChapterDrawer(teamId, triggerEl) {
       inspectedTeamId = teamId; lastTriggerEl = triggerEl || null;
       renderDrawerContent();
@@ -713,7 +761,6 @@
       document.getElementById('pmDoneCounter').textContent = `✓ จบแล้ว ${entered} / ${total} คู่`;
       document.getElementById('pmCutlineTag').textContent = `★ เส้นตัด #4: ${standings[3] ? standings[3].wins : 0} แต้ม`;
 
-      // View 1 Left: 3 Match Cards (Zero T-codes!)
       const zList = document.getElementById('pmZonesList');
       zList.innerHTML = '';
       for (let z = 0; z < 3; z++) {
@@ -724,8 +771,8 @@
         let wA = 0, wB = 0, done = 0;
         const subHtml = CATEGORIES.map((c, idx) => {
           const cNo = zm.base + idx, p = parseScore(getCatScore(a, b, c.key).sA, getCatScore(a, b, c.key).sB);
-          if (p) { done++; if (p.nA > p.nB) wA++; else wB++; return `<div class="mc-subpill done"><span>✓ สนาม ${cNo} ${c.label}</span><strong class="mono">${p.nA}–${p.nB}</strong></div>`; }
-          return `<div class="mc-subpill"><span style="color:var(--text-muted);">◉ สนาม ${cNo} ${c.label}</span><span style="color:var(--text-muted);">รอผล</span></div>`;
+          if (p) { done++; if (p.nA > p.nB) wA++; else wB++; return `<div class="mc-subpill done"><span class="truncate">✓ สนาม ${cNo} ${c.label}</span><strong class="mono">${p.nA}–${p.nB}</strong></div>`; }
+          return `<div class="mc-subpill"><span class="truncate" style="color:var(--text-muted);">◉ สนาม ${cNo} ${c.label}</span><span style="color:var(--text-muted);">รอผล</span></div>`;
         }).join('');
         if (done === 3) card.classList.add('is-complete');
         card.innerHTML = `<div class="mc-top"><span>${zm.name} • ${zm.courts}</span><span class="sem-badge ${done === 3 ? 'success' : 'warning'}">${done === 3 ? '✓ จบครบ 3 ประเภท' : `◉ กำลังแข่ง (${done}/3)`}</span></div><div class="mc-scoreline"><button type="button" class="mc-team-btn truncate ${done === 3 && wA > wB ? 'winner' : ''}" data-inspect="${a}">${escapeHtml(shortTeam(a))}</button><div class="mc-tally">${wA} : ${wB}</div><button type="button" class="mc-team-btn right truncate ${done === 3 && wB > wA ? 'winner' : ''}" data-inspect="${b}">${escapeHtml(shortTeam(b))}</button></div><div class="mc-subgrid">${subHtml}</div>`;
@@ -738,7 +785,6 @@
       document.getElementById('pmByeText').textContent = byeStr;
       document.getElementById('pmNextText').textContent = nextStr;
 
-      // View 1 Right: Interactive Standings (Zero T-codes!)
       const stList = document.getElementById('pmStandingsList');
       stList.innerHTML = '';
       standings.forEach(r => {
@@ -757,8 +803,7 @@
         stList.appendChild(btn);
       });
 
-      // View 2: Authentic 2x5 Court Map
-      document.getElementById('pmCourts10Title').textContent = `ผังสนามจริง 2×5 (OnCourt Badminton 10 สนาม) • รอบเวลาที่ ${slotObj.slot} (${slotObj.time})`;
+      document.getElementById('pmCourts10Title').textContent = `ผังสนามจริง 2×5 (OnCourt ดอยสะเก็ด 10 สนาม) • รอบเวลาที่ ${slotObj.slot} (${slotObj.time})`;
       document.getElementById('btnFlipRow2').textContent = state.row2Snake ? 'สลับเลขแถวล่าง: วนตัวยู 10 ← 6' : 'สลับเลขแถวล่าง: เรียง 6 → 10';
       const courtMap = {};
       for (let z = 0; z < 3; z++) CATEGORIES.forEach((c, idx) => { courtMap[z * 3 + idx + 1] = { pair: slotObj.ties[z], cat: c, zone: ZONES[z].name }; });
@@ -778,7 +823,7 @@
         }
         const [a, b] = inf.pair, p = parseScore(getCatScore(a, b, inf.cat.key).sA, getCatScore(a, b, inf.cat.key).sB);
         if (p) box.classList.add('is-complete');
-        box.innerHTML = `<div class="mc-top"><span><strong>สนาม ${cNo}</strong> • ${inf.zone}</span><span>${inf.cat.label}</span></div><div style="display:grid;gap:4px;font-size:var(--type-sm);font-weight:700;"><div style="display:flex;justify-content:space-between;"><span class="truncate">${p && p.nA > p.nB ? '✓ ' : ''}${escapeHtml(shortTeam(a))}</span><span class="mono">${p ? p.nA : '—'}</span></div><div style="display:flex;justify-content:space-between;"><span class="truncate">${p && p.nB > p.nA ? '✓ ' : ''}${escapeHtml(shortTeam(b))}</span><span class="mono">${p ? p.nB : '—'}</span></div></div><div class="mc-top"><span>${p ? '✓ จบแมตช์' : '◉ กำลังแข่ง'}</span></div>`;
+        box.innerHTML = `<div class="mc-top"><span><strong>สนาม ${cNo}</strong> • ${inf.zone}</span><span>${inf.cat.label}</span></div><div style="display:grid;gap:4px;font-size:var(--type-sm);font-weight:700;"><div style="display:flex;justify-content:space-between;gap:6px;"><span class="truncate">${p && p.nA > p.nB ? '✓ ' : ''}${escapeHtml(shortTeam(a))}</span><span class="mono">${p ? p.nA : '—'}</span></div><div style="display:flex;justify-content:space-between;gap:6px;"><span class="truncate">${p && p.nB > p.nA ? '✓ ' : ''}${escapeHtml(shortTeam(b))}</span><span class="mono">${p ? p.nB : '—'}</span></div></div><div class="mc-top"><span>${p ? '✓ จบแมตช์' : '◉ กำลังแข่ง'}</span></div>`;
         return box;
       };
       const rTop = document.getElementById('pmRowTop'), rBot = document.getElementById('pmRowBottom');
@@ -790,7 +835,7 @@
       if (inspectedTeamId !== null) renderDrawerContent();
 
       const custom = cleanText(state.tvAnnouncement);
-      document.getElementById('pmLiveNotice').textContent = custom || 'กัปตันทีมรอบถัดไปกรุณาส่งใบรายชื่อล่วงหน้า 10 นาทีที่โต๊ะกลาง • แตะชื่อทีมบนจอเพื่อเช็กคิวแข่งทั้งวันได้ทันทีค่ะ';
+      document.getElementById('pmLiveNotice').textContent = custom || 'กดปุ่มเลข 1–3 บนคีย์บอร์ดเพื่อสลับหน้าจอได้ทันที • แตะชื่อทีมบนจอเพื่อเช็กคิวแข่งทั้งวันค่ะ';
 
       const qrUrl = (state.publicUrl || 'https://one2joe.github.io/badminton-cup/').trim();
       const smallSrc = 'https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=4&data=' + encodeURIComponent(qrUrl);
@@ -806,22 +851,39 @@
       const tA = sf1.loser || { name: 'ผู้แพ้รองฯ คู่ 1' }, tB = sf2.loser || { name: 'ผู้แพ้รองฯ คู่ 2' };
       const fin = evalPo('final', fA, fB), trd = evalPo('third', tA, tB);
       const card = (title, court, a, b, res) => `<div class="match-card"><div class="mc-top"><span>${title}</span><span>${court}</span></div><div class="mc-scoreline"><div style="font-size:var(--type-lg);font-weight:800;" class="truncate">${escapeHtml(a)}</div><div class="mc-tally">${res.wA} : ${res.wB}</div><div style="font-size:var(--type-lg);font-weight:800;text-align:right;" class="truncate">${escapeHtml(b)}</div></div><div class="mc-subgrid">${res.pills}</div></div>`;
-      document.getElementById('pmPlayoffsGrid').innerHTML = `<div style="display:grid;grid-template-rows:1fr 1fr;gap:10px;min-height:0;">${card('รอบรองชนะเลิศ คู่ 1 (#1 พบ #4)', 'สนาม 1–3', s1.name, s4.name, sf1)}${card('รอบรองชนะเลิศ คู่ 2 (#2 พบ #3)', 'สนาม 4–6', s2.name, s3.name, sf2)}</div><div style="display:grid;grid-template-rows:1fr 1fr;gap:10px;min-height:0;">${card('★ รอบชิงชนะเลิศ', 'คอร์ตกลาง • เรียงทีละประเภท', fA.name, fB.name, fin)}${card('คู่ชิงอันดับ 3', 'คอร์ตข้างเคียง', tA.name, tB.name, trd)}</div><div class="match-card" style="border-width:2px;border-color:var(--sem-warning);"><div class="mc-top"><span>สรุปรางวัลเกียรติยศ</span><span>FRIENDSHIP CUP 2027</span></div><div><span class="sem-badge warning">🏆 ชนะเลิศอันดับ 1</span><div style="font-size:var(--type-display);font-weight:800;margin-top:8px;" class="truncate">${escapeHtml(fin.winner ? fin.winner.name : 'รอผลคู่ชิงชนะเลิศ')}</div></div><div style="border-top:1px solid var(--border-default);padding-top:10px;display:grid;gap:7px;font-size:var(--type-sm);"><div style="display:flex;justify-content:space-between;"><span style="color:var(--text-muted);">รองชนะเลิศอันดับ 1</span><strong>${escapeHtml(fin.loser ? fin.loser.name : '—')}</strong></div><div style="display:flex;justify-content:space-between;"><span style="color:var(--text-muted);">รองชนะเลิศอันดับ 2</span><strong>${escapeHtml(trd.winner ? trd.winner.name : '—')}</strong></div></div></div>`;
+      document.getElementById('pmPlayoffsGrid').innerHTML = `<div style="display:grid;grid-template-rows:1fr 1fr;gap:10px;min-height:0;">${card('รอบรองชนะเลิศ คู่ 1 (#1 พบ #4)', 'สนาม 1–3', s1.name, s4.name, sf1)}${card('รอบรองชนะเลิศ คู่ 2 (#2 พบ #3)', 'สนาม 4–6', s2.name, s3.name, sf2)}</div><div style="display:grid;grid-template-rows:1fr 1fr;gap:10px;min-height:0;">${card('★ รอบชิงชนะเลิศ', 'คอร์ตกลาง • เรียงทีละประเภท', fA.name, fB.name, fin)}${card('คู่ชิงอันดับ 3', 'สนามข้างเคียง', tA.name, tB.name, trd)}</div><div class="match-card" style="border-width:2px;border-color:var(--sem-warning);"><div class="mc-top"><span>สรุปรางวัลเกียรติยศ</span><span>FRIENDSHIP CUP 2027</span></div><div><span class="sem-badge warning">🏆 ชนะเลิศอันดับ 1</span><div style="font-size:var(--type-display);font-weight:800;margin-top:8px;" class="truncate">${escapeHtml(fin.winner ? fin.winner.name : 'รอผลคู่ชิงชนะเลิศ')}</div></div><div style="border-top:1px solid var(--border-default);padding-top:10px;display:grid;gap:7px;font-size:var(--type-sm);"><div style="display:flex;justify-content:space-between;gap:8px;"><span style="color:var(--text-muted);">รองชนะเลิศอันดับ 1</span><strong class="truncate">${escapeHtml(fin.loser ? fin.loser.name : '—')}</strong></div><div style="display:flex;justify-content:space-between;gap:8px;"><span style="color:var(--text-muted);">รองชนะเลิศอันดับ 2</span><strong class="truncate">${escapeHtml(trd.winner ? trd.winner.name : '—')}</strong></div></div></div>`;
     }
 
     function setView(v) {
       activeView = v;
-      document.querySelectorAll('[data-view]').forEach(t => t.setAttribute('aria-selected', String(t.dataset.view === v)));
+      document.querySelectorAll('[data-view]').forEach(t => {
+        const on = t.dataset.view === v;
+        t.setAttribute('aria-selected', String(on));
+        t.setAttribute('tabindex', on ? '0' : '-1');
+      });
       document.getElementById('pmLeftPane').style.display = v === 'main' ? 'flex' : 'none';
       document.getElementById('pmRightPane').style.display = v === 'main' ? 'flex' : 'none';
       document.getElementById('pmCourts10Pane').style.display = v === 'courts10' ? 'flex' : 'none';
       document.getElementById('pmPlayoffsPane').style.display = v === 'playoffs' ? 'flex' : 'none';
     }
-    document.querySelectorAll('[data-view]').forEach(tab => tab.addEventListener('click', () => setView(tab.dataset.view)));
+
+    const viewTabs = Array.from(document.querySelectorAll('[data-view]'));
+    viewTabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => setView(tab.dataset.view));
+      tab.addEventListener('keydown', (ev) => {
+        let ni = null;
+        if (ev.key === 'ArrowRight') ni = (idx + 1) % viewTabs.length;
+        else if (ev.key === 'ArrowLeft') ni = (idx - 1 + viewTabs.length) % viewTabs.length;
+        if (ni !== null) {
+          ev.preventDefault();
+          viewTabs[ni].focus();
+          setView(viewTabs[ni].dataset.view);
+        }
+      });
+    });
 
     document.getElementById('btnFlipRow2').addEventListener('click', () => { state.row2Snake = !state.row2Snake; saveState(); renderHub(); });
 
-    /* Step-by-Step Progressive Simulator */
     document.getElementById('btnStepSim').addEventListener('click', () => {
       const schedule = FIXTURE_SCHEDULES[state.teamCount] || FIXTURE_SCHEDULES[8];
       for (const sl of schedule) for (const [a, b] of sl.ties) for (const c of CATEGORIES) {
@@ -868,12 +930,11 @@
 
     document.getElementById('btnResetSim').addEventListener('click', () => { state.scores = {}; state.playoffs = { sf1: {}, sf2: {}, final: {}, third: {} }; state.tvPinSlot = 'auto'; saveState(); setView('main'); renderHub(); showToast('รีเซ็ตผลการแข่งขันเป็น 0–0 แล้ว'); });
 
-    /* Auto-Rotate Toggle */
     document.getElementById('btnAutoRotate').addEventListener('click', (ev) => {
       autoRotate = !autoRotate;
       ev.currentTarget.setAttribute('aria-pressed', String(autoRotate));
       ev.currentTarget.classList.toggle('active-on', autoRotate);
-      ev.currentTarget.textContent = autoRotate ? '⟳ เปิด (12 วิ)' : '⟳ ปิด';
+      ev.currentTarget.textContent = autoRotate ? '⟳ 12 วิ' : '⟳ ปิด';
       clearInterval(rotateTimer);
       if (autoRotate) {
         const views = ['main', 'courts10', 'playoffs'];
@@ -884,7 +945,7 @@
       }
     });
 
-    const SCALES = [{ key: 'normal', label: '🔍 ปกติ' }, { key: 'far', label: '🔍 ไกล 8 ม.' }, { key: 'ultra', label: '🔍 ไกล 12 ม.' }];
+    const SCALES = [{ key: 'normal', label: '🔍 ปกติ' }, { key: 'far', label: '🔍 8 ม.' }, { key: 'ultra', label: '🔍 12 ม.' }];
     let scaleIdx = 0;
     document.getElementById('btnZoomScale').addEventListener('click', (ev) => {
       scaleIdx = (scaleIdx + 1) % SCALES.length;
@@ -893,7 +954,7 @@
     });
 
     const THEMES = ['dark', 'spruce', 'light'];
-    const THEME_LABELS = { dark: '🎨 เข้ม', spruce: '🎨 คอร์ตเขียว', light: '🎨 สว่าง' };
+    const THEME_LABELS = { dark: '🎨 เข้ม', spruce: '🎨 เขียว', light: '🎨 สว่าง' };
     const THEME_HEX = { dark: '#0b0f19', spruce: '#061f17', light: '#eef2f6' };
     function applyTheme(t) {
       const next = THEMES.includes(t) ? t : 'dark';
@@ -905,13 +966,12 @@
     applyTheme(localStorage.getItem('friendship_tv8_theme') || 'dark');
     document.getElementById('btnCycleTheme').addEventListener('click', () => { const cur = document.documentElement.getAttribute('data-theme') || 'dark'; applyTheme(THEMES[(THEMES.indexOf(cur) + 1) % THEMES.length]); });
 
-    /* F11-Aware Fullscreen */
     const btnFull = document.getElementById('btnFullscreen');
     function isApiFs() { return Boolean(document.fullscreenElement || document.webkitFullscreenElement); }
     function isF11Fs() { return !isApiFs() && Math.abs(window.innerWidth - window.screen.width) <= 6 && Math.abs(window.innerHeight - window.screen.height) <= 6; }
     function syncFsBtn() {
       if (isApiFs()) { btnFull.textContent = '✕ ย่อจอ'; btnFull.classList.add('active-on'); }
-      else if (isF11Fs()) { btnFull.textContent = '⛶ เต็มจอ (F11)'; btnFull.classList.add('active-on'); }
+      else if (isF11Fs()) { btnFull.textContent = '⛶ F11'; btnFull.classList.add('active-on'); }
       else { btnFull.textContent = '⛶ เต็มจอ'; btnFull.classList.remove('active-on'); }
     }
     btnFull.addEventListener('click', async () => {
@@ -930,12 +990,15 @@
     document.getElementById('btnZoomQr').addEventListener('click', () => qrModal.showModal());
     document.getElementById('btnCloseQrModal').addEventListener('click', () => qrModal.close());
 
+    /* KEYBOARD 1-3 VIEW SWITCHING (SUPPORTS BOTH ENGLISH & THAI LAYOUTS + NUMPAD!) */
     window.addEventListener('keydown', (ev) => {
       if (ev.key === 'Escape' && inspectedTeamId !== null) { closeChapterDrawer(); return; }
       if (qrModal.open) return;
-      if (ev.key === '1') setView('main');
-      if (ev.key === '2') setView('courts10');
-      if (ev.key === '3') setView('playoffs');
+      if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
+      if (['INPUT', 'SELECT', 'TEXTAREA'].includes(ev.target.tagName)) return;
+      if (ev.key === '1' || ev.code === 'Digit1' || ev.code === 'Numpad1') setView('main');
+      else if (ev.key === '2' || ev.code === 'Digit2' || ev.code === 'Numpad2') setView('courts10');
+      else if (ev.key === '3' || ev.code === 'Digit3' || ev.code === 'Numpad3') setView('playoffs');
     });
 
     function tickClock() { const d = new Date(), p = n => String(n).padStart(2, '0'); document.getElementById('pmClock').textContent = `${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`; }
