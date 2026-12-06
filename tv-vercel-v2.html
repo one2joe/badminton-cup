@@ -5,21 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#f7f8fa" id="metaThemeColor" />
   <title>กระดานควบคุมสนาม 2×5 — Friendship Badminton Cup 2027</title>
-  <meta name="description" content="แดชบอร์ด 3 คอลัมน์แบบ Split-Rail พร้อมผังสนาม 2x5 กดลงคะแนนรายคอร์ตได้ทันที ตามมาตรฐาน Vercel Web Interface Guidelines" />
+  <meta name="description" content="แดชบอร์ด 3 คอลัมน์แบบ Split-Rail พร้อมผังสนาม 2x5 กดลงคะแนนรายสนามได้ทันที ตามมาตรฐาน Vercel Web Interface Guidelines" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     /* =========================================================================
-       DESIGN #10: TV-VERCEL-V2.HTML — 3-COLUMN SPLIT-RAIL MISSION CONTROL (UPGRADED)
-       - Rail 1 (Left): 10-Round Timeline Navigator + GPU `scaleX` Progress Bars
-       - Rail 2 (Center): True Interactive 2x5 Court Kiosk (Click any court 1–9 -> Score Sheet!)
-       - Rail 3 (Right): Standings + Virtualized Completed Matches Stream (`content-visibility: auto`)
-       - URL as State (`?slot=&q=&mode=&theme=`) + Instant `/` Search + 5s Undo Toast
-       - Zero "BNI" logo/text & zero "T1/T2" prefixes anywhere
-       - 3 Geist Themes: Daylight Paper / Midnight Dark / Court Spruce
-       - Step-by-Step Progressive Simulator + Auto-Rotate Toggle + F11 Fullscreen
-       - Prominent QR (58px + 280px Modal) + Strict Zero-Scroll Page (`100vw x 100vh`)
+       DESIGN #10: TV-VERCEL-V2.HTML — 3-COLUMN SPLIT-RAIL MISSION CONTROL (POLISHED)
+       - Zero "BNI", Zero "T1/T2", Zero "65-inch" assumptions anywhere
+       - Collision-Proof Flex Top Header + Segmented [1-3] Tabs (Courts 2x5 / Matrix / Playoffs)
+       - Keyboard 1-3 View Switching in BOTH English & Thai Layouts + Numpad + `/` Search
+       - Rail 1 (Left): 10-Round Timeline + GPU `scaleX` Bars
+       - Rail 2 (Center): Interactive 2x5 Court Kiosk / Matrix / Playoffs
+       - Rail 3 (Right): Standings + Virtualized Completed Matches Stream + 5s Undo
        ========================================================================= */
 
     /* THEME 1: Geist Daylight Paper (Default) */
@@ -145,47 +143,102 @@
       box-shadow: var(--shadow-surface);
     }
 
-    /* SINGLE-ROW TOP COMMAND HEADER */
+    /* =========================================================================
+       COLLISION-PROOF TOP COMMAND HEADER + [1-3] SEGMENTED TABS
+       ========================================================================= */
     .top-rail {
-      padding: 7px 14px;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(180px, 260px) auto;
+      padding: 6px 13px;
+      display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 10px;
+      min-width: 0;
+      overflow: hidden;
     }
 
-    .brand-cluster { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1 1 0;
+      min-width: 110px;
+      overflow: hidden;
+    }
     .v2-emblem {
-      width: 36px; height: 36px; border-radius: 8px;
+      width: 34px; height: 34px; border-radius: 8px;
       background-color: var(--cb-cobalt-tint); border: 1px solid var(--cb-cobalt);
       color: var(--cb-cobalt); display: inline-grid; place-items: center; flex-shrink: 0;
     }
-    .brand-titles { min-width: 0; }
-    .brand-titles h1 { font-size: clamp(0.94rem, 1.14vw, 1.44rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
-    .brand-titles p { font-size: clamp(0.68rem, 0.76vw, 0.96rem); color: var(--fg-muted); }
+    .brand-titles { min-width: 0; overflow: hidden; }
+    .brand-titles h1 { font-size: clamp(0.92rem, 1.12vw, 1.42rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
+    .brand-titles p { font-size: clamp(0.68rem, 0.74vw, 0.94rem); color: var(--fg-muted); }
 
-    .search-box { position: relative; display: flex; align-items: center; width: 100%; }
-    .search-input {
-      width: 100%; height: 36px; padding: 0 36px 0 12px;
-      border-radius: 8px; border: 1px solid var(--border-crisp);
-      background-color: var(--bg-subtle); color: var(--fg-strong);
-      font: 500 15px/1.3 var(--font-sans);
-    }
-    .search-input:focus { background-color: var(--bg-surface); border-color: var(--focus-ring); }
-    .search-kbd {
-      position: absolute; right: 8px; pointer-events: none;
-      font-family: var(--font-mono); font-size: 0.72rem; padding: 1px 5px;
-      border-radius: 4px; background-color: var(--bg-surface);
-      border: 1px solid var(--border-crisp); color: var(--fg-muted);
+    @media (max-width: 1240px) {
+      .brand-titles p { display: none; }
     }
 
-    .action-cluster { display: flex; align-items: center; gap: 5px; justify-content: flex-end; }
+    /* Center Mode Switcher Tabs (Keys 1-3) */
+    .mode-tabs {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-crisp);
+      border-radius: var(--r-inner);
+      flex: 0 0 auto;
+    }
+    .mode-tab {
+      height: 33px;
+      padding: 0 10px;
+      border: 1px solid transparent;
+      border-radius: var(--r-leaf);
+      background: transparent;
+      color: var(--fg-muted);
+      font: 600 clamp(0.68rem, 0.76vw, 0.95rem)/1 var(--font-sans);
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background-color 140ms var(--ease-out), color 140ms ease, transform 100ms ease;
+    }
+    .mode-tab:hover { color: var(--fg-strong); }
+    .mode-tab:active { transform: scale(0.97); }
+    .mode-tab[aria-selected="true"] {
+      background-color: var(--bg-surface);
+      color: var(--fg-strong);
+      font-weight: 700;
+      border-color: var(--border-crisp);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.14);
+    }
+    .kbd-v2 {
+      font-family: var(--font-mono);
+      font-size: 0.70rem;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-crisp);
+      color: var(--fg-muted);
+    }
+    .mode-tab[aria-selected="true"] .kbd-v2 {
+      color: var(--fg-strong);
+      border-color: var(--border-strong);
+    }
+
+    .action-cluster {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex: 0 0 auto;
+    }
     .v2-btn {
-      height: 36px; padding: 0 10px; border-radius: 8px;
+      height: 33px; padding: 0 9px; border-radius: 8px;
       border: 1px solid var(--border-crisp); background-color: var(--bg-subtle);
-      color: var(--fg-strong); font: 600 clamp(0.70rem, 0.78vw, 0.98rem)/1 var(--font-sans);
+      color: var(--fg-strong); font: 600 clamp(0.68rem, 0.75vw, 0.95rem)/1 var(--font-sans);
       cursor: pointer; touch-action: manipulation; white-space: nowrap;
-      display: inline-flex; align-items: center; gap: 5px;
+      display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0;
       transition-property: transform, background-color, border-color;
       transition-duration: 140ms; transition-timing-function: var(--ease-out);
     }
@@ -197,13 +250,35 @@
     }
 
     .clock-box {
-      height: 36px; padding: 0 10px; border-radius: 8px;
+      height: 33px; padding: 0 10px; border-radius: 8px;
       background-color: var(--bg-subtle); border: 1px solid var(--border-crisp);
       display: inline-flex; align-items: center; gap: 6px;
-      font-family: var(--font-mono); font-size: clamp(0.84rem, 0.98vw, 1.24rem); font-weight: 700;
+      font-family: var(--font-mono); font-size: clamp(0.82rem, 0.96vw, 1.20rem); font-weight: 700; white-space: nowrap;
     }
     .pulse-g { transform-box: fill-box; transform-origin: center; animation: livePulse 2.4s ease-in-out infinite; }
     @keyframes livePulse { 0%, 100% { transform: scale(0.86); opacity: 0.75; } 50% { transform: scale(1.14); opacity: 1; } }
+
+    /* Search box cleanly docked inside Center Panel Header */
+    .search-box {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      width: clamp(135px, 12vw, 190px);
+      flex-shrink: 0;
+    }
+    .search-input {
+      width: 100%; height: 28px; padding: 0 26px 0 9px;
+      border-radius: 7px; border: 1px solid var(--border-crisp);
+      background-color: var(--bg-subtle); color: var(--fg-strong);
+      font: 500 0.76rem/1.2 var(--font-sans);
+    }
+    .search-input:focus { background-color: var(--bg-surface); border-color: var(--focus-ring); }
+    .search-kbd {
+      position: absolute; right: 6px; pointer-events: none;
+      font-family: var(--font-mono); font-size: 0.66rem; padding: 0 4px;
+      border-radius: 3px; background-color: var(--bg-surface);
+      border: 1px solid var(--border-crisp); color: var(--fg-muted);
+    }
 
     /* 3-COLUMN SPLIT-RAIL MISSION CONTROL (2.2fr : 6.0fr : 3.8fr) */
     .mission-grid {
@@ -227,16 +302,16 @@
     .col-header {
       display: flex; align-items: center; justify-content: space-between;
       gap: 8px; padding-bottom: 8px; margin-bottom: 8px;
-      border-bottom: 1px solid var(--border-crisp); flex-shrink: 0;
+      border-bottom: 1px solid var(--border-crisp); flex-shrink: 0; min-width: 0;
     }
-    .col-header h2 { font-size: clamp(0.84rem, 0.98vw, 1.24rem); font-weight: 700; letter-spacing: -0.015em; }
+    .col-header h2 { font-size: clamp(0.84rem, 0.96vw, 1.22rem); font-weight: 700; letter-spacing: -0.015em; }
 
     .badge-chip {
       display: inline-flex; align-items: center; gap: 4px;
       padding: 2px 8px; border-radius: 999px;
-      font-size: clamp(0.66rem, 0.74vw, 0.92rem); font-weight: 600;
+      font-size: clamp(0.66rem, 0.73vw, 0.90rem); font-weight: 600;
       background-color: var(--bg-subtle); color: var(--fg-muted);
-      border: 1px solid var(--border-crisp); white-space: nowrap;
+      border: 1px solid var(--border-crisp); white-space: nowrap; flex-shrink: 0;
     }
     .badge-chip.teal   { background-color: var(--cb-teal-tint);   color: var(--cb-teal);   border-color: rgba(13, 130, 83, 0.30); }
     .badge-chip.cobalt { background-color: var(--cb-cobalt-tint); color: var(--cb-cobalt); border-color: rgba(0, 104, 214, 0.30); }
@@ -267,7 +342,7 @@
       transition-property: transform; transition-duration: 240ms; transition-timing-function: var(--ease-out);
     }
 
-    /* RAIL 2 (CENTER): TRUE INTERACTIVE 2x5 COURT KIOSK */
+    /* RAIL 2 (CENTER): TRUE INTERACTIVE 2x5 COURT KIOSK / MATRIX / PLAYOFFS */
     .v2-2x5-wrap {
       flex: 1; min-height: 0;
       display: grid; grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr); gap: 7px;
@@ -298,22 +373,32 @@
     .court-action-card.is-warm { border-style: dashed; cursor: default; }
     .court-action-card.is-filtered-out { opacity: 0.24; }
 
-    .cac-head { display: flex; justify-content: space-between; align-items: center; width: 100%; font-size: clamp(0.64rem, 0.72vw, 0.88rem); color: var(--fg-muted); font-weight: 600; }
-    .cac-teams { width: 100%; display: flex; flex-direction: column; gap: 3px; }
-    .cac-row { display: flex; justify-content: space-between; align-items: baseline; gap: 4px; font-size: clamp(0.76rem, 0.86vw, 1.08rem); font-weight: 600; }
+    .cac-head { display: flex; justify-content: space-between; align-items: center; gap: 4px; width: 100%; font-size: clamp(0.64rem, 0.72vw, 0.88rem); color: var(--fg-muted); font-weight: 600; }
+    .cac-teams { width: 100%; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+    .cac-row { display: flex; justify-content: space-between; align-items: baseline; gap: 4px; font-size: clamp(0.75rem, 0.84vw, 1.06rem); font-weight: 600; min-width: 0; }
     .cac-row.winner { color: var(--cb-teal); font-weight: 700; }
+
+    /* Center Matrix Table */
+    .v2-matrix-table { width: 100%; height: 100%; border-collapse: collapse; table-layout: fixed; }
+    .v2-matrix-table th, .v2-matrix-table td {
+      border: 1px solid var(--border-crisp); text-align: center;
+      padding: 3px 4px; font-size: clamp(0.68rem, 0.78vw, 0.98rem);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .v2-matrix-table thead th, .v2-matrix-table tbody th { background-color: var(--bg-subtle); font-weight: 600; }
+    .v2-matrix-table tbody th { text-align: left; padding-left: 8px; }
 
     .next-strip {
       margin-top: 7px; padding: 6px 11px; border-radius: 8px;
       background-color: var(--bg-subtle); border: 1px solid var(--border-crisp);
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      font-size: clamp(0.68rem, 0.76vw, 0.96rem); color: var(--fg-body); flex-shrink: 0;
+      display: grid; grid-template-columns: 1fr 1.15fr; gap: 10px;
+      font-size: clamp(0.68rem, 0.76vw, 0.94rem); color: var(--fg-body); flex-shrink: 0;
     }
 
     /* RAIL 3 (RIGHT): STANDINGS + COMPLETED FEED */
     .right-split { flex: 1; min-height: 0; display: grid; grid-template-rows: 1.25fr 0.75fr; gap: 8px; }
     .compact-table { width: 100%; height: 100%; border-collapse: collapse; table-layout: fixed; }
-    .compact-table thead th { text-align: left; font-size: clamp(0.66rem, 0.72vw, 0.90rem); color: var(--fg-muted); font-weight: 600; padding: 2px 5px 5px; border-bottom: 1px solid var(--border-strong); }
+    .compact-table thead th { text-align: left; font-size: clamp(0.66rem, 0.72vw, 0.90rem); color: var(--fg-muted); font-weight: 600; padding: 2px 5px 5px; border-bottom: 1px solid var(--border-strong); white-space: nowrap; }
     .compact-table tbody tr { border-bottom: 1px solid var(--border-crisp); }
     .compact-table tbody tr.cutline { border-bottom: 2px dashed var(--cb-teal); }
     .compact-table td { padding: 2px 5px; font-size: clamp(0.74rem, 0.84vw, 1.06rem); vertical-align: middle; }
@@ -340,7 +425,7 @@
       background-color: var(--bg-subtle); border: 1px solid var(--border-strong);
       border-radius: 10px; padding: 4px 9px 4px 12px; color: var(--fg-strong);
       font-family: inherit; cursor: pointer; touch-action: manipulation;
-      display: flex; align-items: center; gap: 10px; text-align: right;
+      display: flex; align-items: center; gap: 10px; text-align: right; flex-shrink: 0;
     }
     .qr-v2-btn:hover { border-color: var(--cb-cobalt); }
     .qr-v2-btn img { display: block; width: 58px; height: 58px; border-radius: 6px; background: #ffffff; padding: 3px; flex-shrink: 0; }
@@ -387,14 +472,14 @@
 
     @media (prefers-reduced-motion: reduce) {
       .pulse-g { animation: none !important; }
-      .v2-btn, .slot-rail-btn, .court-action-card, .gpu-meter-fill, .wig-toast { transition-duration: 0.01ms !important; }
+      .v2-btn, .mode-tab, .slot-rail-btn, .court-action-card, .gpu-meter-fill, .wig-toast { transition-duration: 0.01ms !important; }
     }
   </style>
 </head>
 <body>
 
   <div class="split-shell">
-    <!-- TOP HEADER -->
+    <!-- COLLISION-PROOF TOP HEADER + [1-3] SEGMENTED TABS -->
     <header class="surface top-rail">
       <div class="brand-cluster">
         <div class="v2-emblem" aria-hidden="true">
@@ -403,28 +488,35 @@
             <path d="M9.5 14.5 5 4l5.5 3L12 3l1.5 4L19 4l-4.5 10.5" />
           </svg>
         </div>
-        <div class="brand-titles truncate">
+        <div class="brand-titles">
           <h1 class="truncate">Friendship Badminton Cup 2027</h1>
-          <p class="truncate">OnCourt Badminton ดอยสะเก็ด · แตะการ์ดสนาม 1–9 เพื่อลงคะแนนได้ทันที</p>
+          <p class="truncate">OnCourt ดอยสะเก็ด · แตะการ์ดสนาม 1–9 เพื่อลงคะแนนได้ทันที</p>
         </div>
       </div>
 
-      <!-- URL-Synced Instant Search (`?q=…`) -->
-      <div class="search-box" role="search">
-        <input id="courtSearchInput" name="courtFilterQuery" type="search" autocomplete="off" spellcheck="false" class="search-input" placeholder="ค้นหาทีม สนาม หรือประเภท…" aria-label="ค้นหาทีม สนาม หรือประเภท" />
-        <kbd class="search-kbd" translate="no">/</kbd>
-      </div>
+      <!-- Segmented Center Tabs (Keys 1-3) -->
+      <nav class="mode-tabs" role="tablist" aria-label="สลับมุมมองช่องกลาง (กดเลข 1-3)" id="modeTablist">
+        <button type="button" class="mode-tab" role="tab" aria-selected="true" tabindex="0" data-mode="courts">
+          <span class="kbd-v2">1</span><span>ผังสนาม 2×5</span>
+        </button>
+        <button type="button" class="mode-tab" role="tab" aria-selected="false" tabindex="-1" data-mode="matrix">
+          <span class="kbd-v2">2</span><span>ตารางไขว้</span>
+        </button>
+        <button type="button" class="mode-tab" role="tab" aria-selected="false" tabindex="-1" data-mode="playoffs">
+          <span class="kbd-v2">3</span><span>สายชิงแชมป์</span>
+        </button>
+      </nav>
 
+      <!-- Non-Overlapping Action Cluster -->
       <div class="action-cluster">
-        <button type="button" class="v2-btn sim" id="btnStepSim" title="จำลองผลการแข่งขันคืบหน้าไปทีละคู่">▶ จำลอง +1 คู่</button>
+        <button type="button" class="v2-btn sim" id="btnStepSim" title="จำลองผลการแข่งขันคืบหน้าไปทีละคู่">▶ +1 คู่</button>
         <button type="button" class="v2-btn" id="btnResetSim" title="รีเซ็ตผลจำลอง">↺</button>
-        <button type="button" class="v2-btn" id="btnTogglePlayoffs" aria-pressed="false">★ สายชิงแชมป์</button>
-        <button type="button" class="v2-btn" id="btnAutoRotate" aria-pressed="false">⟳ ปิด</button>
+        <button type="button" class="v2-btn" id="btnAutoRotate" aria-pressed="false" title="เปิดหรือปิดสลับหน้าจออัตโนมัติทุก 12 วินาที">⟳ ปิด</button>
         <button type="button" class="v2-btn" id="btnThemeSwitch" aria-label="สลับโทนสี">🎨 สว่าง</button>
         <button type="button" class="v2-btn" id="btnFull" aria-label="เปิดโหมดเต็มหน้าจอ">⛶ เต็มจอ</button>
 
         <div class="clock-box" aria-label="เวลาปัจจุบัน">
-          <svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true">
+          <svg width="9" height="9" viewBox="0 0 12 12" aria-hidden="true">
             <g class="pulse-g"><circle cx="6" cy="6" r="4.5" fill="var(--cb-teal)" /></g>
           </svg>
           <span id="v2Clock">--:--:--</span>
@@ -437,22 +529,30 @@
       <!-- RAIL 1 (LEFT): 10-ROUND TIMELINE NAVIGATOR -->
       <nav class="surface rail-col" aria-label="ไทม์ไลน์รอบการแข่งขัน">
         <div class="col-header">
-          <h2>ไทม์ไลน์รอบเวลา</h2>
+          <h2 class="truncate">ไทม์ไลน์รอบเวลา</h2>
           <span class="badge-chip cobalt" id="totalProgressChip">0%</span>
         </div>
         <div class="timeline-rail" id="slotTimelineRail" role="listbox" aria-label="เลือกรอบเวลาเพื่อดูผังสนาม"></div>
       </nav>
 
-      <!-- RAIL 2 (CENTER): TRUE INTERACTIVE 2x5 COURT FLOOR OR PLAYOFFS -->
+      <!-- RAIL 2 (CENTER): INTERACTIVE 2x5 COURT FLOOR / MATRIX / PLAYOFFS -->
       <section class="surface rail-col" id="centerCourtsPanel" tabindex="-1" aria-labelledby="centerPanelHeading">
         <div class="col-header">
-          <h2 id="centerPanelHeading" class="truncate">ผังสนามจริง 2×5 (แตะสนามเพื่อกรอกแต้ม)</h2>
-          <div style="display:flex;gap:6px;align-items:center;flex-shrink:0;">
-            <button type="button" class="v2-btn" id="btnFlipRow2" style="height:26px;padding:0 8px;">แถวล่าง: 6 → 10</button>
+          <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+            <h2 id="centerPanelHeading" class="truncate">ผังสนาม 2×5 รอบที่ 1</h2>
             <span class="badge-chip teal" id="activeSlotWindowChip">09.00–09.30&nbsp;น.</span>
+          </div>
+
+          <div style="display:flex;gap:6px;align-items:center;flex-shrink:0;" id="centerCourtTools">
+            <div class="search-box" role="search" id="courtSearchWrap">
+              <input id="courtSearchInput" name="courtFilterQuery" type="search" autocomplete="off" spellcheck="false" class="search-input" placeholder="ค้นหาทีม/สนาม…" aria-label="ค้นหาทีม สนาม หรือประเภท" />
+              <kbd class="search-kbd" translate="no">/</kbd>
+            </div>
+            <button type="button" class="v2-btn" id="btnFlipRow2" style="height:28px;padding:0 8px;">6 → 10</button>
           </div>
         </div>
 
+        <!-- Mode 1: Interactive 2x5 Courts -->
         <div class="v2-2x5-wrap" id="v2Courts2x5">
           <div class="v2-row-5" id="v2RowTop"></div>
           <div class="v2-walkway">
@@ -463,8 +563,13 @@
           <div class="v2-row-5" id="v2RowBottom"></div>
         </div>
 
-        <!-- Playoffs View -->
-        <div id="v2PlayoffsView" hidden style="flex:1;min-height:0;display:none;grid-template-rows:1fr 1fr auto;gap:10px;"></div>
+        <!-- Mode 2: Cross-Table Matrix -->
+        <div id="v2MatrixView" hidden style="flex:1;min-height:0;">
+          <table class="v2-matrix-table tabular" id="v2MatrixTable"></table>
+        </div>
+
+        <!-- Mode 3: Playoffs View -->
+        <div id="v2PlayoffsView" hidden style="flex:1;min-height:0;display:none;grid-template-rows:1fr 1fr;gap:10px;"></div>
 
         <div class="next-strip" id="court10Footer">
           <div class="truncate"><strong>พักซ้อมสนาม&nbsp;10:</strong> <span id="v2ByeText">—</span></div>
@@ -477,7 +582,7 @@
         <div class="right-split">
           <div style="display:flex;flex-direction:column;min-height:0;">
             <div class="col-header">
-              <h2>ตารางอันดับคะแนนสะสม</h2>
+              <h2 class="truncate">ตารางอันดับคะแนนสะสม</h2>
               <span class="badge-chip teal" id="v2CutlineChip">★ เส้นตัด #4: 0&nbsp;แต้ม</span>
             </div>
             <div style="flex:1;min-height:0;">
@@ -511,7 +616,7 @@
       <div style="display:flex;align-items:center;gap:10px;min-width:0;">
         <span class="badge-chip amber">ประกาศโต๊ะกลาง</span>
         <p class="truncate" style="font-size:clamp(0.80rem,0.90vw,1.12rem);font-weight:500;" id="v2FooterNotice">
-          กัปตันทีมรอบถัดไปกรุณาส่งใบรายชื่อล่วงหน้า 10&nbsp;นาทีที่โต๊ะกลาง · แตะที่การ์ดสนาม 1–9 เพื่อบันทึกคะแนนด่วนค่ะ
+          กดปุ่มเลข 1–3 บนคีย์บอร์ดเพื่อสลับหน้าจอ · กดปุ่ม / เพื่อค้นหาทีมด่วน · แตะการ์ดสนาม 1–9 เพื่อลงคะแนนค่ะ
         </p>
       </div>
       <button type="button" class="qr-v2-btn" id="btnZoomQr" title="คลิกเพื่อขยายคิวอาร์โค้ดขนาดใหญ่กลางจอ">
@@ -618,6 +723,7 @@
 
     const CATEGORIES = [{ key: 'wd', label: 'หญิงคู่' }, { key: 'xd', label: 'คู่ผสม' }, { key: 'md', label: 'ชายคู่' }];
     const ZONES = ['โซน A', 'โซน B', 'โซน C'];
+    const MODES = ['courts', 'matrix', 'playoffs'];
     const STORAGE_KEY = 'bni_badminton_cup_2027_v1';
     const liveChannel = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('bni_badminton_cup_2027_live') : null;
 
@@ -646,7 +752,7 @@
     let autoRotate = false, rotateTimer = null;
 
     const THEMES = ['light', 'dark', 'spruce'];
-    const THEME_LABELS = { light: '🎨 สว่าง', dark: '🎨 มืด', spruce: '🎨 คอร์ตเขียว' };
+    const THEME_LABELS = { light: '🎨 สว่าง', dark: '🎨 มืด', spruce: '🎨 เขียว' };
     const THEME_HEX = { light: '#f7f8fa', dark: '#090a0f', spruce: '#071e17' };
 
     function readState() {
@@ -654,6 +760,7 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         const merged = raw ? Object.assign(defaultState(), JSON.parse(raw)) : defaultState();
         if (merged.teams) Object.keys(merged.teams).forEach(k => { merged.teams[k] = cleanTeamName(merged.teams[k], k); });
+        merged.tvAnnouncement = cleanText(merged.tvAnnouncement);
         return merged;
       } catch (e) { return defaultState(); }
     }
@@ -665,10 +772,11 @@
 
     function getUrlParams() {
       const sp = new URLSearchParams(window.location.search);
+      const rawMode = sp.get('mode');
       return {
         slot: sp.get('slot') || state.tvPinSlot || 'auto',
         q: sp.get('q') || '',
-        mode: sp.get('mode') === 'playoffs' ? 'playoffs' : 'courts',
+        mode: MODES.includes(rawMode) ? rawMode : 'courts',
         theme: THEMES.includes(sp.get('theme')) ? sp.get('theme') : (localStorage.getItem('friendship_tv10_theme') || 'light')
       };
     }
@@ -680,7 +788,7 @@
         const sp = new URLSearchParams(window.location.search);
         sp.set('slot', next.slot);
         if (next.q) sp.set('q', next.q); else sp.delete('q');
-        if (next.mode === 'playoffs') sp.set('mode', 'playoffs'); else sp.delete('mode');
+        if (next.mode !== 'courts') sp.set('mode', next.mode); else sp.delete('mode');
         sp.set('theme', next.theme);
         const url = `${window.location.pathname}?${sp.toString()}`;
         if (push) window.history.pushState(null, '', url);
@@ -727,7 +835,8 @@
         return [...ids].sort((a, b) => { const da = stats[a].pf - stats[a].pa, db2 = stats[b].pf - stats[b].pa; if (db2 !== da) return db2 - da; if (stats[b].pf !== stats[a].pf) return stats[b].pf - stats[a].pf; return a - b; });
       }
       const ordered = groupByValue(Object.keys(stats).map(Number), id => stats[id].wins).flatMap(b => resolveGroup(b.items));
-      return ordered.map((id, i) => ({ rank: i + 1, ...stats[id], diff: stats[id].pf - stats[id].pa }));
+      const standings = ordered.map((id, i) => ({ rank: i + 1, ...stats[id], diff: stats[id].pf - stats[id].pa }));
+      return { standings, getDirect };
     }
 
     function evalPo(k, tA, tB) {
@@ -735,7 +844,7 @@
       let wA = 0, wB = 0;
       CATEGORIES.forEach(c => { const sc = rec[c.key] || { p1: '', p2: '' }, p = parseScore(sc.p1, sc.p2); if (p) { if (p.nA > p.nB) wA++; else wB++; } });
       let win = null, lose = null;
-      if (wA >= 2 && wA > wB) { win = tA; lose = tB; } else if (wB >= 2 && wB > wA) { win = tB; lose = tA; }
+      if (wA >= 2 && wA > wB) { win = tA; lose = tB; } else if (wB >= 2 && wB > wA) { winner_tmp: null; win = tB; lose = tA; }
       return { wA, wB, win, lose };
     }
 
@@ -755,18 +864,34 @@
       const searchInp = document.getElementById('courtSearchInput');
       if (document.activeElement !== searchInp) searchInp.value = p.q;
 
-      const poBtn = document.getElementById('btnTogglePlayoffs');
-      const isPo = p.mode === 'playoffs';
-      poBtn.setAttribute('aria-pressed', String(isPo));
-      poBtn.textContent = isPo ? '▦ ผังสนาม 2×5' : '★ สายชิงแชมป์';
+      document.querySelectorAll('#modeTablist [data-mode]').forEach(btn => {
+        const on = btn.dataset.mode === p.mode;
+        btn.setAttribute('aria-selected', String(on));
+        btn.setAttribute('tabindex', on ? '0' : '-1');
+      });
 
       renderMissionControl();
     }
 
+    const modeTabs = Array.from(document.querySelectorAll('#modeTablist [data-mode]'));
+    modeTabs.forEach((btn, idx) => {
+      btn.addEventListener('click', () => updateUrlParams({ mode: btn.dataset.mode }, true));
+      btn.addEventListener('keydown', (ev) => {
+        let ni = null;
+        if (ev.key === 'ArrowRight') ni = (idx + 1) % modeTabs.length;
+        else if (ev.key === 'ArrowLeft') ni = (idx - 1 + modeTabs.length) % modeTabs.length;
+        if (ni !== null) {
+          ev.preventDefault();
+          modeTabs[ni].focus();
+          updateUrlParams({ mode: modeTabs[ni].dataset.mode }, true);
+        }
+      });
+    });
+
     function renderMissionControl() {
       const p = getUrlParams();
       const schedule = FIXTURE_SCHEDULES[state.teamCount] || FIXTURE_SCHEDULES[8];
-      const standings = computeStandings();
+      const { standings, getDirect } = computeStandings();
       const entered = standings.reduce((acc, s) => acc + s.wins, 0);
       const totalMatches = (state.teamCount * (state.teamCount - 1) / 2) * 3;
       const maxWinsPossible = Math.max(1, (state.teamCount - 1) * 3);
@@ -785,14 +910,15 @@
 
       document.title = p.mode === 'playoffs'
         ? `สายชิงแชมป์ — Friendship Badminton Cup 2027`
-        : `รอบที่ ${numFmt.format(slotObj.slot)} (${slotObj.time}) — Friendship Badminton Cup 2027`;
+        : (p.mode === 'matrix'
+            ? `ตารางไขว้พบกันหมด — Friendship Badminton Cup 2027`
+            : `รอบที่ ${numFmt.format(slotObj.slot)} (${slotObj.time}) — Friendship Badminton Cup 2027`);
 
-      // Rail 1: Timeline Listbox
       const railEl = document.getElementById('slotTimelineRail');
       railEl.innerHTML = '';
       schedule.forEach((sl, idx) => {
         const pr = slotProgress(sl), ratio = pr.total > 0 ? (pr.done / pr.total) : 0;
-        const isSelected = p.mode !== 'playoffs' && idx === activeIdx;
+        const isSelected = p.mode === 'courts' && idx === activeIdx;
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'slot-rail-btn';
@@ -830,27 +956,38 @@
       const byeStr = slotObj.byes.length ? slotObj.byes.map(id => shortTeam(id)).join(', ') : 'ลงสนามครบทุกทีม';
       const nextStr = nextSlot ? `รอบ ${numFmt.format(nextSlot.slot)} (${nextSlot.time}): ` + nextSlot.ties.map(([x, y]) => `${shortTeam(x)} พบ ${shortTeam(y)}`).join(' · ') : 'เข้าสู่รอบรองชนะเลิศ (4 ทีมนำ)';
 
-      // Rail 2: True Interactive 2x5 Court Floor OR Playoffs
       const wrap2x5 = document.getElementById('v2Courts2x5');
+      const matView = document.getElementById('v2MatrixView');
       const poEl = document.getElementById('v2PlayoffsView');
-      const flipBtn = document.getElementById('btnFlipRow2');
+      const courtTools = document.getElementById('centerCourtTools');
 
       if (p.mode === 'playoffs') {
         document.getElementById('centerPanelHeading').textContent = 'สายตัดเชือก 4 ทีมสูงสุด';
         document.getElementById('activeSlotWindowChip').textContent = 'ชนะ 2 ใน 3 ประเภท';
-        flipBtn.hidden = true;
+        courtTools.hidden = true;
         wrap2x5.hidden = true;
+        matView.hidden = true;
         poEl.hidden = false;
         poEl.style.display = 'grid';
         renderPlayoffsCenter(standings);
+      } else if (p.mode === 'matrix') {
+        document.getElementById('centerPanelHeading').textContent = 'ตารางไขว้ผลการพบกันหมดทุกทีม';
+        document.getElementById('activeSlotWindowChip').textContent = `${numFmt.format(entered)} / ${numFmt.format(totalMatches)} คู่`;
+        courtTools.hidden = true;
+        wrap2x5.hidden = true;
+        poEl.hidden = true;
+        poEl.style.display = 'none';
+        matView.hidden = false;
+        renderCenterMatrix(schedule, getDirect, standings);
       } else {
         poEl.hidden = true;
         poEl.style.display = 'none';
-        flipBtn.hidden = false;
+        matView.hidden = true;
+        courtTools.hidden = false;
         wrap2x5.hidden = false;
-        document.getElementById('centerPanelHeading').textContent = `ผังสนาม 2×5 รอบที่ ${numFmt.format(slotObj.slot)} (แตะสนามเพื่อกรอกแต้ม)`;
+        document.getElementById('centerPanelHeading').textContent = `ผังสนาม 2×5 รอบที่ ${numFmt.format(slotObj.slot)}`;
         document.getElementById('activeSlotWindowChip').textContent = slotObj.time;
-        flipBtn.textContent = state.row2Snake ? 'แถวล่าง: 10 ← 6' : 'แถวล่าง: 6 → 10';
+        document.getElementById('btnFlipRow2').textContent = state.row2Snake ? '10 ← 6' : '6 → 10';
 
         const qLower = p.q.trim().toLowerCase();
         const courtMap = {};
@@ -917,7 +1054,6 @@
       document.getElementById('v2ByeText').textContent = byeStr;
       document.getElementById('v2NextText').textContent = nextStr;
 
-      // Rail 3 Top: Standings (Zero T-codes!)
       const r4 = standings[3];
       document.getElementById('v2CutlineChip').textContent = `★ เส้นตัด #4: ${numFmt.format(r4 ? r4.wins : 0)} แต้ม`;
       const stBody = document.getElementById('v2StandingsBody');
@@ -943,7 +1079,6 @@
         stBody.appendChild(tr);
       });
 
-      // Rail 3 Bottom: Completed Matches Feed
       const completedItems = [];
       schedule.forEach(sl => {
         sl.ties.forEach(([a, b], zIdx) => {
@@ -957,7 +1092,7 @@
       document.getElementById('feedCountChip').textContent = `${numFmt.format(completedItems.length)} รายการ`;
       const feedEl = document.getElementById('v2ActivityFeed');
       if (completedItems.length === 0) {
-        feedEl.innerHTML = `<div style="color:var(--fg-muted);font-size:0.78rem;padding:8px 4px;">ยังไม่มีผลแมตช์ที่บันทึก — แตะการ์ดสนามตรงกลางหรือกดปุ่ม ▶ จำลอง +1 คู่ ได้เลยค่ะ</div>`;
+        feedEl.innerHTML = `<div style="color:var(--fg-muted);font-size:0.78rem;padding:8px 4px;">ยังไม่มีผลแมตช์ที่บันทึก — แตะการ์ดสนามตรงกลางหรือกดปุ่ม ▶ +1 คู่ ได้เลยค่ะ</div>`;
       } else {
         feedEl.innerHTML = completedItems.map(it => `
           <div class="feed-row">
@@ -968,13 +1103,39 @@
       }
 
       const custom = cleanText(state.tvAnnouncement);
-      document.getElementById('v2FooterNotice').textContent = custom || 'กัปตันทีมรอบถัดไปกรุณาส่งใบรายชื่อล่วงหน้า 10 นาทีที่โต๊ะกลาง · แตะที่การ์ดสนาม 1–9 เพื่อบันทึกคะแนนด่วนค่ะ';
+      document.getElementById('v2FooterNotice').textContent = custom || 'กดปุ่มเลข 1–3 บนคีย์บอร์ดเพื่อสลับหน้าจอ · กดปุ่ม / เพื่อค้นหาทีมด่วน · แตะการ์ดสนาม 1–9 เพื่อลงคะแนนค่ะ';
 
       const qrUrl = (state.publicUrl || 'https://one2joe.github.io/badminton-cup/').trim();
       const smallSrc = 'https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=4&data=' + encodeURIComponent(qrUrl);
       const largeSrc = 'https://api.qrserver.com/v1/create-qr-code/?size=360x360&margin=8&data=' + encodeURIComponent(qrUrl);
       const qrImg = document.getElementById('v2QrImg');
       if (qrImg.dataset.lastSrc !== smallSrc) { qrImg.dataset.lastSrc = smallSrc; qrImg.src = smallSrc; document.getElementById('v2QrLargeImg').src = largeSrc; document.getElementById('qrUrlText').textContent = qrUrl; }
+    }
+
+    function renderCenterMatrix(schedule, getDirect, standings) {
+      const n = state.teamCount, slotMap = {}, winsMap = {};
+      schedule.forEach(sl => sl.ties.forEach(([a, b]) => { slotMap[`${a}_${b}`] = sl.slot; slotMap[`${b}_${a}`] = sl.slot; }));
+      standings.forEach(s => { winsMap[s.id] = s.wins; });
+      let h = '<thead><tr><th scope="col" style="width:17%;text-align:left;padding-left:8px;">ทีม</th>';
+      for (let j = 1; j <= n; j++) h += `<th scope="col">${escapeHtml(shortTeam(j))}</th>`;
+      h += '<th scope="col" style="width:10%;">รวม</th></tr></thead><tbody>';
+      for (let i = 1; i <= n; i++) {
+        h += `<tr><th scope="row">${escapeHtml(shortTeam(i))}</th>`;
+        for (let j = 1; j <= n; j++) {
+          if (i === j) { h += '<td style="color:var(--fg-muted);">—</td>'; continue; }
+          const d = getDirect(i, j);
+          if (d && d.valid > 0) {
+            const win = d.wA > d.wB;
+            h += `<td class="mono" style="font-weight:${win ? '700' : '500'};color:${win ? 'var(--cb-teal)' : 'var(--fg-muted)'};">${numFmt.format(d.wA)}–${numFmt.format(d.wB)}</td>`;
+          } else {
+            const sl = slotMap[`${i}_${j}`];
+            h += `<td style="color:var(--fg-muted);font-size:0.84em;">${sl ? 'ร.' + numFmt.format(sl) : '—'}</td>`;
+          }
+        }
+        h += `<td class="mono" style="font-weight:700;">${numFmt.format(winsMap[i] || 0)}</td></tr>`;
+      }
+      h += '</tbody>';
+      document.getElementById('v2MatrixTable').innerHTML = h;
     }
 
     function renderPlayoffsCenter(standings) {
@@ -988,25 +1149,25 @@
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;min-height:0;">
           <div class="court-action-card" style="cursor:default;">
             <div class="cac-head"><span>รอบรองชนะเลิศ คู่ 1 (#1 พบ #4)</span><span>สนาม 1–3</span></div>
-            <div style="font-size:1.05rem;font-weight:700;display:flex;justify-content:space-between;"><span class="truncate">${escapeHtml(s1.name)}</span><span class="mono" style="color:var(--cb-cobalt);">${sf1.wA}:${sf1.wB}</span><span class="truncate">${escapeHtml(s4.name)}</span></div>
+            <div style="font-size:1.05rem;font-weight:700;display:flex;justify-content:space-between;gap:8px;"><span class="truncate">${escapeHtml(s1.name)}</span><span class="mono" style="color:var(--cb-cobalt);">${sf1.wA}:${sf1.wB}</span><span class="truncate">${escapeHtml(s4.name)}</span></div>
             <div class="cac-head"><span>ชนะ 2 ใน 3 ประเภท</span></div>
           </div>
           <div class="court-action-card" style="cursor:default;">
             <div class="cac-head"><span>รอบรองชนะเลิศ คู่ 2 (#2 พบ #3)</span><span>สนาม 4–6</span></div>
-            <div style="font-size:1.05rem;font-weight:700;display:flex;justify-content:space-between;"><span class="truncate">${escapeHtml(s2.name)}</span><span class="mono" style="color:var(--cb-cobalt);">${sf2.wA}:${sf2.wB}</span><span class="truncate">${escapeHtml(s3.name)}</span></div>
+            <div style="font-size:1.05rem;font-weight:700;display:flex;justify-content:space-between;gap:8px;"><span class="truncate">${escapeHtml(s2.name)}</span><span class="mono" style="color:var(--cb-cobalt);">${sf2.wA}:${sf2.wB}</span><span class="truncate">${escapeHtml(s3.name)}</span></div>
             <div class="cac-head"><span>ชนะ 2 ใน 3 ประเภท</span></div>
           </div>
         </div>
         <div style="display:grid;grid-template-columns:1.2fr 0.8fr;gap:8px;min-height:0;">
           <div class="court-action-card is-done" style="cursor:default;">
             <div class="cac-head"><span>★ รอบชิงชนะเลิศ</span><span>คอร์ตกลาง · เรียงทีละประเภท</span></div>
-            <div style="font-size:1.25rem;font-weight:700;display:flex;justify-content:space-between;align-items:center;"><span class="truncate">${escapeHtml(fA.name)}</span><span class="mono">${fin.wA} : ${fin.wB}</span><span class="truncate">${escapeHtml(fB.name)}</span></div>
-            <div class="cac-head"><span>🏆 แชมป์ 2027: <strong>${escapeHtml(fin.win ? fin.win.name : 'รอผลการแข่งขัน…')}</strong></span></div>
+            <div style="font-size:1.22rem;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:8px;"><span class="truncate">${escapeHtml(fA.name)}</span><span class="mono">${fin.wA} : ${fin.wB}</span><span class="truncate">${escapeHtml(fB.name)}</span></div>
+            <div class="cac-head"><span class="truncate">🏆 แชมป์ 2027: <strong>${escapeHtml(fin.win ? fin.win.name : 'รอผลการแข่งขัน…')}</strong></span></div>
           </div>
           <div class="court-action-card" style="cursor:default;">
-            <div class="cac-head"><span>คู่ชิงอันดับ 3</span><span>คอร์ตข้างเคียง</span></div>
-            <div style="font-size:1rem;font-weight:700;display:flex;justify-content:space-between;"><span class="truncate">${escapeHtml(tA.name)}</span><span class="mono">${trd.wA}:${trd.wB}</span><span class="truncate">${escapeHtml(tB.name)}</span></div>
-            <div class="cac-head"><span>อันดับ 3: <strong>${escapeHtml(trd.win ? trd.win.name : '—')}</strong></span></div>
+            <div class="cac-head"><span>คู่ชิงอันดับ 3</span><span>สนามข้างเคียง</span></div>
+            <div style="font-size:1rem;font-weight:700;display:flex;justify-content:space-between;gap:8px;"><span class="truncate">${escapeHtml(tA.name)}</span><span class="mono">${trd.wA}:${trd.wB}</span><span class="truncate">${escapeHtml(tB.name)}</span></div>
+            <div class="cac-head"><span class="truncate">อันดับ 3: <strong>${escapeHtml(trd.win ? trd.win.name : '—')}</strong></span></div>
           </div>
         </div>
       `;
@@ -1014,7 +1175,6 @@
 
     document.getElementById('btnFlipRow2').addEventListener('click', () => { state.row2Snake = !state.row2Snake; saveState(); renderMissionControl(); });
 
-    /* Step-by-Step Progressive Simulator WITH 5-Second Undo! */
     document.getElementById('btnStepSim').addEventListener('click', () => {
       const backup = JSON.stringify(state);
       const schedule = FIXTURE_SCHEDULES[state.teamCount] || FIXTURE_SCHEDULES[8];
@@ -1024,14 +1184,15 @@
           const aWin = Math.random() >= 0.45, lose = 11 + Math.floor(Math.random() * 9);
           state.scores[k][c.key] = (a < b ? aWin : !aWin) ? { p1: '21', p2: String(lose) } : { p1: String(lose), p2: '21' };
           state.tvPinSlot = 'auto'; saveState();
-          updateUrlParams({ slot: 'auto', mode: 'courts' }, false);
+          updateUrlParams({ slot: 'auto', mode: getUrlParams().mode === 'playoffs' ? 'courts' : getUrlParams().mode }, false);
           const sc = getCatScore(a, b, c.key);
           showToast(`รอบ ${sl.slot} (${c.label}): ${shortTeam(a)} ${sc.sA}–${sc.sB} ${shortTeam(b)}`, backup);
           return;
         }
       }
       if (!state.playoffs) state.playoffs = { sf1: {}, sf2: {}, final: {}, third: {} };
-      const [s1, s2, s3, s4] = computeStandings();
+      const { standings } = computeStandings();
+      const [s1, s2, s3, s4] = standings;
       const stages = [
         { key: 'sf1', label: 'รอบรองฯ คู่ 1', teams: () => [s1, s4] },
         { key: 'sf2', label: 'รอบรองฯ คู่ 2', teams: () => [s2, s3] },
@@ -1065,22 +1226,21 @@
       showToast('รีเซ็ตผลการแข่งขันเป็น 0–0 แล้ว', backup);
     });
 
-    /* Auto-Rotate Toggle */
     document.getElementById('btnAutoRotate').addEventListener('click', (ev) => {
       autoRotate = !autoRotate;
       ev.currentTarget.setAttribute('aria-pressed', String(autoRotate));
-      ev.currentTarget.textContent = autoRotate ? '⟳ เปิด (12 วิ)' : '⟳ ปิด';
+      ev.currentTarget.textContent = autoRotate ? '⟳ 12 วิ' : '⟳ ปิด';
       clearInterval(rotateTimer);
       if (autoRotate) {
         rotateTimer = setInterval(() => {
           if (sheetDialog.open || qrModal.open) return;
-          const nextMode = getUrlParams().mode === 'courts' ? 'playoffs' : 'courts';
+          const cur = getUrlParams().mode;
+          const nextMode = MODES[(MODES.indexOf(cur) + 1) % MODES.length];
           updateUrlParams({ mode: nextMode }, false);
         }, 12000);
       }
     });
 
-    /* Single-Court Score Sheet Dialog (Zero T-codes!) */
     const sheetDialog = document.getElementById('courtScoreDialog'), qrModal = document.getElementById('qrModal');
     const inpA = document.getElementById('sheetInputA'), inpB = document.getElementById('sheetInputB');
 
@@ -1143,15 +1303,23 @@
     const searchInputEl = document.getElementById('courtSearchInput');
     searchInputEl.addEventListener('input', () => updateUrlParams({ q: searchInputEl.value, mode: 'courts' }, false));
 
+    /* KEYBOARD 1-3 VIEW SWITCHING + `/` SEARCH (SUPPORTS BOTH ENGLISH & THAI LAYOUTS!) */
     window.addEventListener('keydown', (ev) => {
-      if (ev.key === '/' && document.activeElement !== searchInputEl && !sheetDialog.open && !qrModal.open) {
-        ev.preventDefault(); searchInputEl.focus();
+      if (sheetDialog.open || qrModal.open) return;
+      if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
+      if (['INPUT', 'SELECT', 'TEXTAREA'].includes(ev.target.tagName)) {
+        if (ev.key === 'Escape') ev.target.blur();
+        return;
       }
-    });
-
-    document.getElementById('btnTogglePlayoffs').addEventListener('click', () => {
-      const nextMode = getUrlParams().mode === 'playoffs' ? 'courts' : 'playoffs';
-      updateUrlParams({ mode: nextMode }, true);
+      if (ev.key === '/') {
+        ev.preventDefault();
+        updateUrlParams({ mode: 'courts' }, false);
+        searchInputEl.focus();
+        return;
+      }
+      if (ev.key === '1' || ev.code === 'Digit1' || ev.code === 'Numpad1') updateUrlParams({ mode: 'courts' }, true);
+      else if (ev.key === '2' || ev.code === 'Digit2' || ev.code === 'Numpad2') updateUrlParams({ mode: 'matrix' }, true);
+      else if (ev.key === '3' || ev.code === 'Digit3' || ev.code === 'Numpad3') updateUrlParams({ mode: 'playoffs' }, true);
     });
 
     document.getElementById('btnThemeSwitch').addEventListener('click', () => {
@@ -1159,13 +1327,12 @@
       updateUrlParams({ theme: THEMES[(THEMES.indexOf(cur) + 1) % THEMES.length] }, false);
     });
 
-    /* F11-Aware Fullscreen */
     const btnFull = document.getElementById('btnFull');
     function isApiFs() { return Boolean(document.fullscreenElement || document.webkitFullscreenElement); }
     function isF11Fs() { return !isApiFs() && Math.abs(window.innerWidth - window.screen.width) <= 6 && Math.abs(window.innerHeight - window.screen.height) <= 6; }
     function syncFsBtn() {
       if (isApiFs()) { btnFull.textContent = '✕ ย่อจอ'; btnFull.classList.add('active-on'); }
-      else if (isF11Fs()) { btnFull.textContent = '⛶ เต็มจอ (F11)'; btnFull.classList.add('active-on'); }
+      else if (isF11Fs()) { btnFull.textContent = '⛶ F11'; btnFull.classList.add('active-on'); }
       else { btnFull.textContent = '⛶ เต็มจอ'; btnFull.classList.remove('active-on'); }
     }
     btnFull.addEventListener('click', async () => {
