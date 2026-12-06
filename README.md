@@ -8,6 +8,7 @@
 
 ## เว็บแอป แดชบอร์ดทีวี 65" และสื่อประชาสัมพันธ์
 
+- [`tv-vercel.html`](./tv-vercel.html) — หน้าแดชบอร์ดจอทีวี 65" รุ่น **Vercel Web Interface Guidelines (Geist Architecture + URL Deep-Link + ⌘K Console)** ผูกสถานะทุกมุมมองไว้ใน URL (`?view=&slot=&chapter=&theme=`), รองรับ WAI-ARIA Roving Tabindex, ฟอร์มบันทึกแต้มด่วน `⌘K` พร้อมตรวจค่าผิดพลาดและปุ่มเลิกทำ (Undo 5 วินาที), จัดรูปแบบตัวเลข/เวลาด้วย `Intl.*` และปลอด CLS 100%
 - [`tv-promax.html`](./tv-promax.html) — หน้าแดชบอร์ดจอทีวี 65" รุ่น **UI/UX Pro Max (Design System + WCAG 2.2 AAA + Chapter Inspector)** ระบบ Token 10 ระดับ ปุ่มสัมผัส 48px ปรับซูมระยะมองไกลได้ 3 ระดับ สลับโหมดความคมชัดสูงพิเศษ (AAA High-Contrast) และคลิกชื่อแชพเตอร์เพื่อเปิดลิ้นชักดูสถิติแยกประเภท (WD/XD/MD) พร้อมคิวแข่งทั้งวันได้ทันที
 - [`tv-impeccable.html`](./tv-impeccable.html) — หน้าแดชบอร์ดจอทีวี 65" รุ่น **Impeccable Out-of-Distribution Craft (Championship Court Mat & Round Timer)** โลกทัศน์พื้นคอร์ตแบดมินตันสากลสีเขียวเข้มตัดเส้นชอล์กขาวงาช้าง มาพร้อม **นาฬิกานับถอยหลังประจำรอบ 30 นาที / วอร์ม 3 นาที + เสียงกริ่งสนาม** สลับโทนคอร์ตเขียวและงาช้างสว่างได้
 - [`tv-emil.html`](./tv-emil.html) — หน้าแดชบอร์ดจอทีวี 65" รุ่น **Emil Design Engineering** (ทาบสลับสีด้วย `clip-path` สองชั้น, แจ้งเตือนสกอร์สดแบบ Sonner Stacked Toasts, เลื่อนสลับอันดับด้วย GPU FLIP `translateY`, ตัวเลขเปลี่ยนด้วย Blur Bridge, Origin-Aware Popover และคีย์ลัด `1–3` แบบไร้ดีเลย์)
