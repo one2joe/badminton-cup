@@ -8,7 +8,8 @@
 
 ## เว็บแอป แดชบอร์ดทีวี 65" และสื่อประชาสัมพันธ์
 
-- [`tv.html`](./tv.html) — หน้าแดชบอร์ดแสดงผลสดสำหรับจอทีวี 65" ประจำสนาม (16:9 Full HD / 4K ไม่ต้องเลื่อนจอ ซิงก์คะแนนและข้อความประกาศแบบเรียลไทม์จาก `index.html`)
+- [`tv-craft.html`](./tv-craft.html) — หน้าแดชบอร์ดจอทีวี 65" รุ่น **Dashboard UI Craft** (โครงสร้าง 12-Column Grid, KPI Hero 3-Second Scannability, Semantic Color Tokens 60-30-10 และสลับโหมดมืด/สว่างได้)
+- [`tv.html`](./tv.html) — หน้าแดชบอร์ดจอทีวี 65" รุ่น **Arena Broadcast** (โทนถ่ายทอดสดกีฬา ซิงก์คะแนนสดตัวเดียวกันจาก `index.html`)
 - [`index.html`](./index.html) — เว็บแอปโต๊ะควบคุมกลางและตารางคะแนนสดบนมือถือ กรอกผลรายคอร์ต คำนวณ Tie-Break 4 ขั้นตอน รีโมตสั่งจอทีวี 65" ป้ายพิมพ์ QR Code และคัดลอกสรุปผลส่ง LINE
 - [`poster/poster-v2.html`](./poster/poster-v2.html) — ต้นฉบับโปสเตอร์ประชาสัมพันธ์ V2 (โทนสนามสว่าง ครบ 4 จังหวัดและมติไฟนอลล่าสุด)
 - [`poster/bni-badminton-cup-2027-poster.png`](./poster/bni-badminton-cup-2027-poster.png) — ภาพโปสเตอร์ประชาสัมพันธ์ V1 (ขนาด 2160 × 2880 px เรนเดอร์จาก [`poster/poster.html`](./poster/poster.html))
