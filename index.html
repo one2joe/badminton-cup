@@ -554,7 +554,8 @@
           <p class="hero-slogan">Different Chapters, One BNI Family. ต่างแชพเตอร์ แต่เป็นครอบครัว BNI เดียวกัน ❤️</p>
         </div>
         <div class="hero-actions">
-          <a class="poster-btn" href="./poster/poster-v2.html" target="_blank" rel="noopener">🖼️ โปสเตอร์ V2 (โทนสนามสว่าง)</a>
+          <a class="poster-btn" href="./tv.html" target="_blank" rel="noopener">📺 เปิดจอทีวีสนาม 65"</a>
+          <a class="poster-btn outline" href="./poster/poster-v2.html" target="_blank" rel="noopener">🖼️ โปสเตอร์ V2</a>
           <a class="poster-btn outline" href="./poster/bni-badminton-cup-2027-poster.png" target="_blank" rel="noopener">โปสเตอร์ V1</a>
         </div>
       </div>
@@ -586,6 +587,7 @@
       </div>
       <div class="toolbar-group">
         <button class="action-btn soft" id="btnToggleTeams">✏️ ตั้งชื่อแชพเตอร์ (T1–T8)</button>
+        <button class="action-btn" id="btnToggleTvCtrl">📺 ควบคุมจอทีวี 65"</button>
         <button class="action-btn" id="btnToggleQr">📱 QR Code หน้างาน</button>
         <button class="action-btn" id="btnExportJson">💾 สำรองผลคะแนน</button>
         <label class="action-btn" style="cursor:pointer;">
@@ -594,6 +596,45 @@
         </label>
       </div>
     </div>
+
+    <!-- Collapsible TV 65" Remote Control -->
+    <section class="card" id="tvCtrlCard" style="display:none;">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">รีโมตควบคุมหน้าจอทีวี 65" ประจำสนาม (อัปเดตขึ้นจอทันที)</h2>
+          <p class="card-sub">เปิดหน้าจอ <a href="./tv.html" target="_blank" rel="noopener" style="color:var(--bni-red);font-weight:700;">tv.html</a> ลากไปวางบนจอทีวีที่ต่อสาย HDMI แล้วกด F11 เต็มจอ คะแนนและประกาศจากหน้านี้จะซิงก์ขึ้นทีวีแบบเรียลไทม์ทันที</p>
+        </div>
+        <button class="action-btn" id="btnCloseTvCtrl">ปิดหน้าต่างนี้</button>
+      </div>
+      <div class="calc-grid" style="margin-bottom:12px;">
+        <div class="field">
+          <label for="tvSlotSelect">รอบแข่งขันที่แสดงบนจอทีวี</label>
+          <select id="tvSlotSelect" class="team-select" style="width:100%;min-height:44px;">
+            <option value="auto">อัตโนมัติ (เกาะติดรอบที่กำลังแข่งขัน)</option>
+            <option value="1">ล็อกแสดง รอบเวลาที่ 1</option>
+            <option value="2">ล็อกแสดง รอบเวลาที่ 2</option>
+            <option value="3">ล็อกแสดง รอบเวลาที่ 3</option>
+            <option value="4">ล็อกแสดง รอบเวลาที่ 4</option>
+            <option value="5">ล็อกแสดง รอบเวลาที่ 5</option>
+            <option value="6">ล็อกแสดง รอบเวลาที่ 6</option>
+            <option value="7">ล็อกแสดง รอบเวลาที่ 7</option>
+            <option value="8">ล็อกแสดง รอบเวลาที่ 8</option>
+            <option value="9">ล็อกแสดง รอบเวลาที่ 9</option>
+            <option value="10">ล็อกแสดง รอบเวลาที่ 10</option>
+          </select>
+        </div>
+        <div class="field" style="grid-column: span 2;">
+          <label for="tvTickerInput">ข้อความประกาศวิ่งด้านล่างจอทีวี 65"</label>
+          <input type="text" id="tvTickerInput" placeholder="พิมพ์ประกาศถึงนักกีฬา เช่น ขอเชิญกัปตันรอบถัดไปส่งใบรายชื่อที่โต๊ะกลางล่วงหน้า 10 นาทีค่ะ" />
+        </div>
+      </div>
+      <div class="toolbar-group">
+        <span style="font-size:0.84rem;font-weight:600;color:var(--slate-600);">ข้อความด่วน 1 แตะ:</span>
+        <button type="button" class="chip-btn tv-preset" data-msg="📣 ขอให้นักกีฬารอบถัดไปส่งใบรายชื่อที่โต๊ะกลางล่วงหน้า 10 นาที และเตรียมวอร์มอัปที่คอร์ต 10 ค่ะ">ส่งใบรายชื่อล่วงหน้า 10 นาที</button>
+        <button type="button" class="chip-btn tv-preset" data-msg="🍱 พักรับประทานอาหารกลางวันและ Networking 12.00–13.00 น. เริ่มแข่งขันรอบบ่ายเวลา 13.00 น. ค่ะ">ประกาศพักเที่ยง</button>
+        <button type="button" class="chip-btn tv-preset" data-msg="🏆 ขอเชิญสมาชิกทุกแชพเตอร์ร่วมเชียร์การแข่งขันรอบชิงชนะเลิศที่คอร์ตกลางค่ะ!">เชิญรุมเชียร์คู่ชิงแชมป์</button>
+      </div>
+    </section>
 
     <!-- Collapsible Team Name Assignment -->
     <section class="card" id="teamConfigCard" style="display:none;">
@@ -864,10 +905,60 @@
       }
     }
 
+    const tvChannel = typeof BroadcastChannel !== 'undefined'
+      ? new BroadcastChannel('bni_badminton_cup_2027_live')
+      : null;
+
     function saveState(msg) {
+      state.updatedAt = Date.now();
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      if (tvChannel) tvChannel.postMessage({ type: 'STATE_UPDATED', ts: state.updatedAt });
       if (msg) showToast(msg);
     }
+
+    window.addEventListener('storage', (ev) => {
+      if (ev.key === STORAGE_KEY && ev.newValue) {
+        try {
+          state = Object.assign(createDefaultState(), JSON.parse(ev.newValue));
+          renderAll();
+        } catch (err) {}
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const btnToggleTv = document.getElementById('btnToggleTvCtrl');
+      const btnCloseTv = document.getElementById('btnCloseTvCtrl');
+      const tvCard = document.getElementById('tvCtrlCard');
+      const tvSlotSel = document.getElementById('tvSlotSelect');
+      const tvTickerIn = document.getElementById('tvTickerInput');
+
+      if (btnToggleTv && tvCard) {
+        tvSlotSel.value = state.tvPinSlot || 'auto';
+        tvTickerIn.value = state.tvAnnouncement || '';
+
+        btnToggleTv.addEventListener('click', () => {
+          tvCard.style.display = tvCard.style.display === 'none' ? 'block' : 'none';
+        });
+        btnCloseTv.addEventListener('click', () => {
+          tvCard.style.display = 'none';
+        });
+        tvSlotSel.addEventListener('change', () => {
+          state.tvPinSlot = tvSlotSel.value;
+          saveState('อัปเดตรอบที่แสดงบนจอทีวีแล้ว');
+        });
+        tvTickerIn.addEventListener('input', () => {
+          state.tvAnnouncement = tvTickerIn.value;
+          saveState();
+        });
+        document.querySelectorAll('.tv-preset').forEach(btn => {
+          btn.addEventListener('click', () => {
+            tvTickerIn.value = btn.dataset.msg;
+            state.tvAnnouncement = btn.dataset.msg;
+            saveState('ส่งข้อความประกาศขึ้นจอทีวี 65" แล้ว');
+          });
+        });
+      }
+    });
 
     function showToast(text) {
       const el = document.getElementById('toastMsg');
