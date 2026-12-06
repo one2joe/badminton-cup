@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BNI Friendship Badminton Cup 2027 — ตารางแข่งขันและคะแนนสด</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bni-red: #CF2030;
+      --bni-red-dark: #9E1421;
+      --bni-red-soft: #FFF1F2;
+      --gold: #D97706;
+      --gold-soft: #FEF3C7;
+      --emerald: #059669;
+      --emerald-soft: #ECFDF5;
+      --slate-900: #0F172A;
+      --slate-800: #1E293B;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748B;
+      --slate-200: #E2E8F0;
+      --slate-100: #F1F5F9;
+      --slate-50: #F8FAFC;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.07);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Prompt', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--slate-50);
+      color: var(--slate-800);
+      line-height: 1.55;
+      padding-bottom: 48px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #161A26 0%, #2B1219 55%, var(--bni-red-dark) 100%);
+      color: #fff;
+      padding: 28px 20px 24px;
+      border-bottom: 4px solid var(--bni-red);
+    }
+    .container { max-width: 1120px; margin: 0 auto; }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .region-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      font-family: 'Plus Jakarta Sans', 'Prompt', sans-serif;
+      font-size: clamp(1.45rem, 3.5vw, 2.25rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .hero-slogan {
+      margin-top: 6px;
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 0.96rem;
+    }
+    .meta-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .meta-chip {
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 7px 13px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+    }
+    .poster-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 18px;
+      background: #fff;
+      color: var(--bni-red-dark);
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      border-radius: 12px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.15s ease;
+    }
+    .poster-btn:hover { transform: translateY(-1px); }
+
+    .nav-bar {
+      background: #fff;
+      border-bottom: 1px solid var(--slate-200);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: var(--shadow-sm);
+    }
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      padding: 8px 12px;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .tab-btn {
+      min-height: 46px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--slate-600);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 6px 8px;
+      transition: all 0.15s ease;
+    }
+    .tab-btn.active { background: var(--bni-red); color: #fff; }
+    .tab-btn:not(.active):hover { background: var(--slate-100); color: var(--slate-900); }
+
+    main.container { padding: 20px 16px 0; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .toolbar-card {
+      background: #fff;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .toolbar-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .seg-btn {
+      min-height: 44px;
+      padding: 0 16px;
+      border: 1px solid var(--slate-200);
+      background: var(--slate-50);
+      color: var(--slate-700);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .seg-btn.active { background: var(--slate-900); color: #fff; border-color: var(--slate-900); }
+    .action-btn {
+      min-height: 44px;
+      padding: 0 15px;
+      border-radius: 10px;
+      border: 1px solid var(--slate-200);
+      background: #fff;
+      color: var(--slate-800);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .action-btn.primary { background: var(--bni-red); color: #fff; border-color: var(--bni-red); }
+    .action-btn.soft { background: var(--bni-red-soft); color: var(--bni-red-dark); border-color: #FECDD3; }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .card-title { font-size: 1.12rem; font-weight: 700; color: var(--slate-900); }
+    .card-sub { font-size: 0.86rem; color: var(--slate-500); }
+
+    .guide-banner {
+      background: linear-gradient(90deg, #FFF1F2 0%, #FFFBEB 100%);
+      border: 1px solid #FECDD3;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table.standings { width: 100%; border-collapse: collapse; min-width: 680px; }
+    table.standings th, table.standings td {
+      padding: 12px 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--slate-200);
+      font-size: 0.92rem;
+    }
+    table.standings th {
+      background: var(--slate-100);
+      color: var(--slate-700);
+      font-weight: 600;
+      font-size: 0.82rem;
+      white-space: nowrap;
+    }
+    table.standings tr.qualified { background: #F0FDF4; }
+    .rank-badge {
+      display: inline-flex;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.86rem;
+      background: var(--slate-200);
+      color: var(--slate-700);
+    }
+    tr.qualified .rank-badge { background: var(--emerald); color: #fff; }
+    .pts-pill {
+      display: inline-block;
+      min-width: 40px;
+      text-align: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      background: var(--bni-red-soft);
+      color: var(--bni-red-dark);
+    }
+    .status-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+    }
+    .tie-note {
+      display: inline-block;
+      margin-left: 6px;
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: #92400E;
+      font-weight: 500;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .team-slot-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--slate-50);
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--slate-200);
+    }
+    .team-slot-label { font-weight: 700; color: var(--bni-red); min-width: 28px; font-size: 0.88rem; }
+    .team-select {
+      flex: 1;
+      min-height: 40px;
+      border: 1px solid var(--slate-200);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      background: #fff;
+    }
+
+    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .chip-btn {
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--slate-200);
+      background: #fff;
+      color: var(--slate-700);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .chip-btn.active { background: var(--bni-red); color: #fff; border-color: var(--bni-red); }
+
+    .slot-block { margin-bottom: 22px; }
+    .slot-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: var(--slate-900);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 12px 12px 0 0;
+    }
+    .bye-pill { background: rgba(255, 255, 255, 0.16); padding: 3px 10px; border-radius: 999px; font-size: 0.8rem; }
+    .ties-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 12px;
+      padding: 14px;
+      background: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      border-top: none;
+      border-radius: 0 0 12px 12px;
+    }
+    .tie-card {
+      background: #fff;
+      border-radius: 12px;
+      border: 1px solid var(--slate-200);
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .tie-card.completed { border-color: #6EE7B7; }
+    .tie-zone {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--slate-500);
+      margin-bottom: 8px;
+    }
+    .tie-teams {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 1rem;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px dashed var(--slate-200);
+    }
+    .tie-summary-score {
+      background: var(--slate-100);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      color: var(--bni-red-dark);
+    }
+    .cat-row {
+      display: grid;
+      grid-template-columns: 82px 1fr auto 1fr;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .cat-label { font-size: 0.8rem; font-weight: 600; color: var(--slate-600); }
+    .score-box { display: flex; align-items: center; gap: 4px; }
+    .score-input {
+      width: 54px;
+      min-height: 44px;
+      text-align: center;
+      border: 1px solid var(--slate-200);
+      border-radius: 8px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+    .score-input.win { background: var(--emerald-soft); border-color: var(--emerald); color: var(--emerald); }
+    .quick-21 {
+      min-height: 44px;
+      padding: 0 9px;
+      border: 1px solid var(--slate-200);
+      border-radius: 8px;
+      background: var(--slate-50);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--slate-600);
+      cursor: pointer;
+    }
+    .quick-21:hover { background: var(--bni-red-soft); color: var(--bni-red-dark); border-color: #FECDD3; }
+
+    .bracket-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .podium-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 16px; }
+    .podium-card { padding: 16px; border-radius: 12px; border: 1px solid var(--slate-200); background: var(--slate-50); text-align: center; }
+    .podium-card.champ { background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%); border-color: #F59E0B; }
+
+    .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .field label { display: block; font-size: 0.84rem; font-weight: 600; color: var(--slate-700); margin-bottom: 6px; }
+    .field input {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 12px;
+      border: 1px solid var(--slate-200);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    .kpi-box { padding: 16px; border-radius: 12px; background: var(--slate-50); border: 1px solid var(--slate-200); }
+    .kpi-box.highlight { background: var(--bni-red-soft); border-color: #FECDD3; }
+    .kpi-val { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.5rem; font-weight: 800; color: var(--slate-900); margin-top: 4px; }
+    .kpi-box.highlight .kpi-val { color: var(--bni-red-dark); }
+
+    .danger-zone {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px dashed var(--slate-200);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .danger-btn {
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 10px;
+      border: 1px solid #FCA5A5;
+      background: #FEF2F2;
+      color: #B91C1C;
+      font-family: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--slate-900);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 100;
+    }
+    .toast.show { opacity: 1; }
+
+    @media (max-width: 640px) {
+      .nav-tabs { grid-template-columns: repeat(2, 1fr); }
+      .cat-row { grid-template-columns: 70px 1fr auto 1fr; }
+      .score-input { width: 46px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="container">
+      <div class="hero-top">
+        <div>
+          <div class="region-pill">🏸 BNI UPPER NORTH • เชียงใหม่ • ลำพูน • ลำปาง • เชียงราย</div>
+          <h1>BNI FRIENDSHIP BADMINTON CUP 2027</h1>
+          <p class="hero-slogan">Different Chapters, One BNI Family. ต่างแชพเตอร์ แต่เป็นครอบครัว BNI เดียวกัน ❤️</p>
+        </div>
+        <a class="poster-btn" href="./poster/bni-badminton-cup-2027-poster.png" target="_blank" rel="noopener">🖼️ เปิดภาพโปสเตอร์ทางการ</a>
+      </div>
+      <div class="meta-chips">
+        <div class="meta-chip">📅 เสาร์ที่ 20 กุมภาพันธ์ 2570</div>
+        <div class="meta-chip">⏰ ลงทะเบียน 08.30 น. | แข่งขัน 09.00–18.00 น.</div>
+        <div class="meta-chip">📍 On Court Badminton (เหมาทั้ง 10 คอร์ต)</div>
+        <div class="meta-chip">📣 รับสมัครระดับแชพเตอร์ ถึง 31 ธ.ค. 2569</div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-bar" aria-label="เมนูหลัก">
+    <div class="nav-tabs">
+      <button class="tab-btn active" data-tab="standings">🏆 ตารางคะแนนสด</button>
+      <button class="tab-btn" data-tab="fixtures">🏸 ตารางแข่ง & กรอกผล</button>
+      <button class="tab-btn" data-tab="playoffs">🥇 รอบตัดเชือก 4 ทีม</button>
+      <button class="tab-btn" data-tab="rules">📋 กติกา & งบประมาณ</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="toolbar-card">
+      <div class="toolbar-group">
+        <span style="font-weight:700;font-size:0.9rem;">จำนวนทีมที่เข้าร่วม:</span>
+        <button class="seg-btn" data-teamcount="6">6 แชพเตอร์</button>
+        <button class="seg-btn" data-teamcount="7">7 แชพเตอร์</button>
+        <button class="seg-btn active" data-teamcount="8">8 แชพเตอร์</button>
+      </div>
+      <div class="toolbar-group">
+        <button class="action-btn soft" id="btnToggleTeams">✏️ ตั้งชื่อแชพเตอร์ (T1–T8)</button>
+        <button class="action-btn" id="btnExportJson">💾 สำรองผลคะแนน</button>
+        <label class="action-btn" style="cursor:pointer;">
+          📂 นำเข้าไฟล์ผล
+          <input type="file" id="inputImportJson" accept=".json" style="display:none;" />
+        </label>
+      </div>
+    </div>
+
+    <section class="card" id="teamConfigCard" style="display:none;">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">จับสลากและกำหนดชื่อแชพเตอร์ประจำสาย</h2>
+          <p class="card-sub">เลือกจากรายชื่อทั้ง 12 แชพเตอร์ภาคเหนือตอนบน (เชียงใหม่ ลำพูน ลำปาง เชียงราย)</p>
+        </div>
+        <button class="action-btn" id="btnCloseTeams">เสร็จสิ้น</button>
+      </div>
+      <div class="team-grid" id="teamSlotContainer"></div>
+    </section>
+
+    <section class="tab-panel active" id="panel-standings">
+      <div id="emptyGuideBanner" class="guide-banner">
+        <div>
+          <strong>พร้อมเริ่มบันทึกผลการแข่งขันแล้วค่ะ!</strong>
+          <div style="font-size:0.86rem;color:var(--slate-600);">ยังไม่มีผลคะแนนที่กรอกไว้ คุณสามารถไปกรอกแต้มแมตช์แรก หรือกดเติมผลจำลองเพื่อทดสอบการคิด Tie-Break 4 ขั้นตอนได้ทันที</div>
+        </div>
+        <div class="toolbar-group">
+          <button class="action-btn primary" id="btnGoFixtures">ไปหน้ากรอกผลแข่งขัน</button>
+          <button class="action-btn" id="btnLoadDemo">✨ ลองเติมผลจำลอง (ทดสอบแต้มเท่า)</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">ตารางอันดับคะแนนสะสมรอบพบกันหมด</h2>
+            <p class="card-sub">ชนะประเภทละ 1 คะแนน • คัด 4 อันดับแรกเข้าสู่รอบรองชนะเลิศ (ตัดสินแต้มเท่าอัตโนมัติตามกติกา 4 ขั้นตอน)</p>
+          </div>
+          <div id="progressSummary" style="font-weight:600;font-size:0.88rem;color:var(--bni-red-dark);"></div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="standings">
+            <thead>
+              <tr>
+                <th>อันดับ</th>
+                <th>แชพเตอร์</th>
+                <th>พบกัน (คู่ทีม)</th>
+                <th>คะแนนสะสม (ชนะ-แพ้ประเภท)</th>
+                <th>แต้มลูกได้-เสีย</th>
+                <th>ผลต่างลูก</th>
+                <th>สถานะเข้ารอบ / เกณฑ์ชี้ขาด</th>
+              </tr>
+            </thead>
+            <tbody id="standingsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="panel-fixtures">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">ตารางประกบคู่และกรอกแต้มประจำคอร์ต (โซน A, B, C)</h2>
+            <p class="card-sub">แตะปุ่ม "21" เพื่อใส่แต้มฝั่งชนะอย่างรวดเร็ว แล้วกรอกเฉพาะแต้มของอีกฝั่ง ระบบบันทึกอัตโนมัติทันที</p>
+          </div>
+        </div>
+        <div class="filter-row" id="fixtureFilterRow"></div>
+        <div id="fixturesContainer"></div>
+
+        <div class="danger-zone">
+          <div style="font-size:0.85rem;color:var(--slate-500);">ข้อมูลผลคะแนนทั้งหมดถูกบันทึกไว้ในเบราว์เซอร์เครื่องนี้อัตโนมัติ แนะนำให้กด "สำรองผลคะแนน" เก็บไว้ทุกครึ่งวัน</div>
+          <button class="danger-btn" id="btnResetAll">🗑️ ล้างผลคะแนนทั้งหมด</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="panel-playoffs">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">สายการแข่งขันรอบรองชนะเลิศ & ชิงชนะเลิศ (4 อันดับแรก)</h2>
+            <p class="card-sub">ดึงชื่อ 4 แชพเตอร์นำจากตารางคะแนนสดให้อัตโนมัติ • รอบชิงชนะเลิศแข่งเรียงทีละประเภทบนคอร์ตกลาง</p>
+          </div>
+        </div>
+        <div class="bracket-grid" id="playoffsContainer"></div>
+        <div class="podium-grid" id="podiumContainer"></div>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="panel-rules">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">เครื่องคำนวณงบประมาณและค่าสมัครต่อแชพเตอร์</h2>
+            <p class="card-sub">ปรับตัวเลขต้นทุนจริงหรือเงินสนับสนุนเพื่อจำลองค่าสมัครต่อทีมหลังปิดรับสมัคร 31 ธ.ค. 2569</p>
+          </div>
+        </div>
+        <div class="calc-grid">
+          <div class="field">
+            <label for="calcTeams">จำนวนทีมที่สมัครจริง (ทีม)</label>
+            <input type="number" id="calcTeams" min="4" max="12" value="8" />
+          </div>
+          <div class="field">
+            <label for="calcCourt">ค่าเหมาสนาม 10 คอร์ต 9 ชม. (บาท)</label>
+            <input type="number" id="calcCourt" step="500" value="18000" />
+          </div>
+          <div class="field">
+            <label for="calcShuttle">ค่าลูกแบดขนไก่ตลอดงาน (บาท)</label>
+            <input type="number" id="calcShuttle" step="500" value="13600" />
+          </div>
+          <div class="field">
+            <label for="calcOrg">ถ้วยรางวัล + ป้าย + กรรมการ + น้ำดื่ม (บาท)</label>
+            <input type="number" id="calcOrg" step="500" value="21900" />
+          </div>
+          <div class="field">
+            <label for="calcFood">อาหารกลางวันรวม (ใส่ 0 หากแยกจ่ายเอง)</label>
+            <input type="number" id="calcFood" step="500" value="0" />
+          </div>
+          <div class="field">
+            <label for="calcSponsor">เงินสนับสนุน Sponsor ช่วยลดต้นทุน (บาท)</label>
+            <input type="number" id="calcSponsor" step="1000" value="0" />
+          </div>
+        </div>
+        <div class="kpi-grid" id="budgetKpiContainer"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title" style="margin-bottom:12px;">สรุปกติกาหลักและเกณฑ์ตัดสินแต้มเท่า 4 ขั้นตอน</h2>
+        <ul style="padding-left:20px;display:grid;gap:8px;font-size:0.93rem;">
+          <li><strong>คุณสมบัตินักกีฬา:</strong> สมาชิก BNI ปัจจุบันของแชพเตอร์เท่านั้น ขั้นต่ำทีมละ 6 คน (ชาย 3 • หญิง 3) มีตัวสำรองได้</li>
+          <li><strong>การจัดตัวผู้เล่น:</strong> การพบกัน 1 ครั้งแข่ง 3 ประเภท (หญิงคู่, คู่ผสม, ชายคู่) ห้ามนักกีฬาลงซ้ำประเภทในคู่ทีมเดียวกัน แต่สลับคู่ในรอบถัดไปได้อิสระ</li>
+          <li><strong>การนับคะแนนหลัก:</strong> รอบเก็บคะแนนแข่ง 1 เกม 21 แต้ม (ดิวส์เพดานไม่เกิน 25 แต้ม) <strong>ชนะ 1 ประเภท ได้รับ 1 คะแนนสะสม</strong></li>
+          <li><strong>เกณฑ์ตัดสินกรณีคะแนนสะสมเท่ากัน (4-Step Tie-Break):</strong>
+            <ol style="padding-left:20px;margin-top:4px;">
+              <li><strong>คะแนนสะสมรวม:</strong> จำนวนประเภทที่ชนะทั้งหมด</li>
+              <li><strong>ผลการพบกันเอง (Head-to-Head / มินิลีก):</strong> หากเท่ากัน 2 ทีม ดูผู้ชนะตอนเจอกันตรงทันที / หากเท่ากัน 3 ทีมขึ้นไป คิดคะแนนสะสมเฉพาะแมตช์ในกลุ่มทีมที่เท่ากัน</li>
+              <li><strong>ผลต่างแต้มลูกเฉพาะในกลุ่มทีมที่เท่ากัน:</strong> คิดแต้มลูกได้ลบเสียเฉพาะแมตช์ที่เจอกันเอง เพื่อไม่บีบให้ตบขยี้แต้มทีมท้ายตาราง</li>
+              <li><strong>ผลต่างแต้มลูกรวมทุกแมตช์ และแต้มลูกได้รวม:</strong> ใช้เป็นเกณฑ์สำรองด่านสุดท้าย</li>
+            </ol>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toastMsg" role="status" aria-live="polite"></div>
+
+  <script>
+    const CHAPTER_OPTIONS = [
+      'BNI Winner (เชียงใหม่)',
+      'BNI Honor (เชียงใหม่)',
+      'BNI Ingenious (เชียงใหม่)',
+      'BNI Challenger (เชียงใหม่)',
+      'BNI Pinnacle (เชียงใหม่)',
+      'BNI Quantum (เชียงใหม่)',
+      'BNI Possible (ลำพูน)',
+      'BNI Family (ลำปาง)',
+      'BNI Harmony (เชียงราย)',
+      'BNI Positive (เชียงใหม่)',
+      'BNI Focus (เชียงใหม่)',
+      'BNI Prime (เชียงใหม่)',
+      'BNI Winner ทีม 2',
+      'BNI Honor ทีม 2'
+    ];
+
+    const FIXTURE_SCHEDULES = {
+      8: [
+        { slot: 1, time: '09.00–09.30 น.', ties: [[1,8],[2,7],[3,6]], byes: [4,5] },
+        { slot: 2, time: '09.30–10.00 น.', ties: [[8,6],[2,5],[3,4]], byes: [1,7] },
+        { slot: 3, time: '10.00–10.30 น.', ties: [[1,6],[7,5],[8,4]], byes: [2,3] },
+        { slot: 4, time: '10.30–11.00 น.', ties: [[4,5],[1,7],[2,3]], byes: [6,8] },
+        { slot: 5, time: '11.00–11.30 น.', ties: [[6,4],[7,3],[8,2]], byes: [1,5] },
+        { slot: 6, time: '11.30–12.00 น.', ties: [[1,4],[5,3],[6,2]], byes: [7,8] },
+        { slot: 7, time: '13.00–13.30 น.', ties: [[1,3],[5,8],[6,7]], byes: [2,4] },
+        { slot: 8, time: '13.30–14.00 น.', ties: [[1,5],[7,8],[4,2]], byes: [3,6] },
+        { slot: 9, time: '14.00–14.30 น.', ties: [[1,2],[3,8],[4,7]], byes: [5,6] },
+        { slot: 10, time: '14.30–14.55 น.', ties: [[5,6]], byes: [1,2,3,4,7,8] }
+      ],
+      7: [
+        { slot: 1, time: '09.00–09.35 น.', ties: [[2,7],[3,6],[4,5]], byes: [1] },
+        { slot: 2, time: '09.35–10.10 น.', ties: [[1,7],[2,5],[3,4]], byes: [6] },
+        { slot: 3, time: '10.10–10.45 น.', ties: [[1,6],[7,5],[2,3]], byes: [4] },
+        { slot: 4, time: '10.45–11.20 น.', ties: [[1,5],[6,4],[7,3]], byes: [2] },
+        { slot: 5, time: '12.45–13.20 น.', ties: [[1,4],[5,3],[6,2]], byes: [7] },
+        { slot: 6, time: '13.20–13.55 น.', ties: [[1,3],[4,2],[6,7]], byes: [5] },
+        { slot: 7, time: '13.55–14.30 น.', ties: [[1,2],[4,7],[5,6]], byes: [3] }
+      ],
+      6: [
+        { slot: 1, time: '09.00–09.40 น.', ties: [[1,6],[2,5],[3,4]], byes: [] },
+        { slot: 2, time: '09.50–10.30 น.', ties: [[1,5],[6,4],[2,3]], byes: [] },
+        { slot: 3, time: '10.40–11.20 น.', ties: [[1,4],[5,3],[6,2]], byes: [] },
+        { slot: 4, time: '13.00–13.40 น.', ties: [[1,3],[4,2],[5,6]], byes: [] },
+        { slot: 5, time: '13.50–14.30 น.', ties: [[1,2],[3,6],[4,5]], byes: [] }
+      ]
+    };
+
+    const CATEGORIES = [
+      { key: 'wd', label: 'หญิงคู่' },
+      { key: 'xd', label: 'คู่ผสม' },
+      { key: 'md', label: 'ชายคู่' }
+    ];
+
+    const ZONE_NAMES = [
+      'โซน A • คอร์ต 1–3',
+      'โซน B • คอร์ต 4–6',
+      'โซน C • คอร์ต 7–9'
+    ];
+
+    const STORAGE_KEY = 'bni_badminton_cup_2027_v1';
+
+    function createDefaultState() {
+      return {
+        teamCount: 8,
+        teams: {
+          1: 'BNI Winner (เชียงใหม่)',
+          2: 'BNI Honor (เชียงใหม่)',
+          3: 'BNI Ingenious (เชียงใหม่)',
+          4: 'BNI Challenger (เชียงใหม่)',
+          5: 'BNI Pinnacle (เชียงใหม่)',
+          6: 'BNI Possible (ลำพูน)',
+          7: 'BNI Family (ลำปาง)',
+          8: 'BNI Harmony (เชียงราย)'
+        },
+        scores: {},
+        playoffs: { sf1: {}, sf2: {}, final: {}, third: {} },
+        filterTeam: 'all'
+      };
+    }
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createDefaultState();
+        const parsed = JSON.parse(raw);
+        return Object.assign(createDefaultState(), parsed);
+      } catch (e) {
+        return createDefaultState();
+      }
+    }
+
+    function saveState(msg) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      if (msg) showToast(msg);
+    }
+
+    function showToast(text) {
+      const el = document.getElementById('toastMsg');
+      el.textContent = text;
+      el.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function tieKey(a, b) {
+      return a < b ? `${state.teamCount}_${a}_${b}` : `${state.teamCount}_${b}_${a}`;
+    }
+
+    function getCatScore(a, b, catKey) {
+      const key = tieKey(a, b);
+      const rec = (state.scores[key] && state.scores[key][catKey]) || { p1: '', p2: '' };
+      if (a < b) return { sA: rec.p1, sB: rec.p2 };
+      return { sA: rec.p2, sB: rec.p1 };
+    }
+
+    function setCatScore(a, b, catKey, valA, valB) {
+      const key = tieKey(a, b);
+      if (!state.scores[key]) state.scores[key] = {};
+      if (a < b) {
+        state.scores[key][catKey] = { p1: valA, p2: valB };
+      } else {
+        state.scores[key][catKey] = { p1: valB, p2: valA };
+      }
+      saveState();
+    }
+
+    function parseScorePair(sA, sB) {
+      if (sA === '' || sB === '' || sA === null || sB === null) return null;
+      const nA = parseInt(sA, 10);
+      const nB = parseInt(sB, 10);
+      if (Number.isNaN(nA) || Number.isNaN(nB) || nA === nB) return null;
+      return { nA, nB };
+    }
+
+    function computeStandings() {
+      const n = state.teamCount;
+      const stats = {};
+      for (let i = 1; i <= n; i++) {
+        stats[i] = {
+          id: i,
+          name: state.teams[i] || `ทีม T${i}`,
+          tiesCompleted: 0,
+          wins: 0,
+          losses: 0,
+          pf: 0,
+          pa: 0,
+          tieReason: ''
+        };
+      }
+
+      const pairResults = {};
+      for (let i = 1; i <= n; i++) {
+        for (let j = i + 1; j <= n; j++) {
+          let wI = 0, wJ = 0, pfI = 0, pfJ = 0, validCats = 0;
+          CATEGORIES.forEach(c => {
+            const { sA, sB } = getCatScore(i, j, c.key);
+            const parsed = parseScorePair(sA, sB);
+            if (parsed) {
+              validCats++;
+              pfI += parsed.nA;
+              pfJ += parsed.nB;
+              if (parsed.nA > parsed.nB) wI++;
+              else wJ++;
+            }
+          });
+          if (validCats > 0) {
+            stats[i].wins += wI;
+            stats[i].losses += wJ;
+            stats[i].pf += pfI;
+            stats[i].pa += pfJ;
+            stats[j].wins += wJ;
+            stats[j].losses += wI;
+            stats[j].pf += pfJ;
+            stats[j].pa += pfI;
+            if (validCats === 3) {
+              stats[i].tiesCompleted++;
+              stats[j].tiesCompleted++;
+            }
+            pairResults[`${i}_${j}`] = { wA: wI, wB: wJ, pfA: pfI, pfB: pfJ, complete: validCats === 3 };
+          }
+        }
+      }
+
+      function getDirect(a, b) {
+        if (a < b) return pairResults[`${a}_${b}`] || null;
+        const rev = pairResults[`${b}_${a}`];
+        if (!rev) return null;
+        return { wA: rev.wB, wB: rev.wA, pfA: rev.pfB, pfB: rev.pfA, complete: rev.complete };
+      }
+
+      function groupByValue(ids, fn) {
+        const map = new Map();
+        ids.forEach(id => {
+          const v = fn(id);
+          if (!map.has(v)) map.set(v, []);
+          map.get(v).push(id);
+        });
+        return Array.from(map.entries())
+          .sort((a, b) => b[0] - a[0])
+          .map(([val, items]) => ({ val, items }));
+      }
+
+      function resolveGroup(teamIds) {
+        if (teamIds.length <= 1) return teamIds;
+
+        if (teamIds.length === 2) {
+          const [a, b] = teamIds;
+          const d = getDirect(a, b);
+          if (d && d.wA !== d.wB && (stats[a].wins > 0 || stats[b].wins > 0)) {
+            if (d.wA > d.wB) {
+              stats[a].tieReason = 'ชนะผลพบกันโดยตรง (H2H)';
+              return [a, b];
+            } else {
+              stats[b].tieReason = 'ชนะผลพบกันโดยตรง (H2H)';
+              return [b, a];
+            }
+          }
+        }
+
+        if (teamIds.length >= 3) {
+          const mlWins = {};
+          teamIds.forEach(id => { mlWins[id] = 0; });
+          for (let x = 0; x < teamIds.length; x++) {
+            for (let y = x + 1; y < teamIds.length; y++) {
+              const a = teamIds[x], b = teamIds[y];
+              const d = getDirect(a, b);
+              if (d) {
+                mlWins[a] += d.wA;
+                mlWins[b] += d.wB;
+              }
+            }
+          }
+          const buckets = groupByValue(teamIds, id => mlWins[id]);
+          if (buckets.length > 1) {
+            buckets[0].items.forEach(id => {
+              if (stats[id].wins > 0) stats[id].tieReason = 'คะแนนมินิลีกกลุ่มแต้มเท่า';
+            });
+            return buckets.flatMap(b => resolveGroup(b.items));
+          }
+        }
+
+        const mlDiff = {};
+        teamIds.forEach(id => { mlDiff[id] = 0; });
+        for (let x = 0; x < teamIds.length; x++) {
+          for (let y = x + 1; y < teamIds.length; y++) {
+            const a = teamIds[x], b = teamIds[y];
+            const d = getDirect(a, b);
+            if (d) {
+              mlDiff[a] += (d.pfA - d.pfB);
+              mlDiff[b] += (d.pfB - d.pfA);
+            }
+          }
+        }
+        const diffBuckets = groupByValue(teamIds, id => mlDiff[id]);
+        if (diffBuckets.length > 1) {
+          diffBuckets[0].items.forEach(id => {
+            if (stats[id].wins > 0) stats[id].tieReason = 'ผลต่างแต้มลูกเฉพาะกลุ่มแต้มเท่า';
+          });
+          return diffBuckets.flatMap(b => resolveGroup(b.items));
+        }
+
+        return [...teamIds].sort((a, b) => {
+          const diffA = stats[a].pf - stats[a].pa;
+          const diffB = stats[b].pf - stats[b].pa;
+          if (diffB !== diffA) {
+            if (diffB > diffA) stats[b].tieReason = 'ผลต่างแต้มลูกรวม';
+            else stats[a].tieReason = 'ผลต่างแต้มลูกรวม';
+            return diffB - diffA;
+          }
+          if (stats[b].pf !== stats[a].pf) return stats[b].pf - stats[a].pf;
+          return a - b;
+        });
+      }
+
+      const allIds = Object.keys(stats).map(Number);
+      const winBuckets = groupByValue(allIds, id => stats[id].wins);
+      const orderedIds = winBuckets.flatMap(b => resolveGroup(b.items));
+
+      return orderedIds.map((id, idx) => ({
+        rank: idx + 1,
+        ...stats[id],
+        diff: stats[id].pf - stats[id].pa
+      }));
+    }
+
+    function renderTeamSlots() {
+      const container = document.getElementById('teamSlotContainer');
+      container.innerHTML = '';
+      for (let i = 1; i <= state.teamCount; i++) {
+        const current = state.teams[i] || `ทีม T${i}`;
+        const wrap = document.createElement('div');
+        wrap.className = 'team-slot-item';
+        const label = document.createElement('span');
+        label.className = 'team-slot-label';
+        label.textContent = `T${i}`;
+        const sel = document.createElement('select');
+        sel.className = 'team-select';
+        const opts = [...CHAPTER_OPTIONS];
+        if (!opts.includes(current)) opts.unshift(current);
+        opts.forEach(ch => {
+          const o = document.createElement('option');
+          o.value = ch;
+          o.textContent = ch;
+          if (ch === current) o.selected = true;
+          sel.appendChild(o);
+        });
+        sel.addEventListener('change', () => {
+          state.teams[i] = sel.value;
+          saveState('อัปเดตชื่อแชพเตอร์แล้ว');
+          renderAll();
+        });
+        wrap.appendChild(label);
+        wrap.appendChild(sel);
+        container.appendChild(wrap);
+      }
+    }
+
+    function renderStandings() {
+      const rows = computeStandings();
+      const totalMatchesEntered = rows.reduce((acc, r) => acc + r.wins, 0);
+      const totalPossibleMatches = (state.teamCount * (state.teamCount - 1) / 2) * 3;
+
+      document.getElementById('emptyGuideBanner').style.display = totalMatchesEntered === 0 ? 'flex' : 'none';
+      document.getElementById('progressSummary').textContent =
+        `บันทึกผลแล้ว ${totalMatchesEntered} / ${totalPossibleMatches} ประเภท`;
+
+      const tbody = document.getElementById('standingsBody');
+      tbody.innerHTML = '';
+      rows.forEach(r => {
+        const tr = document.createElement('tr');
+        if (r.rank <= 4) tr.className = 'qualified';
+        const diffText = r.diff > 0 ? `+${r.diff}` : `${r.diff}`;
+        const statusHtml = r.rank <= 4
+          ? `<span class="status-tag">เข้ารอบรองฯ (อันดับ ${r.rank})</span>`
+          : `<span style="color:var(--slate-500);font-size:0.82rem;">รอบจัดอันดับ</span>`;
+        const reasonHtml = r.tieReason ? `<span class="tie-note">${r.tieReason}</span>` : '';
+
+        tr.innerHTML = `
+          <td><span class="rank-badge">${r.rank}</span></td>
+          <td><strong>${escapeHtml(r.name)}</strong> <span style="color:var(--slate-500);font-size:0.8rem;">(T${r.id})</span></td>
+          <td>${r.tiesCompleted} / ${state.teamCount - 1}</td>
+          <td><span class="pts-pill">${r.wins}</span> <span style="color:var(--slate-500);font-size:0.82rem;">(${r.wins}-${r.losses})</span></td>
+          <td>${r.pf} – ${r.pa}</td>
+          <td style="font-weight:600;">${diffText}</td>
+          <td>${statusHtml}${reasonHtml}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderFixtures() {
+      const filterRow = document.getElementById('fixtureFilterRow');
+      filterRow.innerHTML = '';
+
+      const makeChip = (val, label) => {
+        const btn = document.createElement('button');
+        btn.className = 'chip-btn' + (state.filterTeam === val ? ' active' : '');
+        btn.textContent = label;
+        btn.addEventListener('click', () => {
+          state.filterTeam = val;
+          saveState();
+          renderFixtures();
+        });
+        return btn;
+      };
+
+      filterRow.appendChild(makeChip('all', 'ทุกคู่แข่งขัน'));
+      filterRow.appendChild(makeChip('pending', 'เฉพาะคู่ที่ยังไม่จบ'));
+      for (let i = 1; i <= state.teamCount; i++) {
+        const shortName = (state.teams[i] || `T${i}`).replace(/\s*\(.*\)/, '');
+        filterRow.appendChild(makeChip(String(i), `T${i}: ${shortName}`));
+      }
+
+      const schedule = FIXTURE_SCHEDULES[state.teamCount] || FIXTURE_SCHEDULES[8];
+      const container = document.getElementById('fixturesContainer');
+      container.innerHTML = '';
+
+      let visibleCount = 0;
+
+      schedule.forEach(slotObj => {
+        const filteredTies = slotObj.ties.map((pair, zIdx) => ({ pair, zIdx })).filter(({ pair }) => {
+          const [a, b] = pair;
+          if (state.filterTeam === 'all') return true;
+          if (state.filterTeam === 'pending') {
+            return !CATEGORIES.every(c => {
+              const { sA, sB } = getCatScore(a, b, c.key);
+              return parseScorePair(sA, sB) !== null;
+            });
+          }
+          const tId = parseInt(state.filterTeam, 10);
+          return a === tId || b === tId;
+        });
+
+        if (filteredTies.length === 0) return;
+        visibleCount += filteredTies.length;
+
+        const block = document.createElement('div');
+        block.className = 'slot-block';
+
+        const byeNames = slotObj.byes.map(id => `T${id} ${(state.teams[id] || '').replace(/\s*\(.*\)/, '')}`).join(', ');
+        block.innerHTML = `
+          <div class="slot-header">
+            <div><strong>รอบเวลาที่ ${slotObj.slot}</strong> • ${slotObj.time}</div>
+            ${byeNames ? `<div class="bye-pill">พักรอบ: ${escapeHtml(byeNames)}</div>` : ''}
+          </div>
+          <div class="ties-grid"></div>
+        `;
+
+        const grid = block.querySelector('.ties-grid');
+        filteredTies.forEach(({ pair, zIdx }) => {
+          const [a, b] = pair;
+          const nameA = (state.teams[a] || `T${a}`).replace(/\s*\(.*\)/, '');
+          const nameB = (state.teams[b] || `T${b}`).replace(/\s*\(.*\)/, '');
+
+          let wA = 0, wB = 0, doneCats = 0;
+          CATEGORIES.forEach(c => {
+            const { sA, sB } = getCatScore(a, b, c.key);
+            const p = parseScorePair(sA, sB);
+            if (p) {
+              doneCats++;
+              if (p.nA > p.nB) wA++; else wB++;
+            }
+          });
+
+          const card = document.createElement('div');
+          card.className = 'tie-card' + (doneCats === 3 ? ' completed' : '');
+          card.innerHTML = `
+            <div class="tie-zone">
+              <span>${ZONE_NAMES[zIdx] || 'คอร์ตกลาง'}</span>
+              <span>${doneCats === 3 ? '✅ จบครบ 3 ประเภท' : `กรอกแล้ว ${doneCats}/3`}</span>
+            </div>
+            <div class="tie-teams">
+              <span>T${a} ${escapeHtml(nameA)}</span>
+              <span class="tie-summary-score">${wA} – ${wB}</span>
+              <span>T${b} ${escapeHtml(nameB)}</span>
+            </div>
+            <div class="cats-wrap"></div>
+          `;
+
+          const catsWrap = card.querySelector('.cats-wrap');
+          CATEGORIES.forEach(c => {
+            const { sA, sB } = getCatScore(a, b, c.key);
+            const parsed = parseScorePair(sA, sB);
+            const winA = parsed && parsed.nA > parsed.nB;
+            const winB = parsed && parsed.nB > parsed.nA;
+
+            const row = document.createElement('div');
+            row.className = 'cat-row';
+            row.innerHTML = `
+              <span class="cat-label">${c.label}</span>
+              <div class="score-box">
+                <input type="number" min="0" max="30" class="score-input ${winA ? 'win' : ''}" value="${sA}" placeholder="0" aria-label="${c.label} ${nameA}" />
+                <button type="button" class="quick-21" title="ตั้งแต้มชนะ 21">21</button>
+              </div>
+              <span style="color:var(--slate-500);font-weight:700;">:</span>
+              <div class="score-box" style="justify-content:flex-end;">
+                <button type="button" class="quick-21" title="ตั้งแต้มชนะ 21">21</button>
+                <input type="number" min="0" max="30" class="score-input ${winB ? 'win' : ''}" value="${sB}" placeholder="0" aria-label="${c.label} ${nameB}" />
+              </div>
+            `;
+
+            const inputs = row.querySelectorAll('.score-input');
+            const btns21 = row.querySelectorAll('.quick-21');
+
+            const onInputChange = () => {
+              setCatScore(a, b, c.key, inputs[0].value.trim(), inputs[1].value.trim());
+              renderStandings();
+              renderPlayoffs();
+              renderFixtures();
+            };
+
+            inputs[0].addEventListener('change', onInputChange);
+            inputs[1].addEventListener('change', onInputChange);
+
+            btns21[0].addEventListener('click', () => {
+              inputs[0].value = '21';
+              if (inputs[1].value === '' || inputs[1].value === '21') inputs[1].focus();
+              onInputChange();
+            });
+            btns21[1].addEventListener('click', () => {
+              inputs[1].value = '21';
+              if (inputs[0].value === '' || inputs[0].value === '21') inputs[0].focus();
+              onInputChange();
+            });
+
+            catsWrap.appendChild(row);
+          });
+
+          grid.appendChild(card);
+        });
+
+        container.appendChild(block);
+      });
+
+      if (visibleCount === 0) {
+        container.innerHTML = `
+          <div class="guide-banner">
+            <div><strong>ครบทุกแมตช์ในหมวดที่เลือกแล้วค่ะ!</strong></div>
+            <button class="action-btn primary" id="btnShowAllFixtures">ดูตารางทั้งหมดทุกคู่</button>
+          </div>
+        `;
+        document.getElementById('btnShowAllFixtures').addEventListener('click', () => {
+          state.filterTeam = 'all';
+          renderFixtures();
+        });
+      }
+    }
+
+    function evalPlayoffTie(stageKey, teamA, teamB) {
+      const rec = state.playoffs[stageKey] || {};
+      let wA = 0, wB = 0;
+      CATEGORIES.forEach(c => {
+        const sc = rec[c.key] || { p1: '', p2: '' };
+        const p = parseScorePair(sc.p1, sc.p2);
+        if (p) {
+          if (p.nA > p.nB) wA++; else wB++;
+        }
+      });
+      let winner = null, loser = null;
+      if (wA >= 2 && wA > wB) { winner = teamA; loser = teamB; }
+      else if (wB >= 2 && wB > wA) { winner = teamB; loser = teamA; }
+      return { wA, wB, winner, loser };
+    }
+
+    function renderPlayoffs() {
+      const standings = computeStandings();
+      const s1 = standings[0], s2 = standings[1], s3 = standings[2], s4 = standings[3];
+
+      const sf1Res = evalPlayoffTie('sf1', s1, s4);
+      const sf2Res = evalPlayoffTie('sf2', s2, s3);
+
+      const fTeamA = sf1Res.winner || { name: 'ผู้ชนะคู่ตัดเชือกที่ 1' };
+      const fTeamB = sf2Res.winner || { name: 'ผู้ชนะคู่ตัดเชือกที่ 2' };
+      const tTeamA = sf1Res.loser || { name: 'ผู้แพ้คู่ตัดเชือกที่ 1' };
+      const tTeamB = sf2Res.loser || { name: 'ผู้แพ้คู่ตัดเชือกที่ 2' };
+
+      const finalRes = evalPlayoffTie('final', fTeamA, fTeamB);
+      const thirdRes = evalPlayoffTie('third', tTeamA, tTeamB);
+
+      const container = document.getElementById('playoffsContainer');
+      container.innerHTML = '';
+
+      const stages = [
+        { key: 'sf1', title: 'รอบรองชนะเลิศ คู่ที่ 1 (คอร์ต 1–3)', sub: 'อันดับ 1 พบ อันดับ 4', a: s1, b: s4, res: sf1Res },
+        { key: 'sf2', title: 'รอบรองชนะเลิศ คู่ที่ 2 (คอร์ต 4–6)', sub: 'อันดับ 2 พบ อันดับ 3', a: s2, b: s3, res: sf2Res },
+        { key: 'final', title: '🏆 รอบชิงชนะเลิศ (คอร์ตกลาง เรียงทีละประเภท)', sub: 'หญิงคู่ → คู่ผสม → ชายคู่', a: fTeamA, b: fTeamB, res: finalRes },
+        { key: 'third', title: '🥉 รอบชิงอันดับ 3', sub: 'ชิงถ้วยรองชนะเลิศอันดับ 2', a: tTeamA, b: tTeamB, res: thirdRes }
+      ];
+
+      stages.forEach(st => {
+        const card = document.createElement('div');
+        card.className = 'tie-card';
+        const shortA = (st.a.name || '').replace(/\s*\(.*\)/, '');
+        const shortB = (st.b.name || '').replace(/\s*\(.*\)/, '');
+        card.innerHTML = `
+          <div class="tie-zone"><span>${st.title}</span><span>${st.sub}</span></div>
+          <div class="tie-teams">
+            <span>${escapeHtml(shortA)}</span>
+            <span class="tie-summary-score">${st.res.wA} – ${st.res.wB}</span>
+            <span>${escapeHtml(shortB)}</span>
+          </div>
+          <div class="cats-wrap"></div>
+        `;
+        const wrap = card.querySelector('.cats-wrap');
+        CATEGORIES.forEach(c => {
+          const rec = (state.playoffs[st.key] && state.playoffs[st.key][c.key]) || { p1: '', p2: '' };
+          const p = parseScorePair(rec.p1, rec.p2);
+          const row = document.createElement('div');
+          row.className = 'cat-row';
+          row.innerHTML = `
+            <span class="cat-label">${c.label}</span>
+            <div class="score-box">
+              <input type="number" min="0" max="30" class="score-input ${p && p.nA > p.nB ? 'win' : ''}" value="${rec.p1}" placeholder="0" />
+            </div>
+            <span>:</span>
+            <div class="score-box" style="justify-content:flex-end;">
+              <input type="number" min="0" max="30" class="score-input ${p && p.nB > p.nA ? 'win' : ''}" value="${rec.p2}" placeholder="0" />
+            </div>
+          `;
+          const ins = row.querySelectorAll('.score-input');
+          const savePlayoff = () => {
+            if (!state.playoffs[st.key]) state.playoffs[st.key] = {};
+            state.playoffs[st.key][c.key] = { p1: ins[0].value.trim(), p2: ins[1].value.trim() };
+            saveState();
+            renderPlayoffs();
+          };
+          ins[0].addEventListener('change', savePlayoff);
+          ins[1].addEventListener('change', savePlayoff);
+          wrap.appendChild(row);
+        });
+        container.appendChild(card);
+      });
+
+      const podium = document.getElementById('podiumContainer');
+      podium.innerHTML = `
+        <div class="podium-card champ">
+          <div style="font-size:0.85rem;font-weight:700;color:#92400E;">🏆 แชมป์ BNI Badminton Cup 2027</div>
+          <div style="font-size:1.15rem;font-weight:800;margin-top:6px;">${escapeHtml(finalRes.winner ? finalRes.winner.name : 'รอผลรอบชิงชนะเลิศ')}</div>
+        </div>
+        <div class="podium-card">
+          <div style="font-size:0.85rem;font-weight:600;color:var(--slate-600);">🥈 รองชนะเลิศอันดับ 1</div>
+          <div style="font-size:1.05rem;font-weight:700;margin-top:6px;">${escapeHtml(finalRes.loser ? finalRes.loser.name : 'รอผลรอบชิงชนะเลิศ')}</div>
+        </div>
+        <div class="podium-card">
+          <div style="font-size:0.85rem;font-weight:600;color:var(--slate-600);">🥉 รองชนะเลิศอันดับ 2</div>
+          <div style="font-size:1.05rem;font-weight:700;margin-top:6px;">${escapeHtml(thirdRes.winner ? thirdRes.winner.name : 'รอผลคู่ชิงอันดับ 3')}</div>
+        </div>
+      `;
+    }
+
+    function renderBudget() {
+      const teams = Math.max(1, parseInt(document.getElementById('calcTeams').value, 10) || 8);
+      const court = parseFloat(document.getElementById('calcCourt').value) || 0;
+      const shuttle = parseFloat(document.getElementById('calcShuttle').value) || 0;
+      const org = parseFloat(document.getElementById('calcOrg').value) || 0;
+      const food = parseFloat(document.getElementById('calcFood').value) || 0;
+      const sponsor = parseFloat(document.getElementById('calcSponsor').value) || 0;
+
+      const gross = court + shuttle + org + food;
+      const net = Math.max(0, gross - sponsor);
+      const perTeamExact = Math.ceil(net / teams);
+      const recommendedTeam = Math.ceil(perTeamExact / 100) * 100;
+      const perPlayer6 = Math.ceil(recommendedTeam / 6);
+      const perPlayer8 = Math.ceil(recommendedTeam / 8);
+
+      document.getElementById('budgetKpiContainer').innerHTML = `
+        <div class="kpi-box">
+          <div style="font-size:0.82rem;color:var(--slate-500);">งบประมาณสุทธิ (หัก Sponsor แล้ว)</div>
+          <div class="kpi-val">${net.toLocaleString('th-TH')} ฿</div>
+        </div>
+        <div class="kpi-box highlight">
+          <div style="font-size:0.82rem;color:var(--bni-red-dark);font-weight:600;">ค่าสมัครแนะนำต่อแชพเตอร์ (${teams} ทีม)</div>
+          <div class="kpi-val">${recommendedTeam.toLocaleString('th-TH')} ฿</div>
+        </div>
+        <div class="kpi-box">
+          <div style="font-size:0.82rem;color:var(--slate-500);">เฉลี่ยต่อคน (ส่ง 6 คน / ส่ง 8 คน)</div>
+          <div class="kpi-val">${perPlayer6.toLocaleString('th-TH')} / ${perPlayer8.toLocaleString('th-TH')} ฿</div>
+        </div>
+      `;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `panel-${tabId}`));
+    }
+
+    function renderAll() {
+      document.querySelectorAll('.seg-btn').forEach(b => {
+        b.classList.toggle('active', parseInt(b.dataset.teamcount, 10) === state.teamCount);
+      });
+      renderTeamSlots();
+      renderStandings();
+      renderFixtures();
+      renderPlayoffs();
+      renderBudget();
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    document.querySelectorAll('.seg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.teamCount = parseInt(btn.dataset.teamcount, 10);
+        state.filterTeam = 'all';
+        document.getElementById('calcTeams').value = String(state.teamCount);
+        saveState(`สลับเป็นตาราง ${state.teamCount} แชพเตอร์แล้ว`);
+        renderAll();
+      });
+    });
+
+    document.getElementById('btnToggleTeams').addEventListener('click', () => {
+      const card = document.getElementById('teamConfigCard');
+      card.style.display = card.style.display === 'none' ? 'block' : 'none';
+    });
+    document.getElementById('btnCloseTeams').addEventListener('click', () => {
+      document.getElementById('teamConfigCard').style.display = 'none';
+    });
+
+    document.getElementById('btnGoFixtures').addEventListener('click', () => switchTab('fixtures'));
+
+    document.getElementById('btnLoadDemo').addEventListener('click', () => {
+      const schedule = FIXTURE_SCHEDULES[state.teamCount];
+      state.scores = {};
+      schedule.forEach((slotObj, sIdx) => {
+        slotObj.ties.forEach(([a, b], tIdx) => {
+          CATEGORIES.forEach((c, cIdx) => {
+            const winFirst = ((a + b + sIdx + tIdx + cIdx) % 2 === 0);
+            const losePts = 12 + ((a * 3 + b + cIdx * 2) % 8);
+            setCatScore(a, b, c.key, winFirst ? '21' : String(losePts), winFirst ? String(losePts) : '21');
+          });
+        });
+      });
+      saveState('เติมผลจำลองครบทุกคู่แล้ว สามารถดูการชี้ขาดแต้มเท่าในตารางได้เลย');
+      renderAll();
+    });
+
+    document.getElementById('btnResetAll').addEventListener('click', () => {
+      if (!window.confirm('ยืนยันการล้างผลคะแนนทั้งหมดหรือไม่? (รายชื่อแชพเตอร์จะยังคงอยู่เหมือนเดิม)')) return;
+      state.scores = {};
+      state.playoffs = { sf1: {}, sf2: {}, final: {}, third: {} };
+      saveState('ล้างผลคะแนนเรียบร้อยแล้ว');
+      renderAll();
+    });
+
+    document.getElementById('btnExportJson').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `bni-badminton-scores-${state.teamCount}teams.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('ดาวน์โหลดไฟล์สำรองผลคะแนนแล้ว');
+    });
+
+    document.getElementById('inputImportJson').addEventListener('change', (ev) => {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const imported = JSON.parse(String(reader.result));
+          state = Object.assign(createDefaultState(), imported);
+          saveState('นำเข้าผลคะแนนสำเร็จแล้ว');
+          renderAll();
+        } catch (err) {
+          showToast('ไฟล์ไม่ถูกต้อง กรุณาเลือกไฟล์ .json ที่สำรองจากระบบนี้');
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    ['calcTeams','calcCourt','calcShuttle','calcOrg','calcFood','calcSponsor'].forEach(id => {
+      document.getElementById(id).addEventListener('input', renderBudget);
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
