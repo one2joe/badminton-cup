@@ -53,6 +53,11 @@
       align-items: flex-start;
       gap: 16px;
     }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
     .region-pill {
       display: inline-flex;
       align-items: center;
@@ -95,15 +100,23 @@
       align-items: center;
       justify-content: center;
       min-height: 44px;
-      padding: 0 18px;
+      padding: 0 16px;
       background: #fff;
       color: var(--bni-red-dark);
       font-weight: 600;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       text-decoration: none;
       border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
       box-shadow: var(--shadow-sm);
       transition: transform 0.15s ease;
+    }
+    .poster-btn.outline {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.32);
     }
     .poster-btn:hover { transform: translateY(-1px); }
 
@@ -186,6 +199,7 @@
       gap: 6px;
     }
     .action-btn.primary { background: var(--bni-red); color: #fff; border-color: var(--bni-red); }
+    .action-btn.emerald { background: #06C755; color: #fff; border-color: #06C755; }
     .action-btn.soft { background: var(--bni-red-soft); color: var(--bni-red-dark); border-color: #FECDD3; }
 
     .card {
@@ -304,6 +318,36 @@
       font-family: inherit;
       font-size: 0.88rem;
       background: #fff;
+    }
+
+    /* QR Modal / Printable Standee */
+    .qr-standee {
+      text-align: center;
+      padding: 24px 16px;
+      border: 2px dashed var(--bni-red);
+      border-radius: 18px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFF5F6 100%);
+      max-width: 520px;
+      margin: 14px auto 0;
+    }
+    .qr-img-wrap {
+      display: inline-flex;
+      padding: 14px;
+      background: #fff;
+      border-radius: 16px;
+      border: 1px solid var(--slate-200);
+      box-shadow: var(--shadow-sm);
+      margin: 14px 0;
+    }
+    .url-input {
+      flex: 1;
+      min-width: 240px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border: 1px solid var(--slate-200);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.9rem;
     }
 
     .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
@@ -477,6 +521,26 @@
       .cat-row { grid-template-columns: 70px 1fr auto 1fr; }
       .score-input { width: 46px; }
     }
+
+    @media print {
+      body.print-qr-mode header,
+      body.print-qr-mode nav,
+      body.print-qr-mode .toolbar-card,
+      body.print-qr-mode .tab-panel,
+      body.print-qr-mode #teamConfigCard,
+      body.print-qr-mode .qr-controls-hide-print {
+        display: none !important;
+      }
+      body.print-qr-mode #qrConfigCard {
+        display: block !important;
+        border: none !important;
+        box-shadow: none !important;
+      }
+      body.print-qr-mode .qr-standee {
+        max-width: 100% !important;
+        padding: 48px 24px !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -489,7 +553,10 @@
           <h1>BNI FRIENDSHIP BADMINTON CUP 2027</h1>
           <p class="hero-slogan">Different Chapters, One BNI Family. ต่างแชพเตอร์ แต่เป็นครอบครัว BNI เดียวกัน ❤️</p>
         </div>
-        <a class="poster-btn" href="./poster/bni-badminton-cup-2027-poster.png" target="_blank" rel="noopener">🖼️ เปิดภาพโปสเตอร์ทางการ</a>
+        <div class="hero-actions">
+          <a class="poster-btn" href="./poster/poster-v2.html" target="_blank" rel="noopener">🖼️ โปสเตอร์ V2 (โทนสนามสว่าง)</a>
+          <a class="poster-btn outline" href="./poster/bni-badminton-cup-2027-poster.png" target="_blank" rel="noopener">โปสเตอร์ V1</a>
+        </div>
       </div>
       <div class="meta-chips">
         <div class="meta-chip">📅 เสาร์ที่ 20 กุมภาพันธ์ 2570</div>
@@ -519,6 +586,7 @@
       </div>
       <div class="toolbar-group">
         <button class="action-btn soft" id="btnToggleTeams">✏️ ตั้งชื่อแชพเตอร์ (T1–T8)</button>
+        <button class="action-btn" id="btnToggleQr">📱 QR Code หน้างาน</button>
         <button class="action-btn" id="btnExportJson">💾 สำรองผลคะแนน</button>
         <label class="action-btn" style="cursor:pointer;">
           📂 นำเข้าไฟล์ผล
@@ -527,6 +595,7 @@
       </div>
     </div>
 
+    <!-- Collapsible Team Name Assignment -->
     <section class="card" id="teamConfigCard" style="display:none;">
       <div class="card-header">
         <div>
@@ -536,6 +605,32 @@
         <button class="action-btn" id="btnCloseTeams">เสร็จสิ้น</button>
       </div>
       <div class="team-grid" id="teamSlotContainer"></div>
+    </section>
+
+    <!-- Collapsible QR Standee Generator -->
+    <section class="card" id="qrConfigCard" style="display:none;">
+      <div class="card-header qr-controls-hide-print">
+        <div>
+          <h2 class="card-title">ป้ายสแกน QR Code ประจำโต๊ะลงทะเบียนและหน้าคอร์ต</h2>
+          <p class="card-sub">เมื่อเปิด GitHub Pages หรือ Cloudflare Pages แล้ว วางลิงก์จริงด้านล่างเพื่อสร้างป้ายสแกนสั่งพิมพ์ขนาด A4 ได้เลย</p>
+        </div>
+        <button class="action-btn" id="btnCloseQr">ปิดหน้าต่างนี้</button>
+      </div>
+      <div class="toolbar-group qr-controls-hide-print" style="margin-bottom:10px;">
+        <input type="url" class="url-input" id="qrUrlInput" value="https://one2joe.github.io/badminton-cup/" aria-label="ลิงก์เว็บออนไลน์" />
+        <button class="action-btn" id="btnCopyUrl">🔗 คัดลอกลิงก์</button>
+        <button class="action-btn primary" id="btnPrintQr">🖨️ พิมพ์ป้าย QR Code (A4)</button>
+      </div>
+      <div class="qr-standee">
+        <div style="font-size:0.86rem;font-weight:700;color:var(--bni-red);">BNI UPPER NORTH • เชียงใหม่ • ลำพูน • ลำปาง • เชียงราย</div>
+        <div style="font-size:1.45rem;font-weight:800;color:var(--slate-900);margin-top:4px;">BNI FRIENDSHIP BADMINTON CUP 2027</div>
+        <div style="font-size:0.95rem;color:var(--slate-600);margin-top:2px;">สแกนเพื่อดูตารางเวลาการแข่งขัน ผังคอร์ต และผลคะแนนสด</div>
+        <div class="qr-img-wrap">
+          <img id="qrCodeImg" width="220" height="220" alt="QR Code สำหรับเปิดตารางการแข่งขัน" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=6&data=https%3A%2F%2Fone2joe.github.io%2Fbadminton-cup%2F" />
+        </div>
+        <div id="qrUrlCaption" style="font-size:0.88rem;font-weight:600;color:var(--slate-700);word-break:break-all;">https://one2joe.github.io/badminton-cup/</div>
+        <div style="font-size:0.82rem;color:var(--slate-500);margin-top:6px;">เสาร์ที่ 20 ก.พ. 2570 • สนาม On Court Badminton (เหมาทั้ง 10 คอร์ต)</div>
+      </div>
     </section>
 
     <section class="tab-panel active" id="panel-standings">
@@ -556,7 +651,10 @@
             <h2 class="card-title">ตารางอันดับคะแนนสะสมรอบพบกันหมด</h2>
             <p class="card-sub">ชนะประเภทละ 1 คะแนน • คัด 4 อันดับแรกเข้าสู่รอบรองชนะเลิศ (ตัดสินแต้มเท่าอัตโนมัติตามกติกา 4 ขั้นตอน)</p>
           </div>
-          <div id="progressSummary" style="font-weight:600;font-size:0.88rem;color:var(--bni-red-dark);"></div>
+          <div class="toolbar-group">
+            <span id="progressSummary" style="font-weight:600;font-size:0.88rem;color:var(--bni-red-dark);"></span>
+            <button class="action-btn emerald" id="btnShareLine">💬 คัดลอกสรุปผลส่ง LINE</button>
+          </div>
         </div>
 
         <div class="table-wrap">
@@ -731,8 +829,12 @@
     const STORAGE_KEY = 'bni_badminton_cup_2027_v1';
 
     function createDefaultState() {
+      const defaultUrl = window.location.protocol.startsWith('http')
+        ? window.location.href.split('#')[0]
+        : 'https://one2joe.github.io/badminton-cup/';
       return {
         teamCount: 8,
+        publicUrl: defaultUrl,
         teams: {
           1: 'BNI Winner (เชียงใหม่)',
           2: 'BNI Honor (เชียงใหม่)',
@@ -772,7 +874,7 @@
       el.textContent = text;
       el.classList.add('show');
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+      window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2300);
     }
 
     function tieKey(a, b) {
@@ -954,6 +1056,14 @@
         ...stats[id],
         diff: stats[id].pf - stats[id].pa
       }));
+    }
+
+    function renderQrBox() {
+      const url = (state.publicUrl || 'https://one2joe.github.io/badminton-cup/').trim();
+      document.getElementById('qrUrlInput').value = url;
+      document.getElementById('qrUrlCaption').textContent = url;
+      document.getElementById('qrCodeImg').src =
+        'https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=6&data=' + encodeURIComponent(url);
     }
 
     function renderTeamSlots() {
@@ -1329,6 +1439,7 @@
       document.querySelectorAll('.seg-btn').forEach(b => {
         b.classList.toggle('active', parseInt(b.dataset.teamcount, 10) === state.teamCount);
       });
+      renderQrBox();
       renderTeamSlots();
       renderStandings();
       renderFixtures();
@@ -1356,6 +1467,49 @@
     });
     document.getElementById('btnCloseTeams').addEventListener('click', () => {
       document.getElementById('teamConfigCard').style.display = 'none';
+    });
+
+    document.getElementById('btnToggleQr').addEventListener('click', () => {
+      const card = document.getElementById('qrConfigCard');
+      card.style.display = card.style.display === 'none' ? 'block' : 'none';
+    });
+    document.getElementById('btnCloseQr').addEventListener('click', () => {
+      document.getElementById('qrConfigCard').style.display = 'none';
+    });
+    document.getElementById('qrUrlInput').addEventListener('input', (ev) => {
+      state.publicUrl = ev.target.value;
+      saveState();
+      renderQrBox();
+    });
+    document.getElementById('btnCopyUrl').addEventListener('click', () => {
+      navigator.clipboard.writeText(state.publicUrl || 'https://one2joe.github.io/badminton-cup/')
+        .then(() => showToast('คัดลอกลิงก์เว็บเรียบร้อยแล้ว'));
+    });
+    document.getElementById('btnPrintQr').addEventListener('click', () => {
+      document.body.classList.add('print-qr-mode');
+      window.print();
+      setTimeout(() => document.body.classList.remove('print-qr-mode'), 500);
+    });
+
+    document.getElementById('btnShareLine').addEventListener('click', () => {
+      const rows = computeStandings();
+      const entered = rows.reduce((a, r) => a + r.wins, 0);
+      const total = (state.teamCount * (state.teamCount - 1) / 2) * 3;
+      const lines = [
+        '🏸 อัปเดตตารางคะแนนสด BNI FRIENDSHIP BADMINTON CUP 2027',
+        `(บันทึกผลแล้ว ${entered}/${total} ประเภท)`,
+        ''
+      ];
+      rows.forEach(r => {
+        const badge = r.rank <= 4 ? '🟢' : '⚪';
+        const diffStr = r.diff > 0 ? `+${r.diff}` : `${r.diff}`;
+        const note = r.tieReason ? ` [${r.tieReason}]` : '';
+        lines.push(`${badge} อันดับ ${r.rank}: ${r.name} — ${r.wins} คะแนน (ลูกได้เสีย ${diffStr})${note}`);
+      });
+      lines.push('');
+      lines.push('🔗 ดูตารางแข่งและผลสด: ' + (state.publicUrl || 'https://one2joe.github.io/badminton-cup/'));
+      navigator.clipboard.writeText(lines.join('\n'))
+        .then(() => showToast('คัดลอกข้อความสรุปผลแล้ว นำไปวางส่งในกลุ่ม LINE ได้เลย!'));
     });
 
     document.getElementById('btnGoFixtures').addEventListener('click', () => switchTab('fixtures'));

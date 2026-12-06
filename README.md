@@ -8,12 +8,14 @@
 
 ## เว็บแอปและสื่อประชาสัมพันธ์
 
-- [`index.html`](./index.html) — เว็บแอปตารางคะแนนสด กรอกผลรายคอร์ต คำนวณ Tie-Break 4 ขั้นตอน สายตัดเชือก Playoffs และเครื่องคิดเลขค่าสมัครต่อทีม
-- [`poster/bni-badminton-cup-2027-poster.png`](./poster/bni-badminton-cup-2027-poster.png) — โปสเตอร์ประชาสัมพันธ์ฉบับไฟนอล (ขนาด 2160 × 2880 px เรนเดอร์จาก [`poster/poster.html`](./poster/poster.html))
+- [`index.html`](./index.html) — เว็บแอปตารางคะแนนสด กรอกผลรายคอร์ต คำนวณ Tie-Break 4 ขั้นตอน สายตัดเชือก Playoffs ป้ายพิมพ์ QR Code หน้างาน และปุ่มคัดลอกสรุปผลส่ง LINE
+- [`poster/poster-v2.html`](./poster/poster-v2.html) — ต้นฉบับโปสเตอร์ประชาสัมพันธ์ V2 (โทนสนามสว่าง ครบ 4 จังหวัดและมติไฟนอลล่าสุด)
+- [`poster/bni-badminton-cup-2027-poster.png`](./poster/bni-badminton-cup-2027-poster.png) — ภาพโปสเตอร์ประชาสัมพันธ์ V1 (ขนาด 2160 × 2880 px เรนเดอร์จาก [`poster/poster.html`](./poster/poster.html))
 
 ## เอกสารบริหารจัดการแข่งขัน
 
 - [`ANNOUNCEMENT.md`](./ANNOUNCEMENT.md) — ข้อความประชาสัมพันธ์ฉบับไฟนอลสำหรับส่งในกลุ่ม LINE
+- [`ONLINE_AND_LINE_KIT.md`](./ONLINE_AND_LINE_KIT.md) — คู่มือเปิดลิงก์เว็บออนไลน์ (GitHub Pages / Cloudflare Pages) และชุดข้อความติดตามการสมัครในกลุ่ม LINE ครบ 3 จังหวะ
 - [`ANNOUNCEMENT_REVIEW.md`](./ANNOUNCEMENT_REVIEW.md) — บันทึกรีวิวข้อกังวล ช่องโหว่เชิงปฏิบัติ และเหตุผลการปรับแก้ประกาศ
 - [`CHAPTER_ANALYSIS.md`](./CHAPTER_ANALYSIS.md) — ข้อมูลแชพเตอร์ BNI ทั้ง 4 จังหวัดภาคเหนือตอนบน (12 แชพเตอร์) และการวางแผนจำนวนแมตช์
 - [`RULES.md`](./RULES.md) — กติกาและระเบียบการแข่งขันฉบับสมบูรณ์ ระบบคะแนนสะสม และเกณฑ์ตัดสิน Tie-Break 4 ขั้นตอน

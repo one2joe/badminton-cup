@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1200, initial-scale=1.0" />
+  <title>BNI Friendship Badminton Cup 2027 — Poster V2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&family=Montserrat:ital,wght@0,700;0,800;0,900;1,800;1,900&family=Prompt:wght@400;500;600;700&family=Kalam:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 1200px;
+      height: 1312px;
+      overflow: hidden;
+      background: #e9eff5;
+      font-family: 'Kanit', 'Prompt', 'Tahoma', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: geometricPrecision;
+    }
+
+    .poster {
+      position: relative;
+      width: 1200px;
+      height: 1312px;
+      overflow: hidden;
+      background: #eef3f8;
+      color: #1c1f26;
+    }
+
+    /* Background arena photograph */
+    .bg-arena {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 42%;
+      z-index: 1;
+    }
+
+    /* Soft atmospheric wash for effortless readability */
+    .bg-wash {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background:
+        radial-gradient(ellipse 360px 200px at 140px 70px, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.65) 55%, rgba(255, 255, 255, 0) 100%),
+        radial-gradient(ellipse 680px 300px at 610px 180px, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.45) 58%, rgba(255, 255, 255, 0) 100%),
+        linear-gradient(180deg,
+          rgba(255, 255, 255, 0.14) 0%,
+          rgba(255, 255, 255, 0.35) 24%,
+          rgba(255, 255, 255, 0.78) 38%,
+          rgba(255, 255, 255, 0.55) 78%,
+          rgba(255, 255, 255, 0.0) 90%
+        );
+    }
+
+    /* Top-left BNI Brand Block */
+    .brand-block {
+      position: absolute;
+      top: 22px;
+      left: 34px;
+      z-index: 15;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .bni-logo {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 62px;
+      line-height: 0.92;
+      letter-spacing: -2px;
+      color: #CF2030;
+      display: flex;
+      align-items: flex-start;
+      text-shadow: 0 2px 10px rgba(255, 255, 255, 0.9);
+    }
+
+    .bni-logo .reg {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0;
+      margin-left: 2px;
+      margin-top: 38px;
+      color: #CF2030;
+    }
+
+    .brand-region {
+      margin-top: 5px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 17px;
+      letter-spacing: 1.5px;
+      color: #1c1f26;
+      text-transform: uppercase;
+      padding-bottom: 4px;
+      border-bottom: 2px solid #CF2030;
+      width: 100%;
+    }
+
+    .brand-provinces {
+      margin-top: 4px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #252932;
+      letter-spacing: 0.1px;
+      white-space: nowrap;
+    }
+
+    .brand-provinces .dot {
+      color: #CF2030;
+      margin: 0 3px;
+      font-weight: 800;
+    }
+
+    /* Flanking Player Silhouettes */
+    .silhouette-left {
+      position: absolute;
+      top: 154px;
+      left: 22px;
+      width: 214px;
+      height: auto;
+      z-index: 12;
+      filter: drop-shadow(0 6px 14px rgba(180, 20, 34, 0.16));
+      pointer-events: none;
+    }
+
+    .silhouette-right {
+      position: absolute;
+      top: 148px;
+      right: 22px;
+      width: 204px;
+      height: auto;
+      z-index: 12;
+      filter: drop-shadow(0 6px 14px rgba(180, 20, 34, 0.16));
+      pointer-events: none;
+    }
+
+    /* Hero Title Lockup */
+    .hero-title-wrap {
+      position: absolute;
+      top: 40px;
+      left: 255px;
+      width: 710px;
+      z-index: 14;
+      text-align: center;
+    }
+
+    .title-swoosh-svg {
+      position: absolute;
+      top: -32px;
+      left: 52px;
+      width: 650px;
+      height: 225px;
+      pointer-events: none;
+      z-index: 1;
+      overflow: visible;
+    }
+
+    .hero-line-1 {
+      position: relative;
+      z-index: 2;
+      margin-top: 30px;
+      font-family: 'Montserrat', sans-serif;
+      font-style: italic;
+      font-weight: 900;
+      line-height: 0.96;
+      letter-spacing: -1.5px;
+      transform: rotate(-3.2deg);
+      text-shadow:
+        0 3px 0 rgba(255, 255, 255, 0.95),
+        0 6px 16px rgba(255, 255, 255, 0.9);
+    }
+
+    .hero-bni {
+      font-size: 76px;
+      color: #CF2030;
+    }
+
+    .hero-friendship {
+      font-size: 62px;
+      color: #B41422;
+      margin-left: 6px;
+    }
+
+    .hero-line-2 {
+      position: relative;
+      z-index: 2;
+      margin-top: 2px;
+      font-family: 'Montserrat', sans-serif;
+      font-style: italic;
+      font-weight: 900;
+      font-size: 68px;
+      line-height: 1;
+      letter-spacing: -1.8px;
+      color: #191C24;
+      transform: rotate(-3.2deg);
+      text-shadow:
+        0 3px 0 rgba(255, 255, 255, 0.95),
+        0 6px 18px rgba(255, 255, 255, 0.95);
+    }
+
+    .hero-year {
+      display: inline-block;
+      font-size: 32px;
+      font-weight: 900;
+      font-style: italic;
+      color: #FFFFFF;
+      background: linear-gradient(135deg, #CF2030, #A8111E);
+      padding: 4px 14px 3px 12px;
+      border-radius: 999px;
+      vertical-align: middle;
+      margin-left: 6px;
+      margin-top: -10px;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 12px rgba(207, 32, 48, 0.35);
+      text-shadow: none;
+    }
+
+    /* Crimson Skewed Invitation Ribbon */
+    .invite-ribbon {
+      position: absolute;
+      top: 274px;
+      left: 222px;
+      width: 756px;
+      padding: 13px 26px 14px;
+      z-index: 15;
+      background: linear-gradient(95deg, #B51220 0%, #DB1D2E 48%, #B81422 100%);
+      transform: rotate(-1.6deg) skewX(-9deg);
+      border-radius: 6px;
+      box-shadow: 0 8px 20px rgba(165, 16, 28, 0.28);
+      text-align: center;
+    }
+
+    .invite-ribbon-inner {
+      transform: skewX(9deg);
+      color: #FFFFFF;
+    }
+
+    .invite-ribbon .line1 {
+      font-size: 25.5px;
+      font-weight: 700;
+      line-height: 1.28;
+      letter-spacing: 0.2px;
+      color: #FFFFFF;
+    }
+
+    .invite-ribbon .line2 {
+      font-size: 24.5px;
+      font-weight: 600;
+      line-height: 1.28;
+      color: #FFF4F5;
+    }
+
+    /* Subtitle below ribbon */
+    .sub-invite {
+      position: absolute;
+      top: 374px;
+      left: 210px;
+      width: 780px;
+      z-index: 14;
+      text-align: center;
+      font-size: 21px;
+      font-weight: 600;
+      line-height: 1.38;
+      color: #1D2129;
+      text-shadow: 0 1px 8px rgba(255, 255, 255, 0.95);
+    }
+
+    .sub-invite .accent {
+      color: #B81422;
+      font-weight: 700;
+    }
+
+    /* Event Info Strip (Date / Time / Venue) */
+    .info-strip {
+      position: absolute;
+      top: 446px;
+      left: 48px;
+      right: 48px;
+      height: 82px;
+      z-index: 15;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr 1.22fr;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(6px);
+      border-radius: 18px;
+      padding: 0 18px;
+      box-shadow: 0 4px 18px rgba(20, 30, 45, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+    }
+
+    .info-col {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 13px;
+      padding: 0 14px;
+      position: relative;
+    }
+
+    .info-col + .info-col::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      bottom: 10px;
+      width: 1.5px;
+      background: #CBD2DC;
+    }
+
+    .info-icon {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .info-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+    }
+
+    .info-text .main {
+      font-size: 21px;
+      font-weight: 700;
+      color: #181B22;
+    }
+
+    .info-text .sub {
+      font-size: 19px;
+      font-weight: 600;
+      color: #262B35;
+    }
+
+    .info-text .venue-name {
+      font-family: 'Montserrat', 'Kanit', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      color: #B81422;
+      line-height: 1.2;
+    }
+
+    .info-text .venue-sub {
+      font-size: 16.5px;
+      font-weight: 600;
+      color: #353B47;
+    }
+
+    /* Main White Card */
+    .main-card {
+      position: absolute;
+      top: 542px;
+      left: 44px;
+      right: 44px;
+      z-index: 16;
+      background: rgba(255, 255, 255, 0.97);
+      border-radius: 26px;
+      padding: 24px 30px 22px;
+      box-shadow:
+        0 14px 36px rgba(15, 25, 40, 0.14),
+        0 2px 6px rgba(15, 25, 40, 0.06);
+      border: 1px solid rgba(255, 255, 255, 1);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.96fr;
+      gap: 28px;
+      position: relative;
+    }
+
+    .card-grid::after {
+      content: "";
+      position: absolute;
+      top: 8px;
+      bottom: 8px;
+      left: 53.6%;
+      width: 1.5px;
+      background: linear-gradient(180deg, rgba(207, 32, 48, 0.08), rgba(207, 32, 48, 0.28), rgba(207, 32, 48, 0.08));
+    }
+
+    /* Section Pill Headers */
+    .pill-header {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      background: linear-gradient(90deg, #C81929 0%, #E02435 100%);
+      color: #FFFFFF;
+      padding: 7px 24px 7px 8px;
+      border-radius: 999px;
+      margin-bottom: 15px;
+      box-shadow: 0 4px 12px rgba(207, 32, 48, 0.25);
+    }
+
+    .pill-icon-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #9B0F1C;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .pill-header span {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    /* Bullet Lists */
+    .bullet-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .bullet-list li {
+      position: relative;
+      padding-left: 22px;
+      font-size: 18.5px;
+      font-weight: 500;
+      line-height: 1.42;
+      color: #1F242D;
+    }
+
+    .bullet-list li::before {
+      content: "";
+      position: absolute;
+      left: 2px;
+      top: 9px;
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      background: #CF2030;
+    }
+
+    .bullet-list strong {
+      font-weight: 700;
+      color: #12151B;
+    }
+
+    .hl-yellow {
+      background: linear-gradient(180deg, rgba(255, 240, 130, 0) 15%, #FFF199 15%, #FFF199 92%, rgba(255, 240, 130, 0) 92%);
+      padding: 0 5px;
+      border-radius: 4px;
+      font-weight: 700;
+      color: #14171E;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    /* 3 Categories Visual Strip */
+    .categories-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 7px;
+      margin-bottom: 2px;
+      padding: 7px 14px;
+      background: #F7F8FA;
+      border: 1px solid #E6EAEF;
+      border-radius: 12px;
+      width: fit-content;
+    }
+
+    .cat-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 18px;
+      font-weight: 700;
+      color: #1A1E26;
+    }
+
+    .cat-sep {
+      width: 1.5px;
+      height: 20px;
+      background: #CFD6DF;
+    }
+
+    /* Blush Pink Registration Callout Box */
+    .register-box {
+      margin-top: 15px;
+      background: linear-gradient(135deg, #FDF0F1 0%, #FCE5E7 100%);
+      border: 1.5px solid #F5C6CB;
+      border-radius: 16px;
+      padding: 14px 18px 15px;
+    }
+
+    .register-box-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .register-box-title {
+      font-size: 18.5px;
+      font-weight: 700;
+      font-style: italic;
+      line-height: 1.32;
+      color: #B81422;
+    }
+
+    .reg-steps {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding-left: 34px;
+    }
+
+    .reg-steps li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 18px;
+      font-weight: 600;
+      color: #1D2129;
+    }
+
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #CF2030;
+      color: #FFFFFF;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Registration Period Red CTA Banner */
+    .cta-banner {
+      margin-top: 20px;
+      background: linear-gradient(90deg, #AC101D 0%, #D91E2E 50%, #AC101D 100%);
+      border-radius: 999px;
+      padding: 12px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      box-shadow: 0 7px 18px rgba(185, 18, 32, 0.30);
+    }
+
+    .cta-text {
+      font-size: 31px;
+      font-weight: 700;
+      color: #FFFFFF;
+      letter-spacing: 0.2px;
+      line-height: 1.15;
+    }
+
+    .cta-date {
+      color: #FFE866;
+      font-weight: 800;
+    }
+
+    /* Footnote Box */
+    .footnote-box {
+      margin: 14px auto 0;
+      max-width: 750px;
+      border: 1.5px solid #E39DA3;
+      background: #FFFDFD;
+      border-radius: 14px;
+      padding: 10px 22px;
+      text-align: center;
+      font-size: 17.5px;
+      font-weight: 500;
+      line-height: 1.48;
+      color: #252A34;
+    }
+
+    .footnote-box strong {
+      font-weight: 700;
+      color: #B81422;
+    }
+
+    /* Bottom Crimson Wave Footer */
+    .footer-wave-wrap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 145px;
+      z-index: 18;
+      pointer-events: none;
+    }
+
+    .footer-wave-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .footer-content {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 18px;
+      z-index: 20;
+      text-align: center;
+      color: #FFFFFF;
+    }
+
+    .footer-script {
+      font-family: 'Kalam', cursive;
+      font-weight: 700;
+      font-size: 36px;
+      line-height: 1.12;
+      letter-spacing: 0.6px;
+      color: #FFFFFF;
+      text-shadow: 0 2px 8px rgba(90, 5, 12, 0.38);
+    }
+
+    .footer-script .bdot {
+      color: #FFE866;
+      margin: 0 10px;
+      font-size: 26px;
+      vertical-align: middle;
+    }
+
+    .footer-tagline {
+      margin-top: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      font-family: 'Montserrat', sans-serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 18.5px;
+      letter-spacing: 0.5px;
+      color: #FFF4F5;
+    }
+
+    .footer-tagline .rule {
+      display: inline-block;
+      width: 58px;
+      height: 1.5px;
+      background: rgba(255, 255, 255, 0.65);
+    }
+
+    /* Foreground Photorealistic Props — Cleanly Layered ABOVE Card & Footer */
+    .prop-shuttlecock {
+      position: absolute;
+      left: 12px;
+      bottom: 4px;
+      width: 212px;
+      height: auto;
+      z-index: 30;
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.35));
+      pointer-events: none;
+    }
+
+    .prop-racket {
+      position: absolute;
+      right: -52px;
+      bottom: -44px;
+      width: 274px;
+      height: auto;
+      z-index: 30;
+      transform: rotate(-10deg);
+      filter: drop-shadow(-6px 10px 16px rgba(0, 0, 0, 0.28));
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="poster">
+    <!-- Background Arena -->
+    <img class="bg-arena" src="v2-assets/arena-bg.png" alt="Indoor Badminton Arena" />
+    <div class="bg-wash"></div>
+
+    <!-- Top-Left BNI Upper North Header (Removed NORTH REGION 2) -->
+    <div class="brand-block">
+      <div class="bni-logo">BNI<span class="reg">®</span></div>
+      <div class="brand-region">UPPER NORTH</div>
+      <div class="brand-provinces">
+        เชียงใหม่<span class="dot">•</span>ลำพูน<span class="dot">•</span>ลำปาง<span class="dot">•</span>เชียงราย
+      </div>
+    </div>
+
+    <!-- Clean Athletic Player Silhouettes (Zero extra shafts, normal racket length) -->
+    <img class="silhouette-left" src="v2-assets/player-left-cutout.png" alt="Male Badminton Player" />
+    <img class="silhouette-right" src="v2-assets/player-right-cutout.png" alt="Female Badminton Player" />
+
+    <!-- Hero Title + Crisp Vector Swoosh & Shuttlecock Emblem -->
+    <div class="hero-title-wrap">
+      <svg class="title-swoosh-svg" viewBox="0 0 650 225" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Sweeping Crimson Double Arc (Cleanly framing above title with breathing room above 2027) -->
+        <path d="M98 48 C 235 8, 415 0, 526 32 C 578 46, 616 72, 622 104" stroke="#CF2030" stroke-width="10" stroke-linecap="round" fill="none" />
+        <path d="M128 62 C 258 26, 412 20, 504 49" stroke="#E83B4A" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.85" />
+        <!-- Clean Vector Shuttlecock Icon Perched Top-Right -->
+        <g transform="translate(526, 32) rotate(36)">
+          <!-- White backing glow -->
+          <circle cx="0" cy="0" r="34" fill="#FFFFFF" opacity="0.96" />
+          <!-- Feathers fan -->
+          <path d="M-24 -26 L-12 6 L12 6 L24 -26 C14 -32, -14 -32, -24 -26 Z" fill="#FFFFFF" stroke="#CF2030" stroke-width="4.2" stroke-linejoin="round" />
+          <line x1="-11" y1="-29" x2="-6" y2="5" stroke="#CF2030" stroke-width="3" stroke-linecap="round" />
+          <line x1="0" y1="-30" x2="0" y2="5" stroke="#CF2030" stroke-width="3" stroke-linecap="round" />
+          <line x1="11" y1="-29" x2="6" y2="5" stroke="#CF2030" stroke-width="3" stroke-linecap="round" />
+          <!-- Cross thread band -->
+          <path d="M-16 -10 Q0 -6 16 -10" stroke="#CF2030" stroke-width="3" fill="none" />
+          <!-- Cork dome -->
+          <path d="M-12 6 C-12 21, 12 21, 12 6 Z" fill="#CF2030" stroke="#CF2030" stroke-width="3" stroke-linejoin="round" />
+          <path d="M-7 10 C-6 15, 6 15, 7 10" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.8" />
+        </g>
+      </svg>
+
+      <div class="hero-line-1">
+        <span class="hero-bni">BNI</span><span class="hero-friendship">Friendship</span>
+      </div>
+      <div class="hero-line-2">
+        Badminton Cup<span class="hero-year">2027</span>
+      </div>
+    </div>
+
+    <!-- Invitation Crimson Ribbon (Uniform Crisp White across all 4 provinces) -->
+    <div class="invite-ribbon">
+      <div class="invite-ribbon-inner">
+        <div class="line1">ขอเชิญชวนสมาชิก BNI เชียงใหม่ ลำพูน ลำปาง และเชียงราย</div>
+        <div class="line2">เข้าร่วมการแข่งขันแบดมินตันเชื่อมสัมพันธ์ระหว่างแชพเตอร์</div>
+      </div>
+    </div>
+
+    <!-- Warm Subtitle (Removed North Region 2 & BNI Family collision) -->
+    <div class="sub-invite">
+      มาร่วมสนุก ออกกำลังกาย สร้างมิตรภาพ และกระชับความสัมพันธ์<br />
+      ของชาว <span class="accent">BNI ภาคเหนือตอนบน</span>
+    </div>
+
+    <!-- Event Key Details Strip -->
+    <div class="info-strip">
+      <!-- Date -->
+      <div class="info-col">
+        <div class="info-icon">
+          <svg width="46" height="46" viewBox="0 0 48 48" fill="none">
+            <rect x="5" y="9" width="38" height="34" rx="6" stroke="#CF2030" stroke-width="3.4" fill="#FFFFFF" />
+            <path d="M5 18H43" stroke="#CF2030" stroke-width="3.4" />
+            <path d="M15 4V12M33 4V12" stroke="#CF2030" stroke-width="3.6" stroke-linecap="round" />
+            <rect x="12" y="24" width="6" height="5" rx="1.2" fill="#CF2030" />
+            <rect x="21" y="24" width="6" height="5" rx="1.2" fill="#CF2030" />
+            <rect x="30" y="24" width="6" height="5" rx="1.2" fill="#CF2030" />
+            <rect x="12" y="32" width="6" height="5" rx="1.2" fill="#CF2030" />
+            <rect x="21" y="32" width="6" height="5" rx="1.2" fill="#CF2030" />
+          </svg>
+        </div>
+        <div class="info-text">
+          <span class="main">วันเสาร์ที่</span>
+          <span class="main">20 กุมภาพันธ์ 2570</span>
+        </div>
+      </div>
+
+      <!-- Time -->
+      <div class="info-col">
+        <div class="info-icon">
+          <svg width="46" height="46" viewBox="0 0 48 48" fill="none">
+            <circle cx="24" cy="24" r="19" stroke="#CF2030" stroke-width="3.6" fill="#FFFFFF" />
+            <path d="M24 13V24.5L31.5 29" stroke="#CF2030" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div class="info-text">
+          <span class="sub">ลงทะเบียน 08.30 น.</span>
+          <span class="main">แข่งขัน 09.00 – 18.00 น.</span>
+        </div>
+      </div>
+
+      <!-- Venue -->
+      <div class="info-col">
+        <div class="info-icon">
+          <svg width="46" height="46" viewBox="0 0 48 48" fill="none">
+            <path d="M24 4C15.7 4 9 10.7 9 19C9 30.2 24 44 24 44C24 44 39 30.2 39 19C39 10.7 32.3 4 24 4Z" fill="#CF2030" />
+            <circle cx="24" cy="19" r="6.5" fill="#FFFFFF" />
+          </svg>
+        </div>
+        <div class="info-text">
+          <span class="sub" style="font-size:15.5px;color:#555D6B;font-weight:600;">สนามแข่งขัน</span>
+          <span class="venue-name">On Court Badminton</span>
+          <span class="venue-sub">(เหมาสนามทั้ง 10 คอร์ต)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main White Information Card -->
+    <div class="main-card">
+      <div class="card-grid">
+        <!-- Left Column: Format -->
+        <div>
+          <div class="pill-header">
+            <div class="pill-icon-circle">
+              <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
+                <g transform="rotate(35 16 16)">
+                  <path d="M8 5 L12 18 L20 18 L24 5 C19 2, 13 2, 8 5 Z" fill="#FFFFFF" />
+                  <path d="M12 19 C12 25, 20 25, 20 19 Z" fill="#FFE866" />
+                </g>
+              </svg>
+            </div>
+            <span>รูปแบบการแข่งขัน (เบื้องต้น)</span>
+          </div>
+
+          <ul class="bullet-list">
+            <li>แข่งขันประเภททีม โดย <strong>1 แชพเตอร์ส่งตัวแทน 1 ทีม</strong></li>
+            <li>แข่งขันแบบพบกันหมดระหว่างแชพเตอร์ เพื่อเก็บคะแนนสะสม</li>
+            <li>
+              การพบกันแต่ละครั้งประกอบด้วย <strong>3 ประเภท</strong>
+              <div class="categories-row">
+                <!-- หญิงคู่ -->
+                <span class="cat-item">
+                  <svg width="26" height="24" viewBox="0 0 30 26" fill="none">
+                    <circle cx="9" cy="5.5" r="3" fill="#EC4899" />
+                    <path d="M5 17.5 L7.2 10.5 H10.8 L13 17.5 H10.8 V23.5 H7.2 V17.5 Z" fill="#EC4899" />
+                    <circle cx="21" cy="5.5" r="3" fill="#EC4899" />
+                    <path d="M17 17.5 L19.2 10.5 H22.8 L25 17.5 H22.8 V23.5 H19.2 V17.5 Z" fill="#EC4899" />
+                  </svg>
+                  หญิงคู่
+                </span>
+                <span class="cat-sep"></span>
+                <!-- คู่ผสม -->
+                <span class="cat-item">
+                  <svg width="26" height="24" viewBox="0 0 30 26" fill="none">
+                    <circle cx="9" cy="5.5" r="3" fill="#2563EB" />
+                    <path d="M5.5 10.5 H12.5 V17.5 H11 V23.5 H7 V17.5 H5.5 Z" fill="#2563EB" />
+                    <circle cx="21" cy="5.5" r="3" fill="#EC4899" />
+                    <path d="M17 17.5 L19.2 10.5 H22.8 L25 17.5 H22.8 V23.5 H19.2 V17.5 Z" fill="#EC4899" />
+                  </svg>
+                  คู่ผสม
+                </span>
+                <span class="cat-sep"></span>
+                <!-- ชายคู่ -->
+                <span class="cat-item">
+                  <svg width="26" height="24" viewBox="0 0 30 26" fill="none">
+                    <circle cx="9" cy="5.5" r="3" fill="#2563EB" />
+                    <path d="M5.5 10.5 H12.5 V17.5 H11 V23.5 H7 V17.5 H5.5 Z" fill="#2563EB" />
+                    <circle cx="21" cy="5.5" r="3" fill="#2563EB" />
+                    <path d="M17.5 10.5 H24.5 V17.5 H23 V23.5 H19 V17.5 H17.5 Z" fill="#2563EB" />
+                  </svg>
+                  ชายคู่
+                </span>
+              </div>
+            </li>
+            <li>รอบเก็บคะแนนแข่งประเภทละ <strong>1 เกม 21 แต้ม</strong> (ชนะประเภทละ 1 คะแนน)</li>
+            <li>นักกีฬาห้ามลงซ้ำประเภทในการพบกับแชพเตอร์เดียวกัน แต่สามารถสลับเปลี่ยนผู้เล่นเมื่อพบแชพเตอร์ถัดไปได้</li>
+            <li>ทีมที่มีคะแนนสะสมสูงสุด <strong>4 อันดับแรก</strong> ผ่านเข้าสู่รอบรองชนะเลิศ <span style="white-space:nowrap;">เพื่อชิงแชมป์ต่อไป</span></li>
+          </ul>
+        </div>
+
+        <!-- Right Column: Eligibility & How to Apply -->
+        <div>
+          <div class="pill-header">
+            <div class="pill-icon-circle">
+              <svg width="22" height="22" viewBox="0 0 28 28" fill="none">
+                <circle cx="14" cy="9" r="3.6" fill="#FFFFFF" />
+                <path d="M8.5 21 C8.5 17 11 15 14 15 C17 15 19.5 17 19.5 21 Z" fill="#FFFFFF" />
+                <circle cx="6.8" cy="11.2" r="2.5" fill="#FFFFFF" opacity="0.85" />
+                <path d="M3 20.5 C3 17.8 4.8 16.3 7.2 16.3" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" opacity="0.85" />
+                <circle cx="21.2" cy="11.2" r="2.5" fill="#FFFFFF" opacity="0.85" />
+                <path d="M25 20.5 C25 17.8 23.2 16.3 20.8 16.3" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" opacity="0.85" />
+              </svg>
+            </div>
+            <span>เงื่อนไขการสมัคร</span>
+          </div>
+
+          <ul class="bullet-list">
+            <li><span class="hl-yellow">นักกีฬาต้องเป็นสมาชิก BNI ปัจจุบัน</span><br /><span class="hl-yellow">ของแชพเตอร์เท่านั้น</span></li>
+            <li>นักกีฬาขั้นต่ำทีมละ <strong>6 คน</strong> (ชาย 3 คน และหญิง 3 คน)</li>
+            <li>สามารถมีนักกีฬาสำรองได้</li>
+            <li>แต่งตั้งกัปตันทีมหรือผู้ประสานงานแชพเตอร์ละ 1 คน</li>
+          </ul>
+
+          <div class="register-box">
+            <div class="register-box-head">
+              <svg width="36" height="36" viewBox="0 0 40 40" fill="none" style="flex-shrink:0;margin-top:2px;">
+                <path d="M32 8 L15 15 H9 C7.3 15 6 16.3 6 18 V22 C6 23.7 7.3 25 9 25 H15 L32 32 V8 Z" fill="#CF2030" />
+                <path d="M13 25 L15.5 33 H11.5 L9.5 25" fill="#9E1220" />
+                <path d="M35.5 15.5 C37 17.2 37 22.8 35.5 24.5" stroke="#CF2030" stroke-width="2.8" stroke-linecap="round" />
+              </svg>
+              <div class="register-box-title">
+                ขอให้แชพเตอร์ที่สนใจเข้าร่วมการแข่งขัน<br />
+                พิมพ์แจ้งข้อมูลในกลุ่มนี้ได้เลย ดังนี้
+              </div>
+            </div>
+            <ol class="reg-steps">
+              <li><span class="step-num">1</span>ชื่อแชพเตอร์</li>
+              <li><span class="step-num">2</span>ชื่อกัปตันทีมหรือผู้ประสานงาน</li>
+              <li><span class="step-num">3</span>เบอร์โทรศัพท์ติดต่อ</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <!-- Registration Period CTA Banner -->
+      <div class="cta-banner">
+        <svg width="42" height="42" viewBox="0 0 44 44" fill="none" style="flex-shrink:0;">
+          <rect x="5" y="8" width="34" height="31" rx="6" stroke="#FFFFFF" stroke-width="3.2" fill="none" />
+          <path d="M5 17H39" stroke="#FFFFFF" stroke-width="3.2" />
+          <path d="M14 4V11M30 4V11" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" />
+          <path d="M15.5 27.5 L20 32 L29.5 22.5" stroke="#FFE866" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <div class="cta-text">
+          เปิดรับสมัครตั้งแต่วันนี้ – <span class="cta-date">31 ธันวาคม 2569</span>
+        </div>
+      </div>
+
+      <!-- Footnote -->
+      <div class="footnote-box">
+        <strong>หมายเหตุ:</strong> รายละเอียดกติกาฉบับสมบูรณ์ ตารางการแข่งขัน <span class="hl-yellow">และค่าสมัคร</span><br />
+        จะแจ้งให้ทราบอีกครั้งหลังจากสรุปจำนวนแชพเตอร์ที่เข้าร่วมเรียบร้อยแล้ว
+      </div>
+    </div>
+
+    <!-- Bottom Crimson Wave Footer (Zero collision with BNI Family) -->
+    <div class="footer-wave-wrap">
+      <svg class="footer-wave-svg" viewBox="0 0 1200 145" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="footerRedGrad" x1="0" y1="0" x2="1" y2="0.2">
+            <stop offset="0%" stop-color="#A8101C" />
+            <stop offset="50%" stop-color="#D21C2C" />
+            <stop offset="100%" stop-color="#A30F1B" />
+          </linearGradient>
+        </defs>
+        <path d="M0,44 C320,16 740,8 1200,26 L1200,145 L0,145 Z" fill="url(#footerRedGrad)" />
+        <path d="M0,44 C320,16 740,8 1200,26" stroke="#FFFFFF" stroke-width="4" fill="none" opacity="0.55" />
+      </svg>
+    </div>
+
+    <div class="footer-content">
+      <div class="footer-script">
+        Friendship<span class="bdot">•</span>Teamwork<span class="bdot">•</span>Networking
+      </div>
+      <div class="footer-tagline">
+        <span class="rule"></span>
+        <span>Different Chapters, One BNI Community.</span>
+        <span class="rule"></span>
+      </div>
+    </div>
+
+    <!-- Foreground Photorealistic Props (Cleanly on TOP — zero melting/clipping!) -->
+    <img class="prop-shuttlecock" src="v2-assets/shuttlecock-cutout.png" alt="Badminton Feather Shuttlecock" />
+    <img class="prop-racket" src="v2-assets/racket-cutout.png" alt="Badminton Racket" />
+  </div>
+</body>
+</html>
