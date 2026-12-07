@@ -352,7 +352,7 @@
           <span class="kbd-hint">1</span><span>สนามสด &amp; อันดับ</span>
         </button>
         <button type="button" class="clip-tab-btn" role="tab" aria-selected="false" tabindex="-1" data-tab="courts">
-          <span class="kbd-hint">2</span><span>ผังสนาม 2×5</span>
+          <span class="kbd-hint">2</span><span>ผังสนาม</span>
         </button>
         <button type="button" class="clip-tab-btn" role="tab" aria-selected="false" tabindex="-1" data-tab="playoffs">
           <span class="kbd-hint">3</span><span>สายชิงแชมป์</span>
@@ -409,7 +409,7 @@
 
       <section class="card-surface pane" id="viewCourts" style="display:none;">
         <div class="pane-head">
-          <div class="pane-title"><span class="truncate" id="emilFloorTitle">ผังสนามจริง 2×5 (OnCourt ดอยสะเก็ด 10 สนาม)</span></div>
+          <div class="pane-title"><span class="truncate" id="emilFloorTitle">ผังสนามจริง (OnCourt ดอยสะเก็ด 10 สนาม)</span></div>
           <div style="display:flex;gap:8px;align-items:center;flex-shrink:0;">
             <button type="button" class="emil-btn" id="btnFlipRow2" style="height:28px;">สลับเลขแถวล่าง: เรียง 6 → 10</button>
             <span class="pill-tag">สนาม 10 เปิดสำหรับซ้อมมือ</span>
@@ -780,7 +780,7 @@
 
       renderFlipLeaderboard(standings);
 
-      document.getElementById('emilFloorTitle').textContent = `ผังสนามจริง 2×5 (OnCourt ดอยสะเก็ด 10 สนาม) • รอบเวลาที่ ${slotObj.slot} (${slotObj.time})`;
+      document.getElementById('emilFloorTitle').textContent = `ผังสนามจริง (OnCourt ดอยสะเก็ด 10 สนาม) • รอบเวลาที่ ${slotObj.slot} (${slotObj.time})`;
       document.getElementById('btnFlipRow2').textContent = state.row2Snake ? 'สลับเลขแถวล่าง: วนตัวยู 10 ← 6' : 'สลับเลขแถวล่าง: เรียง 6 → 10';
       const courtMap = {};
       for (let z = 0; z < 3; z++) CATEGORIES.forEach((c, cIdx) => { courtMap[z * 3 + cIdx + 1] = { pair: slotObj.ties[z], cat: c, zone: ZONE_INFO[z].name }; });

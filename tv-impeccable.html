@@ -373,7 +373,7 @@
           <span class="kbd-chalk">1</span><span>กระดานหลัก</span>
         </button>
         <button type="button" class="imp-tab-btn" role="tab" aria-selected="false" tabindex="-1" data-tab="floor10">
-          <span class="kbd-chalk">2</span><span>ผังสนาม 2×5</span>
+          <span class="kbd-chalk">2</span><span>ผังสนาม</span>
         </button>
         <button type="button" class="imp-tab-btn" role="tab" aria-selected="false" tabindex="-1" data-tab="matrix">
           <span class="kbd-chalk">3</span><span>ตารางไขว้</span>
@@ -453,7 +453,7 @@
 
       <section class="mat-panel stage-full-12" id="secFloor10" style="display:none;">
         <div class="board-head">
-          <div class="board-title"><span class="truncate" id="impFloor10Heading">ผังสนามจริง 2×5 (OnCourt ดอยสะเก็ด 10 สนาม)</span></div>
+          <div class="board-title"><span class="truncate" id="impFloor10Heading">ผังสนามจริง (OnCourt ดอยสะเก็ด 10 สนาม)</span></div>
           <div style="display:flex;gap:8px;align-items:center;flex-shrink:0;">
             <button type="button" class="court-btn" id="btnFlipRow2" style="height:28px;">สลับเลขแถวล่าง: เรียง 6 → 10</button>
             <span class="board-sub">จุดสีทอง ● แสดงฝั่งที่ชนะ</span>
@@ -728,7 +728,7 @@
         tbody.appendChild(tr);
       });
 
-      document.getElementById('impFloor10Heading').textContent = `ผังสนามจริง 2×5 (OnCourt ดอยสะเก็ด 10 สนาม) • รอบเวลาที่ ${slotObj.slot} (${slotObj.time})`;
+      document.getElementById('impFloor10Heading').textContent = `ผังสนามจริง (OnCourt ดอยสะเก็ด 10 สนาม) • รอบเวลาที่ ${slotObj.slot} (${slotObj.time})`;
       document.getElementById('btnFlipRow2').textContent = state.row2Snake ? 'สลับเลขแถวล่าง: วนตัวยู 10 ← 6' : 'สลับเลขแถวล่าง: เรียง 6 → 10';
       const courtMap = {};
       for (let z = 0; z < 3; z++) CATEGORIES.forEach((c, idx) => { courtMap[z * 3 + idx + 1] = { pair: slotObj.ties[z], cat: c, zone: ZONES[z].name }; });

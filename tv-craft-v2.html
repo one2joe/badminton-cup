@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#f4f6f9" id="metaThemeColor" />
-  <title>ผังสนามสด 2×5 — Friendship Badminton Cup 2027 (Craft V2)</title>
+  <title>ผังสนามสด — Friendship Badminton Cup 2027 (Craft V2)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -671,13 +671,13 @@
         </div>
         <div class="event-heading">
           <h1 class="truncate">FRIENDSHIP BADMINTON CUP 2027</h1>
-          <p class="truncate">ผังสนาม 2×5 สด • เชียงใหม่ • ลำพูน • ลำปาง • เชียงราย (OnCourt ดอยสะเก็ด)</p>
+          <p class="truncate">ผังสนามสด • เชียงใหม่ • ลำพูน • ลำปาง • เชียงราย (OnCourt ดอยสะเก็ด)</p>
         </div>
       </div>
 
       <nav class="bar-center" role="tablist" aria-label="สลับมุมมอง (กดเลข 1-3)">
         <button type="button" class="view-tab active" role="tab" aria-selected="true" tabindex="0" data-view="floor">
-          <span class="kbd-chip">1</span><span>ผังสนาม 2×5 + อันดับ</span>
+          <span class="kbd-chip">1</span><span>ผังสนาม + อันดับ</span>
         </button>
         <button type="button" class="view-tab" role="tab" aria-selected="false" tabindex="-1" data-view="matrix">
           <span class="kbd-chip">2</span><span>ตารางพบกันหมด</span>
@@ -744,7 +744,7 @@
       <!-- VIEW A LEFT (8 COLS): TRUE 2x5 VENUE FLOOR BENTO -->
       <section class="card pane-8" id="paneFloor">
         <div class="pane-head">
-          <h2 class="pane-title truncate" id="v2FloorTitle">ผังสนามจริง 2×5 (สนาม 1 ถึง สนาม 10)</h2>
+          <h2 class="pane-title truncate" id="v2FloorTitle">ผังสนามจริง (สนาม 1 ถึง สนาม 10)</h2>
           <button type="button" class="ctrl-btn" id="btnFlipRow2" style="height:28px;flex-shrink:0;">สลับเลขแถวล่าง: เรียง 6 → 10</button>
         </div>
 
@@ -1148,7 +1148,7 @@
         cutBadge.textContent = 'คัด 4 ทีม';
       }
 
-      document.getElementById('v2FloorTitle').textContent = `ผังสนามจริง 2×5 (สนาม 1–10) • รอบเวลาที่ ${slotObj.slot} (${slotObj.time})`;
+      document.getElementById('v2FloorTitle').textContent = `ผังสนามจริง (สนาม 1–10) • รอบเวลาที่ ${slotObj.slot} (${slotObj.time})`;
       document.getElementById('btnFlipRow2').textContent =
         state.row2Snake ? 'สลับเลขแถวล่าง: วนตัวยู 10 ← 6' : 'สลับเลขแถวล่าง: เรียง 6 → 10';
 

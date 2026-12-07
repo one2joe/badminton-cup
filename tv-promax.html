@@ -430,7 +430,7 @@
           <span class="kbd-pm">1</span><span>กระดานหลัก</span>
         </button>
         <button type="button" class="ds-tab" role="tab" aria-selected="false" tabindex="-1" data-view="courts10">
-          <span class="kbd-pm">2</span><span>ผังสนาม 2×5</span>
+          <span class="kbd-pm">2</span><span>ผังสนาม</span>
         </button>
         <button type="button" class="ds-tab" role="tab" aria-selected="false" tabindex="-1" data-view="playoffs">
           <span class="kbd-pm">3</span><span>สายชิงแชมป์</span>
@@ -479,9 +479,9 @@
       </section>
 
       <!-- VIEW 2: AUTHENTIC 2x5 COURT MAP -->
-      <section class="ds-card col-12" id="pmCourts10Pane" style="display:none;" aria-label="ผังสนามจริง 2x5">
+      <section class="ds-card col-12" id="pmCourts10Pane" style="display:none;" aria-label="ผังสนามจริง">
         <div class="sec-head">
-          <h2 class="sec-title truncate" id="pmCourts10Title">ผังสนามจริง 2×5 (OnCourt ดอยสะเก็ด 10 สนาม)</h2>
+          <h2 class="sec-title truncate" id="pmCourts10Title">ผังสนามจริง (OnCourt ดอยสะเก็ด 10 สนาม)</h2>
           <div style="display:flex;gap:8px;align-items:center;flex-shrink:0;">
             <button type="button" class="ds-btn" id="btnFlipRow2" style="height:28px;">สลับเลขแถวล่าง: เรียง 6 → 10</button>
             <span class="sem-badge info">✓ = จบแล้ว • ◉ = กำลังแข่ง</span>
@@ -803,7 +803,7 @@
         stList.appendChild(btn);
       });
 
-      document.getElementById('pmCourts10Title').textContent = `ผังสนามจริง 2×5 (OnCourt ดอยสะเก็ด 10 สนาม) • รอบเวลาที่ ${slotObj.slot} (${slotObj.time})`;
+      document.getElementById('pmCourts10Title').textContent = `ผังสนามจริง (OnCourt ดอยสะเก็ด 10 สนาม) • รอบเวลาที่ ${slotObj.slot} (${slotObj.time})`;
       document.getElementById('btnFlipRow2').textContent = state.row2Snake ? 'สลับเลขแถวล่าง: วนตัวยู 10 ← 6' : 'สลับเลขแถวล่าง: เรียง 6 → 10';
       const courtMap = {};
       for (let z = 0; z < 3; z++) CATEGORIES.forEach((c, idx) => { courtMap[z * 3 + idx + 1] = { pair: slotObj.ties[z], cat: c, zone: ZONES[z].name }; });

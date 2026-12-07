@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#08221a" id="metaThemeColor" />
   <title>กระดานสนามสด &amp; อันดับคะแนน — Friendship Badminton Cup 2027</title>
-  <meta name="description" content="กระดานแสดงผลคะแนนสด ผังสนาม 2x5 (10 สนาม) และสายชิงแชมป์ งาน Friendship Badminton Cup 2027" />
+  <meta name="description" content="กระดานแสดงผลคะแนนสด ผังสนาม (10 สนาม) และสายชิงแชมป์ งาน Friendship Badminton Cup 2027" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Host+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -691,7 +691,7 @@
           <span class="kbd-mini">1</span><span>สนามสด &amp; อันดับ</span>
         </button>
         <button type="button" class="u-tab" role="tab" aria-selected="false" tabindex="-1" data-view="courts">
-          <span class="kbd-mini">2</span><span>ผังสนาม 2×5</span>
+          <span class="kbd-mini">2</span><span>ผังสนาม</span>
         </button>
         <button type="button" class="u-tab" role="tab" aria-selected="false" tabindex="-1" data-view="matrix">
           <span class="kbd-mini">3</span><span>ตารางพบกันหมด</span>
@@ -800,7 +800,7 @@
       <!-- VIEW 2: AUTHENTIC 2x5 VENUE COURT MAP -->
       <section class="u-card col-full-12" id="viewCourts10" hidden>
         <div class="sec-bar">
-          <h2 id="courts10Heading" class="truncate">ผังสนามจริง 2×5 (แถวละ 5 สนาม คั่นทางเดินกลาง)</h2>
+          <h2 id="courts10Heading" class="truncate">ผังสนามจริง (แถวละ 5 สนาม คั่นทางเดินกลาง)</h2>
           <div style="display:flex;gap:8px;align-items:center;flex-shrink:0;">
             <button type="button" class="u-btn" id="btnFlipRow2" style="height:28px;">สลับเลขแถวล่าง: เรียง 6 → 10</button>
             <span class="u-pill">แตะสนาม 1–9 เพื่อลงแต้ม · สนาม 10 ซ้อมมือ</span>
@@ -1644,7 +1644,7 @@
       renderFlipStandings(standings);
 
       document.getElementById('courts10Heading').textContent =
-        `ผังสนามจริง 2×5 (OnCourt ดอยสะเก็ด 10 สนาม) · รอบเวลาที่ ${slotObj.slot} (${slotObj.time})`;
+        `ผังสนามจริง (OnCourt ดอยสะเก็ด 10 สนาม) · รอบเวลาที่ ${slotObj.slot} (${slotObj.time})`;
       document.getElementById('btnFlipRow2').textContent =
         state.row2Snake ? 'สลับเลขแถวล่าง: วนตัวยู 10 ← 6' : 'สลับเลขแถวล่าง: เรียง 6 → 10';
 

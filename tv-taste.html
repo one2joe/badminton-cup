@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#121210" id="metaThemeColor" />
   <title>กระดานแสดงผลสนามสด — Friendship Badminton Cup 2027 (Design Taste 2.5)</title>
-  <meta name="description" content="กระดานแสดงผลคะแนนสด ผังสนาม 2x5 และสายชิงแชมป์ สไตล์ Editorial Minimal สำหรับจอกลางสนาม" />
+  <meta name="description" content="กระดานแสดงผลคะแนนสด ผังสนาม และสายชิงแชมป์ สไตล์ Editorial Minimal สำหรับจอกลางสนาม" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500&family=Host+Grotesk:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -593,7 +593,7 @@
             <span class="kbd-ed">1</span><span>สนามสด</span>
           </button>
           <button type="button" class="nav__link" role="tab" aria-selected="false" tabindex="-1" data-screen="courts">
-            <span class="kbd-ed">2</span><span>ผังสนาม 2×5</span>
+            <span class="kbd-ed">2</span><span>ผังสนาม</span>
           </button>
           <button type="button" class="nav__link" role="tab" aria-selected="false" tabindex="-1" data-screen="matrix">
             <span class="kbd-ed">3</span><span>เมทริกซ์</span>
@@ -651,7 +651,7 @@
         <!-- SCREEN 2: AUTHENTIC 2x5 VENUE FLOOR MAP -->
         <section class="screen-pane" id="pane-courts">
           <div class="section-head-row">
-            <h2 id="tasteCourtsH2" class="truncate">ผังสนามจริง 2×5 (สนาม 01 ถึง 10) <span class="muted">เรียงตามอาคารสนาม OnCourt ดอยสะเก็ด</span></h2>
+            <h2 id="tasteCourtsH2" class="truncate">ผังสนามจริง (สนาม 01 ถึง 10) <span class="muted">เรียงตามอาคารสนาม OnCourt ดอยสะเก็ด</span></h2>
             <button type="button" class="btn btn--secondary" id="btnFlipRow2">สลับเลขแถวล่าง: 06 → 10</button>
           </div>
 
@@ -1100,7 +1100,7 @@
 
       const pad2 = n => String(n).padStart(2, '0');
       document.getElementById('tasteCourtsH2').innerHTML =
-        `ผังสนามจริง 2×5 (สนาม 01 ถึง 10) <span class="muted">รอบเวลาที่ ${slotObj.slot} (${slotObj.time})</span>`;
+        `ผังสนามจริง (สนาม 01 ถึง 10) <span class="muted">รอบเวลาที่ ${slotObj.slot} (${slotObj.time})</span>`;
       document.getElementById('btnFlipRow2').textContent =
         state.row2Snake ? 'สลับเลขแถวล่าง: 10 ← 06' : 'สลับเลขแถวล่าง: 06 → 10';
 

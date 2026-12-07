@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0a0a0a" id="metaThemeColor" />
   <title>สนามสด &amp; ตารางอันดับ — Friendship Badminton Cup 2027</title>
-  <meta name="description" content="กระดานแสดงผลคะแนนสด ผังสนาม 2x5 และตารางอันดับตามมาตรฐาน Vercel Web Interface Guidelines" />
+  <meta name="description" content="กระดานแสดงผลคะแนนสด ผังสนาม และตารางอันดับตามมาตรฐาน Vercel Web Interface Guidelines" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -354,7 +354,7 @@
           <span class="kbd-token">1</span><span>สนามสด &amp; อันดับ</span>
         </button>
         <button type="button" class="wig-tab" role="tab" id="tab-courts" aria-selected="false" aria-controls="panel-courts" tabindex="-1" data-view="courts">
-          <span class="kbd-token">2</span><span>ผังสนาม 2×5</span>
+          <span class="kbd-token">2</span><span>ผังสนาม</span>
         </button>
         <button type="button" class="wig-tab" role="tab" id="tab-matrix" aria-selected="false" aria-controls="panel-matrix" tabindex="-1" data-view="matrix">
           <span class="kbd-token">3</span><span>ตารางไขว้</span>
@@ -433,7 +433,7 @@
 
       <section class="geist-card pane-wide" id="panel-courts" role="tabpanel" aria-labelledby="tab-courts" hidden>
         <div class="pane-bar">
-          <h2 id="wigCourtsHeading" class="truncate">ผังสนามจริง 2×5 (OnCourt ดอยสะเก็ด 10&nbsp;สนาม)</h2>
+          <h2 id="wigCourtsHeading" class="truncate">ผังสนามจริง (OnCourt ดอยสะเก็ด 10&nbsp;สนาม)</h2>
           <div style="display:flex;gap:8px;align-items:center;flex-shrink:0;">
             <button type="button" class="wig-btn" id="btnFlipRow2" style="height:28px;">สลับเลขแถวล่าง: เรียง 6 → 10</button>
             <span class="wig-pill">✓ จบแมตช์ · ◉ กำลังแข่ง · ◌ ซ้อมมือ</span>
@@ -555,7 +555,7 @@
 
     const CATEGORIES = [{ key: 'wd', label: 'หญิงคู่' }, { key: 'xd', label: 'คู่ผสม' }, { key: 'md', label: 'ชายคู่' }];
     const ZONES = [{ name: 'โซน A', courts: 'สนาม 1–3', base: 1 }, { name: 'โซน B', courts: 'สนาม 4–6', base: 4 }, { name: 'โซน C', courts: 'สนาม 7–9', base: 7 }];
-    const VIEW_TITLES = { overview: 'สนามสด & ตารางอันดับ', courts: 'ผังสนาม 2×5', matrix: 'ตารางไขว้พบกันหมด', playoffs: 'สายชิงแชมป์' };
+    const VIEW_TITLES = { overview: 'สนามสด & ตารางอันดับ', courts: 'ผังสนาม', matrix: 'ตารางไขว้พบกันหมด', playoffs: 'สายชิงแชมป์' };
     const STORAGE_KEY = 'bni_badminton_cup_2027_v1';
     const liveChannel = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('bni_badminton_cup_2027_live') : null;
 
@@ -763,7 +763,7 @@
         tbody.appendChild(tr);
       });
 
-      document.getElementById('wigCourtsHeading').textContent = `ผังสนามจริง 2×5 (OnCourt ดอยสะเก็ด 10 สนาม) · รอบเวลาที่ ${intFmt.format(slotObj.slot)} (${slotObj.time})`;
+      document.getElementById('wigCourtsHeading').textContent = `ผังสนามจริง (OnCourt ดอยสะเก็ด 10 สนาม) · รอบเวลาที่ ${intFmt.format(slotObj.slot)} (${slotObj.time})`;
       document.getElementById('btnFlipRow2').textContent = state.row2Snake ? 'สลับเลขแถวล่าง: วนตัวยู 10 ← 6' : 'สลับเลขแถวล่าง: เรียง 6 → 10';
       const courtMap = {};
       for (let z = 0; z < 3; z++) CATEGORIES.forEach((c, idx) => { courtMap[z * 3 + idx + 1] = { pair: slotObj.ties[z], cat: c, zone: ZONES[z].name }; });
