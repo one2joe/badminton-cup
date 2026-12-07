@@ -548,7 +548,6 @@
               <input id="courtSearchInput" name="courtFilterQuery" type="search" autocomplete="off" spellcheck="false" class="search-input" placeholder="ค้นหาทีม/สนาม…" aria-label="ค้นหาทีม สนาม หรือประเภท" />
               <kbd class="search-kbd" translate="no">/</kbd>
             </div>
-            <button type="button" class="v2-btn" id="btnFlipRow2" style="height:28px;padding:0 8px;">6 → 10</button>
           </div>
         </div>
 
@@ -557,7 +556,7 @@
           <div class="v2-row-5" id="v2RowTop"></div>
           <div class="v2-walkway">
             <span>◀ โต๊ะกรรมการกลาง</span>
-            <span>ทางเดินกลางระหว่างแถวสนาม (2 แถว × 5 สนาม)</span>
+            <span>ทางเดินกลางระหว่างแถวสนาม</span>
             <span>โซนพักนักกีฬา ▶</span>
           </div>
           <div class="v2-row-5" id="v2RowBottom"></div>
@@ -737,7 +736,7 @@
     function defaultState() {
       const autoUrl = window.location.protocol.startsWith('http') ? new URL('./index.html', window.location.href).href : 'https://one2joe.github.io/badminton-cup/';
       return {
-        teamCount: 8, publicUrl: autoUrl, tvPinSlot: 'auto', tvAnnouncement: '', row2Snake: false,
+        teamCount: 8, publicUrl: autoUrl, tvPinSlot: 'auto', tvAnnouncement: '',
         teams: { 1: 'Winner (เชียงใหม่)', 2: 'Honor (เชียงใหม่)', 3: 'Ingenious (เชียงใหม่)', 4: 'Challenger (เชียงใหม่)', 5: 'Pinnacle (เชียงใหม่)', 6: 'Possible (ลำพูน)', 7: 'Family (ลำปาง)', 8: 'Harmony (เชียงราย)' },
         scores: {}, playoffs: { sf1: {}, sf2: {}, final: {}, third: {} }
       };
@@ -988,7 +987,6 @@
         wrap2x5.hidden = false;
         document.getElementById('centerPanelHeading').textContent = `ผังสนาม รอบที่ ${numFmt.format(slotObj.slot)}`;
         document.getElementById('activeSlotWindowChip').textContent = slotObj.time;
-        document.getElementById('btnFlipRow2').textContent = state.row2Snake ? '10 ← 6' : '6 → 10';
 
         const qLower = p.q.trim().toLowerCase();
         const courtMap = {};
@@ -1049,7 +1047,7 @@
         const rTop = document.getElementById('v2RowTop'), rBot = document.getElementById('v2RowBottom');
         rTop.innerHTML = ''; rBot.innerHTML = '';
         [1, 2, 3, 4, 5].forEach(n => rTop.appendChild(buildCourtCard(n)));
-        (state.row2Snake ? [10, 9, 8, 7, 6] : [6, 7, 8, 9, 10]).forEach(n => rBot.appendChild(buildCourtCard(n)));
+        [6, 7, 8, 9, 10].forEach(n => rBot.appendChild(buildCourtCard(n)));
       }
 
       document.getElementById('v2ByeText').textContent = byeStr;
@@ -1173,8 +1171,6 @@
         </div>
       `;
     }
-
-    document.getElementById('btnFlipRow2').addEventListener('click', () => { state.row2Snake = !state.row2Snake; saveState(); renderMissionControl(); });
 
     document.getElementById('btnStepSim').addEventListener('click', () => {
       const backup = JSON.stringify(state);

@@ -483,7 +483,6 @@
         <div class="sec-head">
           <h2 class="sec-title truncate" id="pmCourts10Title">ผังสนามจริง (OnCourt ดอยสะเก็ด 10 สนาม)</h2>
           <div style="display:flex;gap:8px;align-items:center;flex-shrink:0;">
-            <button type="button" class="ds-btn" id="btnFlipRow2" style="height:28px;">สลับเลขแถวล่าง: เรียง 6 → 10</button>
             <span class="sem-badge info">✓ = จบแล้ว • ◉ = กำลังแข่ง</span>
           </div>
         </div>
@@ -491,7 +490,7 @@
           <div class="pm-row-5" id="pmRowTop"></div>
           <div class="pm-walkway">
             <span>◀ ทางเข้าหน้าสนาม / โต๊ะกรรมการกลาง</span>
-            <span>ทางเดินกลางระหว่างแถวสนาม (2 แถว × 5 สนาม)</span>
+            <span>ทางเดินกลางระหว่างแถวสนาม</span>
             <span>โซนพักนักกีฬา ▶</span>
           </div>
           <div class="pm-row-5" id="pmRowBottom"></div>
@@ -606,7 +605,7 @@
     function defaultState() {
       const autoUrl = window.location.protocol.startsWith('http') ? new URL('./index.html', window.location.href).href : 'https://one2joe.github.io/badminton-cup/';
       return {
-        teamCount: 8, publicUrl: autoUrl, tvPinSlot: 'auto', tvAnnouncement: '', row2Snake: false,
+        teamCount: 8, publicUrl: autoUrl, tvPinSlot: 'auto', tvAnnouncement: '',
         teams: { 1: 'Winner (เชียงใหม่)', 2: 'Honor (เชียงใหม่)', 3: 'Ingenious (เชียงใหม่)', 4: 'Challenger (เชียงใหม่)', 5: 'Pinnacle (เชียงใหม่)', 6: 'Possible (ลำพูน)', 7: 'Family (ลำปาง)', 8: 'Harmony (เชียงราย)' },
         scores: {}, playoffs: { sf1: {}, sf2: {}, final: {}, third: {} }
       };
@@ -805,7 +804,6 @@
       });
 
       document.getElementById('pmCourts10Title').textContent = `ผังสนามจริง (OnCourt ดอยสะเก็ด 10 สนาม) • รอบเวลาที่ ${slotObj.slot} (${slotObj.time})`;
-      document.getElementById('btnFlipRow2').textContent = state.row2Snake ? 'สลับเลขแถวล่าง: วนตัวยู 10 ← 6' : 'สลับเลขแถวล่าง: เรียง 6 → 10';
       const courtMap = {};
       for (let z = 0; z < 3; z++) CATEGORIES.forEach((c, idx) => { courtMap[ZONE_COURTS[z][idx]] = { pair: slotObj.ties[z], cat: c, zone: ZONES[z].name }; });
 
@@ -830,7 +828,7 @@
       const rTop = document.getElementById('pmRowTop'), rBot = document.getElementById('pmRowBottom');
       rTop.innerHTML = ''; rBot.innerHTML = '';
       [1, 2, 3, 4, 5].forEach(n => rTop.appendChild(buildCourtBox(n)));
-      (state.row2Snake ? [10, 9, 8, 7, 6] : [6, 7, 8, 9, 10]).forEach(n => rBot.appendChild(buildCourtBox(n)));
+      [6, 7, 8, 9, 10].forEach(n => rBot.appendChild(buildCourtBox(n)));
 
       renderPlayoffs(standings);
       if (inspectedTeamId !== null) renderDrawerContent();
@@ -882,8 +880,6 @@
         }
       });
     });
-
-    document.getElementById('btnFlipRow2').addEventListener('click', () => { state.row2Snake = !state.row2Snake; saveState(); renderHub(); });
 
     document.getElementById('btnStepSim').addEventListener('click', () => {
       const schedule = FIXTURE_SCHEDULES[state.teamCount] || FIXTURE_SCHEDULES[8];

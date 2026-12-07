@@ -802,7 +802,6 @@
         <div class="sec-bar">
           <h2 id="courts10Heading" class="truncate">ผังสนามจริง (แถวละ 5 สนาม คั่นทางเดินกลาง)</h2>
           <div style="display:flex;gap:8px;align-items:center;flex-shrink:0;">
-            <button type="button" class="u-btn" id="btnFlipRow2" style="height:28px;">สลับเลขแถวล่าง: เรียง 6 → 10</button>
             <span class="u-pill">แตะสนาม 1–9 เพื่อลงแต้ม · สนาม 10 ซ้อมมือ</span>
           </div>
         </div>
@@ -811,7 +810,7 @@
           <div class="court-row-5" id="courtRowTop"></div>
           <div class="central-walkway">
             <span>◀ ทางเข้าหน้าสนาม / โต๊ะกรรมการกลาง</span>
-            <span>ทางเดินกลางระหว่างแถวสนาม (2 แถว × 5 สนาม)</span>
+            <span>ทางเดินกลางระหว่างแถวสนาม</span>
             <span>โซนพักนักกีฬา ▶</span>
           </div>
           <div class="court-row-5" id="courtRowBottom"></div>
@@ -976,7 +975,6 @@
         publicUrl: autoUrl,
         tvPinSlot: 'auto',
         tvAnnouncement: '',
-        row2Snake: false,
         teams: {
           1: 'Winner (เชียงใหม่)',
           2: 'Honor (เชียงใหม่)',
@@ -1646,8 +1644,6 @@
 
       document.getElementById('courts10Heading').textContent =
         `ผังสนามจริง (OnCourt ดอยสะเก็ด 10 สนาม) · รอบเวลาที่ ${slotObj.slot} (${slotObj.time})`;
-      document.getElementById('btnFlipRow2').textContent =
-        state.row2Snake ? 'สลับเลขแถวล่าง: วนตัวยู 10 ← 6' : 'สลับเลขแถวล่าง: เรียง 6 → 10';
 
       const courtData = {};
       for (let z = 0; z < 3; z++) {
@@ -1714,7 +1710,7 @@
       topRow.innerHTML = '';
       botRow.innerHTML = '';
       [1, 2, 3, 4, 5].forEach(n => topRow.appendChild(buildMat(n)));
-      (state.row2Snake ? [10, 9, 8, 7, 6] : [6, 7, 8, 9, 10]).forEach(n => botRow.appendChild(buildMat(n)));
+      [6, 7, 8, 9, 10].forEach(n => botRow.appendChild(buildMat(n)));
 
       renderMatrix(schedule, getDirect, standings);
       renderPlayoffs(standings);
@@ -1811,12 +1807,6 @@
         </div>
       `;
     }
-
-    document.getElementById('btnFlipRow2').addEventListener('click', () => {
-      state.row2Snake = !state.row2Snake;
-      saveState();
-      renderAll();
-    });
 
     document.getElementById('slotSelect').addEventListener('change', (ev) => {
       state.tvPinSlot = ev.target.value;

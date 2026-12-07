@@ -745,14 +745,13 @@
       <section class="card pane-8" id="paneFloor">
         <div class="pane-head">
           <h2 class="pane-title truncate" id="v2FloorTitle">ผังสนามจริง (สนาม 1 ถึง สนาม 10)</h2>
-          <button type="button" class="ctrl-btn" id="btnFlipRow2" style="height:28px;flex-shrink:0;">สลับเลขแถวล่าง: เรียง 6 → 10</button>
         </div>
 
         <div class="spatial-2x5-wrap">
           <div class="spatial-row-5" id="v2RowTop"></div>
           <div class="spatial-walkway">
             <span>◀ ทางเข้าหน้าสนาม / โต๊ะกรรมการกลาง</span>
-            <span>ทางเดินกลางระหว่างแถวสนาม (2 แถว × 5 สนาม)</span>
+            <span>ทางเดินกลางระหว่างแถวสนาม</span>
             <span>โซนพักนักกีฬา ▶</span>
           </div>
           <div class="spatial-row-5" id="v2RowBottom"></div>
@@ -887,7 +886,6 @@
         publicUrl: autoUrl,
         tvPinSlot: 'auto',
         tvAnnouncement: '',
-        row2Snake: false,
         teams: {
           1: 'Winner (เชียงใหม่)',
           2: 'Honor (เชียงใหม่)',
@@ -1149,8 +1147,6 @@
       }
 
       document.getElementById('v2FloorTitle').textContent = `ผังสนามจริง (สนาม 1–10) • รอบเวลาที่ ${slotObj.slot} (${slotObj.time})`;
-      document.getElementById('btnFlipRow2').textContent =
-        state.row2Snake ? 'สลับเลขแถวล่าง: วนตัวยู 10 ← 6' : 'สลับเลขแถวล่าง: เรียง 6 → 10';
 
       const ZONE_COURTS = [[1, 2, 3], [4, 5, 9], [6, 7, 8]];
       const zoneNames = ['โซน A', 'โซน B', 'โซน C'];
@@ -1225,7 +1221,7 @@
       const rBot = document.getElementById('v2RowBottom');
       rTop.innerHTML = ''; rBot.innerHTML = '';
       [1, 2, 3, 4, 5].forEach(n => rTop.appendChild(buildCourtTile(n)));
-      (state.row2Snake ? [10, 9, 8, 7, 6] : [6, 7, 8, 9, 10]).forEach(n => rBot.appendChild(buildCourtTile(n)));
+      [6, 7, 8, 9, 10].forEach(n => rBot.appendChild(buildCourtTile(n)));
 
       document.getElementById('v2ByeText').textContent = byeStr;
       document.getElementById('v2NextText').textContent = nextStr;
@@ -1384,12 +1380,6 @@
           switchView(viewBtns[ni].dataset.view);
         }
       });
-    });
-
-    document.getElementById('btnFlipRow2').addEventListener('click', () => {
-      state.row2Snake = !state.row2Snake;
-      saveState();
-      renderV2();
     });
 
     document.getElementById('btnStepSim').addEventListener('click', () => {

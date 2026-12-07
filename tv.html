@@ -693,7 +693,6 @@
         <div class="panel-head">
           <div class="panel-title"><span class="truncate" id="courts2x5Heading">▦ ผังสนามจริง (OnCourt ดอยสะเก็ด 10 สนาม)</span></div>
           <div style="display:flex;gap:8px;align-items:center;flex-shrink:0;">
-            <button type="button" class="bc-btn" id="btnFlipRow2" style="height:28px;">สลับเลขแถวล่าง: เรียง 6 → 10</button>
             <span class="panel-badge">สนาม 10 เปิดซ้อมมือ</span>
           </div>
         </div>
@@ -701,7 +700,7 @@
           <div class="bc-row-5" id="bcRowTop"></div>
           <div class="bc-walkway">
             <span>◀ ทางเข้าหน้าสนาม / โต๊ะกรรมการกลาง</span>
-            <span>ทางเดินกลางระหว่างแถวสนาม (2 แถว × 5 สนาม)</span>
+            <span>ทางเดินกลางระหว่างแถวสนาม</span>
             <span>จุดพักนักกีฬา ▶</span>
           </div>
           <div class="bc-row-5" id="bcRowBottom"></div>
@@ -812,7 +811,6 @@
         publicUrl: autoUrl,
         tvPinSlot: 'auto',
         tvAnnouncement: '',
-        row2Snake: false,
         teams: {
           1: 'Winner (เชียงใหม่)',
           2: 'Honor (เชียงใหม่)',
@@ -1117,8 +1115,6 @@
 
       document.getElementById('courts2x5Heading').textContent =
         `▦ ผังสนามจริง (OnCourt ดอยสะเก็ด 10 สนาม) • รอบที่ ${activeSlot.slot} (${activeSlot.time})`;
-      document.getElementById('btnFlipRow2').textContent =
-        state.row2Snake ? 'สลับเลขแถวล่าง: วนตัวยู 10 ← 6' : 'สลับเลขแถวล่าง: เรียง 6 → 10';
 
       const courtMap = {};
       for (let z = 0; z < 3; z++) {
@@ -1165,7 +1161,7 @@
       topEl.innerHTML = '';
       botEl.innerHTML = '';
       [1, 2, 3, 4, 5].forEach(n => topEl.appendChild(makeCourtBox(n)));
-      (state.row2Snake ? [10, 9, 8, 7, 6] : [6, 7, 8, 9, 10]).forEach(n => botEl.appendChild(makeCourtBox(n)));
+      [6, 7, 8, 9, 10].forEach(n => botEl.appendChild(makeCourtBox(n)));
 
       renderPlayoffsTv(standings);
 
@@ -1275,12 +1271,6 @@
           applyViewMode(tabBtns[ni].dataset.view);
         }
       });
-    });
-
-    document.getElementById('btnFlipRow2').addEventListener('click', () => {
-      state.row2Snake = !state.row2Snake;
-      saveState();
-      renderTv();
     });
 
     document.getElementById('btnStepSim').addEventListener('click', () => {

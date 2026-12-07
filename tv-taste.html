@@ -652,14 +652,13 @@
         <section class="screen-pane" id="pane-courts">
           <div class="section-head-row">
             <h2 id="tasteCourtsH2" class="truncate">ผังสนามจริง (สนาม 01 ถึง 10) <span class="muted">เรียงตามอาคารสนาม OnCourt ดอยสะเก็ด</span></h2>
-            <button type="button" class="btn btn--secondary" id="btnFlipRow2">สลับเลขแถวล่าง: 06 → 10</button>
           </div>
 
           <div class="taste-2x5">
             <div class="taste-row-5" id="tasteRowTop"></div>
             <div class="taste-walkway">
               <span>◀ ทางเข้าหน้าสนาม / โต๊ะกรรมการกลาง</span>
-              <span>ทางเดินกลางระหว่างแถวสนาม (2 แถว × 5 สนาม)</span>
+              <span>ทางเดินกลางระหว่างแถวสนาม</span>
               <span>โซนพักนักกีฬา ▶</span>
             </div>
             <div class="taste-row-5" id="tasteRowBottom"></div>
@@ -803,7 +802,6 @@
         publicUrl: autoUrl,
         tvPinSlot: 'auto',
         tvAnnouncement: '',
-        row2Snake: false,
         teams: {
           1: 'Winner (เชียงใหม่)',
           2: 'Honor (เชียงใหม่)',
@@ -1102,8 +1100,6 @@
       const pad2 = n => String(n).padStart(2, '0');
       document.getElementById('tasteCourtsH2').innerHTML =
         `ผังสนามจริง (สนาม 01 ถึง 10) <span class="muted">รอบเวลาที่ ${slotObj.slot} (${slotObj.time})</span>`;
-      document.getElementById('btnFlipRow2').textContent =
-        state.row2Snake ? 'สลับเลขแถวล่าง: 10 ← 06' : 'สลับเลขแถวล่าง: 06 → 10';
 
       const courtMap = {};
       for (let z = 0; z < 3; z++) {
@@ -1156,7 +1152,7 @@
       const rBot = document.getElementById('tasteRowBottom');
       rTop.innerHTML = ''; rBot.innerHTML = '';
       [1, 2, 3, 4, 5].forEach(n => rTop.appendChild(buildCourtCard(n)));
-      (state.row2Snake ? [10, 9, 8, 7, 6] : [6, 7, 8, 9, 10]).forEach(n => rBot.appendChild(buildCourtCard(n)));
+      [6, 7, 8, 9, 10].forEach(n => rBot.appendChild(buildCourtCard(n)));
 
       renderTastePlayoffs(standings);
       renderTasteMatrix(schedule, getDirect, standings);
@@ -1275,12 +1271,6 @@
           switchScreen(screenBtns[ni].dataset.screen);
         }
       });
-    });
-
-    document.getElementById('btnFlipRow2').addEventListener('click', () => {
-      state.row2Snake = !state.row2Snake;
-      saveState();
-      renderTaste();
     });
 
     document.getElementById('btnStepSim').addEventListener('click', () => {
