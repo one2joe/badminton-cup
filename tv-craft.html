@@ -872,10 +872,11 @@
       { key: 'md', label: 'ชายคู่' }
     ];
 
+    const ZONE_COURTS = [[1, 2, 3], [4, 5, 9], [6, 7, 8]];
     const ZONES = [
       { name: 'โซน A', courts: 'สนาม 1–3' },
-      { name: 'โซน B', courts: 'สนาม 4–6' },
-      { name: 'โซน C', courts: 'สนาม 7–9' }
+      { name: 'โซน B', courts: 'สนาม 4, 5, 9' },
+      { name: 'โซน C', courts: 'สนาม 6, 7, 8' }
     ];
 
     const STORAGE_KEY = 'bni_badminton_cup_2027_v1';
@@ -1228,7 +1229,7 @@
       const cMap = {};
       for (let z = 0; z < 3; z++) {
         const pair = slotObj.ties[z];
-        CATEGORIES.forEach((c, idx) => { cMap[z * 3 + idx + 1] = { pair, cat: c, zone: ZONES[z].name }; });
+        CATEGORIES.forEach((c, idx) => { cMap[ZONE_COURTS[z][idx]] = { pair, cat: c, zone: ZONES[z].name }; });
       }
       const buildBox = (cNo) => {
         const div = document.createElement('div');
@@ -1311,7 +1312,7 @@
       document.getElementById('craftPlayoffsGrid').innerHTML = `
         <div class="po-column">
           ${cardMarkup('รอบรองชนะเลิศ คู่ 1 (#1 พบ #4)', 'สนาม 1–3', s1.name, s4.name, sf1)}
-          ${cardMarkup('รอบรองชนะเลิศ คู่ 2 (#2 พบ #3)', 'สนาม 4–6', s2.name, s3.name, sf2)}
+          ${cardMarkup('รอบรองชนะเลิศ คู่ 2 (#2 พบ #3)', 'สนาม 4, 5, 9', s2.name, s3.name, sf2)}
         </div>
         <div class="po-column">
           ${cardMarkup('รอบชิงชนะเลิศ', 'คอร์ตกลาง • เรียงทีละประเภท', fA.name, fB.name, fin, 'final-card')}

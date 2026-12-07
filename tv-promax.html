@@ -598,7 +598,8 @@
     };
 
     const CATEGORIES = [{ key: 'wd', label: 'หญิงคู่' }, { key: 'xd', label: 'คู่ผสม' }, { key: 'md', label: 'ชายคู่' }];
-    const ZONES = [{ name: 'โซน A', courts: 'สนาม 1–3', base: 1 }, { name: 'โซน B', courts: 'สนาม 4–6', base: 4 }, { name: 'โซน C', courts: 'สนาม 7–9', base: 7 }];
+    const ZONE_COURTS = [[1, 2, 3], [4, 5, 9], [6, 7, 8]];
+    const ZONES = [{ name: 'โซน A', courts: 'สนาม 1–3' }, { name: 'โซน B', courts: 'สนาม 4, 5, 9' }, { name: 'โซน C', courts: 'สนาม 6, 7, 8' }];
     const STORAGE_KEY = 'bni_badminton_cup_2027_v1';
     const liveChannel = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('bni_badminton_cup_2027_live') : null;
 
@@ -770,7 +771,7 @@
         const [a, b] = pair;
         let wA = 0, wB = 0, done = 0;
         const subHtml = CATEGORIES.map((c, idx) => {
-          const cNo = zm.base + idx, p = parseScore(getCatScore(a, b, c.key).sA, getCatScore(a, b, c.key).sB);
+          const cNo = ZONE_COURTS[z][idx], p = parseScore(getCatScore(a, b, c.key).sA, getCatScore(a, b, c.key).sB);
           if (p) { done++; if (p.nA > p.nB) wA++; else wB++; return `<div class="mc-subpill done"><span class="truncate">✓ สนาม ${cNo} ${c.label}</span><strong class="mono">${p.nA}–${p.nB}</strong></div>`; }
           return `<div class="mc-subpill"><span class="truncate" style="color:var(--text-muted);">◉ สนาม ${cNo} ${c.label}</span><span style="color:var(--text-muted);">รอผล</span></div>`;
         }).join('');
@@ -806,7 +807,7 @@
       document.getElementById('pmCourts10Title').textContent = `ผังสนามจริง (OnCourt ดอยสะเก็ด 10 สนาม) • รอบเวลาที่ ${slotObj.slot} (${slotObj.time})`;
       document.getElementById('btnFlipRow2').textContent = state.row2Snake ? 'สลับเลขแถวล่าง: วนตัวยู 10 ← 6' : 'สลับเลขแถวล่าง: เรียง 6 → 10';
       const courtMap = {};
-      for (let z = 0; z < 3; z++) CATEGORIES.forEach((c, idx) => { courtMap[z * 3 + idx + 1] = { pair: slotObj.ties[z], cat: c, zone: ZONES[z].name }; });
+      for (let z = 0; z < 3; z++) CATEGORIES.forEach((c, idx) => { courtMap[ZONE_COURTS[z][idx]] = { pair: slotObj.ties[z], cat: c, zone: ZONES[z].name }; });
 
       const buildCourtBox = (cNo) => {
         const box = document.createElement('div');
@@ -851,7 +852,7 @@
       const tA = sf1.loser || { name: 'ผู้แพ้รองฯ คู่ 1' }, tB = sf2.loser || { name: 'ผู้แพ้รองฯ คู่ 2' };
       const fin = evalPo('final', fA, fB), trd = evalPo('third', tA, tB);
       const card = (title, court, a, b, res) => `<div class="match-card"><div class="mc-top"><span>${title}</span><span>${court}</span></div><div class="mc-scoreline"><div style="font-size:var(--type-lg);font-weight:800;" class="truncate">${escapeHtml(a)}</div><div class="mc-tally">${res.wA} : ${res.wB}</div><div style="font-size:var(--type-lg);font-weight:800;text-align:right;" class="truncate">${escapeHtml(b)}</div></div><div class="mc-subgrid">${res.pills}</div></div>`;
-      document.getElementById('pmPlayoffsGrid').innerHTML = `<div style="display:grid;grid-template-rows:1fr 1fr;gap:10px;min-height:0;">${card('รอบรองชนะเลิศ คู่ 1 (#1 พบ #4)', 'สนาม 1–3', s1.name, s4.name, sf1)}${card('รอบรองชนะเลิศ คู่ 2 (#2 พบ #3)', 'สนาม 4–6', s2.name, s3.name, sf2)}</div><div style="display:grid;grid-template-rows:1fr 1fr;gap:10px;min-height:0;">${card('★ รอบชิงชนะเลิศ', 'คอร์ตกลาง • เรียงทีละประเภท', fA.name, fB.name, fin)}${card('คู่ชิงอันดับ 3', 'สนามข้างเคียง', tA.name, tB.name, trd)}</div><div class="match-card" style="border-width:2px;border-color:var(--sem-warning);"><div class="mc-top"><span>สรุปรางวัลเกียรติยศ</span><span>FRIENDSHIP CUP 2027</span></div><div><span class="sem-badge warning">🏆 ชนะเลิศอันดับ 1</span><div style="font-size:var(--type-display);font-weight:800;margin-top:8px;" class="truncate">${escapeHtml(fin.winner ? fin.winner.name : 'รอผลคู่ชิงชนะเลิศ')}</div></div><div style="border-top:1px solid var(--border-default);padding-top:10px;display:grid;gap:7px;font-size:var(--type-sm);"><div style="display:flex;justify-content:space-between;gap:8px;"><span style="color:var(--text-muted);">รองชนะเลิศอันดับ 1</span><strong class="truncate">${escapeHtml(fin.loser ? fin.loser.name : '—')}</strong></div><div style="display:flex;justify-content:space-between;gap:8px;"><span style="color:var(--text-muted);">รองชนะเลิศอันดับ 2</span><strong class="truncate">${escapeHtml(trd.winner ? trd.winner.name : '—')}</strong></div></div></div>`;
+      document.getElementById('pmPlayoffsGrid').innerHTML = `<div style="display:grid;grid-template-rows:1fr 1fr;gap:10px;min-height:0;">${card('รอบรองชนะเลิศ คู่ 1 (#1 พบ #4)', 'สนาม 1–3', s1.name, s4.name, sf1)}${card('รอบรองชนะเลิศ คู่ 2 (#2 พบ #3)', 'สนาม 4, 5, 9', s2.name, s3.name, sf2)}</div><div style="display:grid;grid-template-rows:1fr 1fr;gap:10px;min-height:0;">${card('★ รอบชิงชนะเลิศ', 'คอร์ตกลาง • เรียงทีละประเภท', fA.name, fB.name, fin)}${card('คู่ชิงอันดับ 3', 'สนามข้างเคียง', tA.name, tB.name, trd)}</div><div class="match-card" style="border-width:2px;border-color:var(--sem-warning);"><div class="mc-top"><span>สรุปรางวัลเกียรติยศ</span><span>FRIENDSHIP CUP 2027</span></div><div><span class="sem-badge warning">🏆 ชนะเลิศอันดับ 1</span><div style="font-size:var(--type-display);font-weight:800;margin-top:8px;" class="truncate">${escapeHtml(fin.winner ? fin.winner.name : 'รอผลคู่ชิงชนะเลิศ')}</div></div><div style="border-top:1px solid var(--border-default);padding-top:10px;display:grid;gap:7px;font-size:var(--type-sm);"><div style="display:flex;justify-content:space-between;gap:8px;"><span style="color:var(--text-muted);">รองชนะเลิศอันดับ 1</span><strong class="truncate">${escapeHtml(fin.loser ? fin.loser.name : '—')}</strong></div><div style="display:flex;justify-content:space-between;gap:8px;"><span style="color:var(--text-muted);">รองชนะเลิศอันดับ 2</span><strong class="truncate">${escapeHtml(trd.winner ? trd.winner.name : '—')}</strong></div></div></div>`;
     }
 
     function setView(v) {

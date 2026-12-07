@@ -722,6 +722,7 @@
     };
 
     const CATEGORIES = [{ key: 'wd', label: 'หญิงคู่' }, { key: 'xd', label: 'คู่ผสม' }, { key: 'md', label: 'ชายคู่' }];
+    const ZONE_COURTS = [[1, 2, 3], [4, 5, 9], [6, 7, 8]];
     const ZONES = ['โซน A', 'โซน B', 'โซน C'];
     const MODES = ['courts', 'matrix', 'playoffs'];
     const STORAGE_KEY = 'bni_badminton_cup_2027_v1';
@@ -991,7 +992,7 @@
 
         const qLower = p.q.trim().toLowerCase();
         const courtMap = {};
-        for (let z = 0; z < 3; z++) CATEGORIES.forEach((cat, cIdx) => { courtMap[z * 3 + cIdx + 1] = { pair: slotObj.ties[z], cat, zoneName: ZONES[z] }; });
+        for (let z = 0; z < 3; z++) CATEGORIES.forEach((cat, cIdx) => { courtMap[ZONE_COURTS[z][cIdx]] = { pair: slotObj.ties[z], cat, zoneName: ZONES[z] }; });
 
         const buildCourtCard = (courtNo) => {
           const cardBtn = document.createElement('button');
@@ -1084,7 +1085,7 @@
         sl.ties.forEach(([a, b], zIdx) => {
           CATEGORIES.forEach((c, cIdx) => {
             const sc = parseScore(getCatScore(a, b, c.key).sA, getCatScore(a, b, c.key).sB);
-            if (sc) completedItems.push({ slot: sl.slot, court: zIdx * 3 + cIdx + 1, cat: c.label, a, b, nA: sc.nA, nB: sc.nB });
+            if (sc) completedItems.push({ slot: sl.slot, court: ZONE_COURTS[zIdx][cIdx], cat: c.label, a, b, nA: sc.nA, nB: sc.nB });
           });
         });
       });
@@ -1153,7 +1154,7 @@
             <div class="cac-head"><span>ชนะ 2 ใน 3 ประเภท</span></div>
           </div>
           <div class="court-action-card" style="cursor:default;">
-            <div class="cac-head"><span>รอบรองชนะเลิศ คู่ 2 (#2 พบ #3)</span><span>สนาม 4–6</span></div>
+            <div class="cac-head"><span>รอบรองชนะเลิศ คู่ 2 (#2 พบ #3)</span><span>สนาม 4, 5, 9</span></div>
             <div style="font-size:1.05rem;font-weight:700;display:flex;justify-content:space-between;gap:8px;"><span class="truncate">${escapeHtml(s2.name)}</span><span class="mono" style="color:var(--cb-cobalt);">${sf2.wA}:${sf2.wB}</span><span class="truncate">${escapeHtml(s3.name)}</span></div>
             <div class="cac-head"><span>ชนะ 2 ใน 3 ประเภท</span></div>
           </div>

@@ -782,10 +782,11 @@
       { key: 'md', label: 'ชายคู่' }
     ];
 
+    const ZONE_COURTS = [[1, 2, 3], [4, 5, 9], [6, 7, 8]];
     const ZONES = [
       { title: 'โซน A', courts: 'สนาม 01 • 02 • 03' },
-      { title: 'โซน B', courts: 'สนาม 04 • 05 • 06' },
-      { title: 'โซน C', courts: 'สนาม 07 • 08 • 09' }
+      { title: 'โซน B', courts: 'สนาม 04, 05, 09' },
+      { title: 'โซน C', courts: 'สนาม 06, 07, 08' }
     ];
 
     const STORAGE_KEY = 'bni_badminton_cup_2027_v1';
@@ -1108,7 +1109,7 @@
       for (let z = 0; z < 3; z++) {
         const pair = slotObj.ties[z];
         CATEGORIES.forEach((cat, cIdx) => {
-          courtMap[z * 3 + cIdx + 1] = { pair, cat, zone: ZONES[z].title };
+          courtMap[ZONE_COURTS[z][cIdx]] = { pair, cat, zone: ZONES[z].title };
         });
       }
 
@@ -1198,7 +1199,7 @@
       document.getElementById('tastePlayoffsGrid').innerHTML = `
         <div class="span-4" style="display:grid;grid-template-rows:1fr 1fr;gap:10px;">
           ${box('รอบรองชนะเลิศ คู่ที่ 1 (#1 พบ #4)', 'สนาม 01–03', s1.name, s4.name, sf1)}
-          ${box('รอบรองชนะเลิศ คู่ที่ 2 (#2 พบ #3)', 'สนาม 04–06', s2.name, s3.name, sf2)}
+          ${box('รอบรองชนะเลิศ คู่ที่ 2 (#2 พบ #3)', 'สนาม 04, 05, 09', s2.name, s3.name, sf2)}
         </div>
         <div class="span-4" style="display:grid;grid-template-rows:1fr 1fr;gap:10px;">
           ${box('รอบชิงชนะเลิศ', 'คอร์ตกลาง • เรียงทีละประเภท', fA.name, fB.name, fin)}
