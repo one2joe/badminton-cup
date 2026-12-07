@@ -1,6 +1,6 @@
 # 🏸 Friendship Badminton Cup 2027
 
-ระบบเว็บแอปควบคุมการแข่งขัน ตารางคะแนนสด ผังสนามจริง 2×5 และชุดกระดานแสดงผลจอกลางสนาม 10 สไตล์การออกแบบ สำหรับงานแข่งขันแบดมินตันกระชับมิตรโซนภาคเหนือตอนบน (**เชียงใหม่ • ลำพูน • ลำปาง • เชียงราย**)
+ระบบเว็บแอปควบคุมการแข่งขัน ตารางคะแนนสด ผังสนามจริง 10 สนาม และชุดกระดานแสดงผลจอกลางสนาม 10 สไตล์การออกแบบ สำหรับงานแข่งขันแบดมินตันกระชับมิตรโซนภาคเหนือตอนบน (**เชียงใหม่ • ลำพูน • ลำปาง • เชียงราย**)
 
 - **วันแข่งขัน:** วันเสาร์ที่ 20 กุมภาพันธ์ 2570 (ลงทะเบียน 08.30 น. | แข่งขัน 09.00–18.00 น.)
 - **สถานที่:** สนาม OnCourt Badminton ดอยสะเก็ด จังหวัดเชียงใหม่ (เหมาครบทั้ง 10 สนาม)
@@ -16,15 +16,15 @@
 |---|---|---|---|---|
 | **0** | **[`index.html`](./index.html)** — โต๊ะควบคุมหลัก & จอมือถือ | [เปิดหน้าเว็บจริง](https://one2joe.github.io/badminton-cup/) | กดเลข `1` – `4` | กรอกคะแนนสด คำนวณอันดับและ Tie-Break อัตโนมัติ รีโมตสั่งจอกลางสนาม พิมพ์ป้าย QR ขนาด A4 และคัดลอกสรุปผลส่ง LINE |
 | **1** | **[`tv-ultimate.html`](./tv-ultimate.html)** — Ultimate Suite (เรือธง) | [เปิดหน้าเว็บจริง](https://one2joe.github.io/badminton-cup/tv-ultimate.html) | กดเลข `1` – `4` (+ `Ctrl+K`) | รวมจุดเด่นครบทั้ง 7 สกิลออกแบบ: จับเวลา 30 นาทีพร้อมกริ่งสนาม, แอนิเมชันสลับอันดับ FLIP, Sonner Toast, ซูมระยะไกล และลงแต้มด่วน |
-| **2** | **[`tv.html`](./tv.html)** — Arena Broadcast | [เปิดหน้าเว็บจริง](https://one2joe.github.io/badminton-cup/tv.html) | กดเลข `1` – `4` | โทนรายการถ่ายทอดสดกีฬามาตรฐาน อ่านง่ายชัดเจนจากระยะไกล แยกการ์ดโซน A/B/C และผังสนาม 2×5 |
+| **2** | **[`tv.html`](./tv.html)** — Arena Broadcast | [เปิดหน้าเว็บจริง](https://one2joe.github.io/badminton-cup/tv.html) | กดเลข `1` – `4` | โทนรายการถ่ายทอดสดกีฬามาตรฐาน อ่านง่ายชัดเจนจากระยะไกล แยกการ์ดโซน A/B/C และผังสนาม 10 สนาม |
 | **3** | **[`tv-craft.html`](./tv-craft.html)** — Dashboard Craft V1 | [เปิดหน้าเว็บจริง](https://one2joe.github.io/badminton-cup/tv-craft.html) | กดเลข `1` – `4` | โครงสร้าง 4 KPI Hero ด้านบน กวาดตาดูจบใน 3 วินาที พร้อมลำดับสายตาคมชัดตามหลัก Dashboard UI Craft |
-| **4** | **[`tv-craft-v2.html`](./tv-craft-v2.html)** — Swiss Spatial V2 | [เปิดหน้าเว็บจริง](https://one2joe.github.io/badminton-cup/tv-craft-v2.html) | กดเลข `1` – `3` | โทนเริ่มต้น Swiss Daylight สะอาดตา แสดงผังสนามจริง 2×5 คู่กราฟแท่งคะแนนสะสมและเมทริกซ์พบกันหมด |
+| **4** | **[`tv-craft-v2.html`](./tv-craft-v2.html)** — Swiss Spatial V2 | [เปิดหน้าเว็บจริง](https://one2joe.github.io/badminton-cup/tv-craft-v2.html) | กดเลข `1` – `3` | โทนเริ่มต้น Swiss Daylight สะอาดตา แสดงผังสนามจริง 10 สนาม คู่กราฟแท่งคะแนนสะสมและเมทริกซ์พบกันหมด |
 | **5** | **[`tv-taste.html`](./tv-taste.html)** — Design Taste 2.5 | [เปิดหน้าเว็บจริง](https://one2joe.github.io/badminton-cup/tv-taste.html) | กดเลข `1` – `4` | สไตล์ Editorial Minimal (แรงบันดาลใจระดับ x.ai / Figma) เส้นแบ่งบางเฉียบ ขอบซ้าย-ขวาสมดุล ฟอนต์น้ำหนักเบา |
 | **6** | **[`tv-emil.html`](./tv-emil.html)** — Emil Motion | [เปิดหน้าเว็บจริง](https://one2joe.github.io/badminton-cup/tv-emil.html) | กดเลข `1` – `3` | เน้นความลื่นไหลระดับ Design Engineering: แถวตารางเลื่อนสลับตำแหน่งด้วย GPU FLIP, การ์ด Sonner ซ้อนขยายเมื่อชี้เมาส์ และเมนูเลือกรอบแบบ Origin-Aware |
 | **7** | **[`tv-impeccable.html`](./tv-impeccable.html)** — Impeccable Court | [เปิดหน้าเว็บจริง](https://one2joe.github.io/badminton-cup/tv-impeccable.html) | กดเลข `1` – `4` | โลกทัศน์พื้นคอร์ตแบดมินตันตัดเส้นชอล์กขาวงาช้าง มาพร้อมแถบนาฬิกาจับเวลากรรมการ (รอบ 30 นาที / ซ้อม 3 นาที + เสียงกริ่ง) |
 | **8** | **[`tv-promax.html`](./tv-promax.html)** — UI/UX Pro Max | [เปิดหน้าเว็บจริง](https://one2joe.github.io/badminton-cup/tv-promax.html) | กดเลข `1` – `3` | มาตรฐานการเข้าถึงระดับ WCAG AA+/AAA ใช้สัญลักษณ์คู่สี ปรับซูมเนื้อหาระยะไกลได้ 3 ระดับ และคลิกชื่อทีมเพื่อเปิดลิ้นชักดูคิวแข่งรายทีมได้ทันที |
 | **9** | **[`tv-vercel.html`](./tv-vercel.html)** — Vercel Geist V1 | [เปิดหน้าเว็บจริง](https://one2joe.github.io/badminton-cup/tv-vercel.html) | กดเลข `1` – `4` (+ `Ctrl+K`) | ผูกสถานะมุมมองและตัวกรองไฮไลต์ทีมลงใน URL แชร์ต่อได้ทันที พร้อมหน้าต่างกรอกแต้มด่วน `Ctrl+K` และปุ่มเลิกทำ (Undo 5 วินาที) |
-| **10** | **[`tv-vercel-v2.html`](./tv-vercel-v2.html)** — Vercel Split-Rail V2 | [เปิดหน้าเว็บจริง](https://one2joe.github.io/badminton-cup/tv-vercel-v2.html) | กดเลข `1` – `3` (+ `/`) | แดชบอร์ด 3 คอลัมน์ควบคุมครบในจอเดียว: ไทม์ไลน์รอบเวลาด้านซ้าย + ผังสนาม 2×5 กดลงแต้มรายสนามตรงกลาง + อันดับและฟีดผลล่าสุดด้านขวา |
+| **10** | **[`tv-vercel-v2.html`](./tv-vercel-v2.html)** — Vercel Split-Rail V2 | [เปิดหน้าเว็บจริง](https://one2joe.github.io/badminton-cup/tv-vercel-v2.html) | กดเลข `1` – `3` (+ `/`) | แดชบอร์ด 3 คอลัมน์ควบคุมครบในจอเดียว: ไทม์ไลน์รอบเวลาด้านซ้าย + ผังสนาม 10 สนาม กดลงแต้มรายสนามตรงกลาง + อันดับและฟีดผลล่าสุดด้านขวา |
 
 ---
 
